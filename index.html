@@ -8,6 +8,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- QRCode.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Firebase SDK (v10 compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
   <!-- FontAwesome Icons (SVG 아이콘용) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
@@ -1119,7 +1122,31 @@
       });
     });
 
-    // 갤러리 데이터 관리 (LocalStorage 연동)
+    // Firebase 설정 및 초기화
+    const firebaseConfig = {
+      apiKey: "AIzaSyDW3MuVLwer9sKU2C8yE02w7AsFODFBltg",
+      authDomain: "yulha-vibe.firebaseapp.com",
+      projectId: "yulha-vibe",
+      storageBucket: "yulha-vibe.firebasestorage.app",
+      messagingSenderId: "1021709144237",
+      appId: "1:1021709144237:web:f88e90868dbaa8116cb624",
+      measurementId: "G-SBQTHPGXMX"
+    };
+
+    let db = null;
+    let isFirebaseReady = false;
+
+    try {
+      if (typeof firebase !== 'undefined') {
+        firebase.initializeApp(firebaseConfig);
+        db = firebase.firestore();
+        isFirebaseReady = true;
+      }
+    } catch (e) {
+      console.warn("Firebase 초기화 에러:", e);
+    }
+
+    // 기본 예시 데이터
     const initialApps = [
       {
         author: "박은희 강사 (예시)",
@@ -1137,12 +1164,7 @@
       }
     ];
 
-    let galleryData = JSON.parse(localStorage.getItem('yulha_vibe_gallery')) || initialApps;
-
-    function saveGallery() {
-      localStorage.setItem('yulha_vibe_gallery', JSON.stringify(galleryData));
-      renderGallery();
-    }
+    let galleryData = [...initialApps];
 
     function renderGallery() {
       const grid = document.getElementById('gallery-grid');
@@ -1156,7 +1178,7 @@
               <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-[11px] font-bold">
                 ${item.author}
               </span>
-              <button onclick="likeApp(${idx})" class="text-slate-400 hover:text-red-500 transition text-xs flex items-center gap-1">
+              <button onclick="likeApp(${idx}, '${item.id || ''}')" class="text-slate-400 hover:text-red-500 transition text-xs flex items-center gap-1">
                 <i class="fa-solid fa-heart"></i>
                 <span class="font-bold text-slate-600">${item.likes || 0}</span>
               </button>
@@ -1178,25 +1200,85 @@
       `).join('');
     }
 
-    // 추천 기능
-    function likeApp(idx) {
-      galleryData[idx].likes = (galleryData[idx].likes || 0) + 1;
-      saveGallery();
+    // Firestore 실시간 리스너 구독 (수강생이 올리면 실시간 전원 동기화!)
+    if (isFirebaseReady && db) {
+      db.collection("showcase").orderBy("createdAt", "desc").onSnapshot((snapshot) => {
+        if (!snapshot.empty) {
+          const cloudApps = [];
+          snapshot.forEach((doc) => {
+            cloudApps.push({ id: doc.id, ...doc.data() });
+          });
+          galleryData = cloudApps;
+          renderGallery();
+        } else {
+          // 클라우드 컬렉션이 비어있으면 기본 예시 등록
+          renderGallery();
+        }
+      }, (err) => {
+        console.warn("Firestore 실시간 리스너 오류 (규칙 확인 필요):", err);
+        const local = JSON.parse(localStorage.getItem('yulha_vibe_gallery'));
+        if (local) galleryData = local;
+        renderGallery();
+      });
+    } else {
+      const local = JSON.parse(localStorage.getItem('yulha_vibe_gallery'));
+      if (local) galleryData = local;
+      renderGallery();
     }
 
-    // 작품 등록 제출
-    document.getElementById('submission-form').addEventListener('submit', (e) => {
+    // 추천/좋아요 기능 (Firestore 실시간 반영)
+    async function likeApp(idx, docId) {
+      if (docId && isFirebaseReady && db) {
+        try {
+          await db.collection("showcase").doc(docId).update({
+            likes: firebase.firestore.FieldValue.increment(1)
+          });
+        } catch (e) {
+          galleryData[idx].likes = (galleryData[idx].likes || 0) + 1;
+          renderGallery();
+        }
+      } else {
+        galleryData[idx].likes = (galleryData[idx].likes || 0) + 1;
+        renderGallery();
+      }
+    }
+
+    // 작품 등록 제출 (Firestore에 실시간 저장)
+    document.getElementById('submission-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const author = document.getElementById('author-name').value.trim();
       const title = document.getElementById('app-title').value.trim();
       const url = document.getElementById('app-url').value.trim();
       const desc = document.getElementById('app-desc').value.trim();
 
-      galleryData.unshift({ author, title, url, desc, likes: 1 });
-      saveGallery();
+      const newApp = {
+        author,
+        title,
+        url,
+        desc,
+        likes: 1,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      if (isFirebaseReady && db) {
+        try {
+          await db.collection("showcase").add(newApp);
+          alert("축하합니다! 작품이 실시간 갤러리에 등록되어 모든 수강생과 강사님 화면에 즉시 공유되었습니다.");
+        } catch (err) {
+          console.error("Firestore 저장 실패, 로컬에 저장:", err);
+          galleryData.unshift({ author, title, url, desc, likes: 1 });
+          localStorage.setItem('yulha_vibe_gallery', JSON.stringify(galleryData));
+          renderGallery();
+          alert("작품이 갤러리에 등록되었습니다.");
+        }
+      } else {
+        galleryData.unshift({ author, title, url, desc, likes: 1 });
+        localStorage.setItem('yulha_vibe_gallery', JSON.stringify(galleryData));
+        renderGallery();
+        alert("작품이 갤러리에 등록되었습니다.");
+      }
 
       document.getElementById('submission-form').reset();
-      alert("작품이 갤러리에 성공적으로 등록되었습니다.");
     });
 
     // QR 코드 모달 제어
