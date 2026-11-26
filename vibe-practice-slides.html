@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>바이브코딩 실전 실습 강의 슬라이드 | 멀리서도 잘 보이는 대형 프레젠테이션</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    * { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif; }
+    
+    html, body {
+      background-color: #0b0f19;
+      color: #f8fafc;
+      overflow: hidden;
+      height: 100%;
+      width: 100%;
+      user-select: none;
+    }
+
+    /* 16:9 Slide Aspect Ratio Container */
+    .slide-viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .slide-stage {
+      width: 100%;
+      max-width: 1600px;
+      aspect-ratio: 16 / 9;
+      background: radial-gradient(circle at 50% 0%, #1e293b 0%, #0f172a 75%, #090d16 100%);
+      border: 1px solid #334155;
+      border-radius: 1.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      padding: 3rem 4rem;
+    }
+
+    .slide {
+      display: none;
+      height: 100%;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Distance Visibility Utilities */
+    .text-huge-title {
+      font-size: clamp(2.2rem, 3.8vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .text-card-title {
+      font-size: clamp(1.4rem, 1.8vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .text-card-body {
+      font-size: clamp(1.1rem, 1.25vw, 1.35rem);
+      line-height: 1.5;
+    }
+    .card-dark {
+      background-color: rgba(30, 41, 59, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(71, 85, 105, 0.6);
+      border-radius: 1.25rem;
+    }
+
+    /* Print styling for PDF export */
+    @media print {
+      body, html {
+        background: white !important;
+        color: black !important;
+        overflow: visible !important;
+      }
+      .slide-viewport {
+        padding: 0 !important;
+        display: block !important;
+      }
+      .slide-stage {
+        border: none !important;
+        box-shadow: none !important;
+        max-width: none !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        page-break-after: always;
+        break-after: page;
+        border-radius: 0 !important;
+      }
+      .slide {
+        display: flex !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Controls overlay (Fixed top & bottom) -->
+  <div class="no-print fixed top-4 right-6 z-50 flex items-center gap-3">
+    <div class="px-4 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 text-xs font-semibold text-slate-300">
+      <span id="slideCounter" class="text-sky-400 font-bold text-sm">1</span> / <span id="totalSlides">18</span>
+    </div>
+    <button onclick="toggleFullscreen()" title="전체화면 (F)" class="w-10 h-10 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center justify-center transition shadow-lg">
+      <i class="fa-solid fa-expand text-sm"></i>
+    </button>
+  </div>
+
+  <!-- Bottom Navigation Buttons -->
+  <div class="no-print fixed bottom-4 right-6 z-50 flex items-center gap-2">
+    <button onclick="prevSlide()" class="px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold flex items-center gap-2 transition shadow-lg">
+      <i class="fa-solid fa-arrow-left"></i> 이전
+    </button>
+    <button onclick="nextSlide()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold flex items-center gap-2 transition shadow-lg shadow-blue-900/30">
+      다음 <i class="fa-solid fa-arrow-right"></i>
+    </button>
+  </div>
+
+  <div class="no-print fixed bottom-4 left-6 z-50 flex items-center gap-4 text-xs text-slate-400">
+    <span>키보드 조작: <kbd class="px-2 py-1 bg-slate-800 rounded border border-slate-700 text-slate-200">←</kbd> <kbd class="px-2 py-1 bg-slate-800 rounded border border-slate-700 text-slate-200">→</kbd> 또는 <kbd class="px-2 py-1 bg-slate-800 rounded border border-slate-700 text-slate-200">Space</kbd> | 전체화면: <kbd class="px-2 py-1 bg-slate-800 rounded border border-slate-700 text-slate-200">F</kbd></span>
+    <a href="바이브코딩_실습_강의슬라이드.pptx" download class="text-sky-400 hover:text-sky-300 underline font-semibold ml-2 flex items-center gap-1">
+      <i class="fa-solid fa-download"></i> PPTX 다운로드
+    </a>
+  </div>
+
+  <!-- Main Slide Viewport -->
+  <div class="slide-viewport">
+    <div class="slide-stage" id="stage">
+
+      <!-- ==============================================
+           SLIDE 1: Title
+      ============================================== -->
+      <div class="slide active" data-slide="1">
+        <div class="flex items-center gap-3">
+          <span class="px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/40 text-sky-300 font-bold text-sm tracking-wide">
+            <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> VIBE CODING WORKSHOP
+          </span>
+          <span class="text-slate-400 text-sm font-semibold">비전공자·성인 특강 실전 가이드</span>
+        </div>
+
+        <div class="my-auto space-y-6">
+          <h1 class="text-huge-title text-white">
+            코딩 한 줄 없이 완성하는<br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-300 to-amber-300">
+              4가지 실전 AI & 웹 프로젝트
+            </span>
+          </h1>
+          <p class="text-2xl text-slate-300 font-medium max-w-4xl leading-relaxed">
+            원하는 것을 <span class="text-amber-400 font-bold">말로 정확히 설명</span>하고, 
+            결과를 <span class="text-sky-400 font-bold">직접 확인</span>하고, 
+            <span class="text-emerald-400 font-bold">대화로 고치는</span> 바이브코딩의 모든 것
+          </p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4 pt-4 border-t border-slate-800">
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-800/50 border border-slate-700/60">
+            <div class="w-10 h-10 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold text-lg">1</div>
+            <div>
+              <div class="text-xs text-slate-400 font-medium">랜딩페이지</div>
+              <div class="text-sm font-bold text-white">동네 빵집 웹</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-800/50 border border-slate-700/60">
+            <div class="w-10 h-10 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-lg">2</div>
+            <div>
+              <div class="text-xs text-slate-400 font-medium">계획 모드</div>
+              <div class="text-sm font-bold text-white">별 받기 미니게임</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-800/50 border border-slate-700/60">
+            <div class="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-lg">3</div>
+            <div>
+              <div class="text-xs text-slate-400 font-medium">3D 인터랙션</div>
+              <div class="text-sm font-bold text-white">3D 태양계 탐험</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-800/50 border border-slate-700/60">
+            <div class="w-10 h-10 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold text-lg">4</div>
+            <div>
+              <div class="text-xs text-slate-400 font-medium">AI 비전 추적</div>
+              <div class="text-sm font-bold text-white">허공 그림판</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================================
+           SLIDE 2: Roadmap Overview
+      ============================================== -->
+      <div class="slide" data-slide="2">
+        <div>
+          <div class="px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/40 text-sky-300 font-bold text-sm inline-block">
+            TODAY'S ROADMAP
+          </div>
+          <h2 class="text-huge-title text-white mt-2">오늘 완성할 4가지 실습 로드맵</h2>
+          <p class="text-lg text-slate-400 mt-1">기초 웹페이지부터 인터랙티브 게임, 3D 우주, 웹캠 AI 손인식까지 단계별로 정복합니다.</p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-5 my-auto">
+          <!-- Card 1 -->
+          <div class="card-dark p-6 border-sky-500/40 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-3xl font-extrabold text-sky-400">01</span>
+                <i class="fa-solid fa-bread-slice text-2xl text-amber-400"></i>
+              </div>
+              <h3 class="text-card-title text-white mb-2">동네 빵집 웹</h3>
+              <p class="text-sm text-slate-400 mb-4">실습 1 · 무작정 만들기</p>
+              <ul class="text-card-body space-y-2 text-slate-300">
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-sky-400 text-sm mt-1"></i> <span>프롬프트 4대 공식</span></li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-sky-400 text-sm mt-1"></i> <span>한 번에 완성 코드 요청</span></li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-sky-400 text-sm mt-1"></i> <span>컴퓨터 저장 & 브라우저 열기</span></li>
+              </ul>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-700/60 text-xs font-bold text-sky-300">
+              #HTML #CSS #반응형웹
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card-dark p-6 border-emerald-500/40 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-3xl font-extrabold text-emerald-400">02</span>
+                <i class="fa-solid fa-gamepad text-2xl text-emerald-400"></i>
+              </div>
+              <h3 class="text-card-title text-white mb-2">별 받기 게임</h3>
+              <p class="text-sm text-slate-400 mb-4">실습 2 · 간단한 게임 만들기</p>
+              <ul class="text-card-body space-y-2 text-slate-300">
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 text-sm mt-1"></i> <span>계획 모드(+) 활성화</span></li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 text-sm mt-1"></i> <span>AI와 묻고 답하며 설계</span></li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 text-sm mt-1"></i> <span>주석으로 나만의 게임 개조</span></li>
+              </ul>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-700/60 text-xs font-bold text-emerald-300">
+              #계획모드 #아이디어구체화 #게임
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="card-dark p-6 border-amber-500/40 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-3xl font-extrabold text-amber-400">03</span>
+                <i class="fa-solid fa-globe text-2xl text-amber-400"></i>
+              </div>
+              <h3 class="text-card-title text-white mb-2">3D 태양계 탐험</h3>
+              <p class="text-sm text-slate-400 mb-4">실습 3 · 3D로 만들어보기</p>
+              <ul class="text-card-body space-y-2 text-slate-300">
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-amber-400 text-sm mt-1"></i> <span>Three.js 입체 그래픽</span></li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-amber-400 text-sm mt-1"></i> <span>마우스 회전/줌 조작</span></li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-amber-400 text-sm mt-1"></i> <span>행성 클릭 정보창 & 달 추가</span></li>
+              </ul>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-700/60 text-xs font-bold text-amber-300">
+              #Three.js #OrbitControls #우주
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="card-dark p-6 border-rose-500/40 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-3xl font-extrabold text-rose-400">04</span>
+                <i class="fa-solid fa-hand text-2xl text-rose-400"></i>
+              </div>
+              <h3 class="text-card-title text-white mb-2">허공 그림판</h3>
+              <p class="text-sm text-slate-400 mb-4">실습 4 · 손가락으로 그리기</p>
+              <ul class="text-card-body space-y-2 text-slate-300">
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-rose-400 text-sm mt-1"></i> <span>구글 MediaPipe 손 추적</span></li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-rose-400 text-sm mt-1"></i> <span>☝️검지 그리기, 🖐️지우기</span></li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-rose-400 text-sm mt-1"></i> <span>화려한 네온사인 & PNG 저장</span></li>
+              </ul>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-700/60 text-xs font-bold text-rose-300">
+              #MediaPipe #웹캠AI #모션인식
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center text-sm text-slate-400">
+          💡 각 실습마다 <span class="text-amber-400 font-bold">1단계(요청) → 2단계(확인) → 3단계(대화로 수정)</span> 동일한 사이클로 진행됩니다.
+        </div>
+      </div>
+
+      <!-- ==============================================
+           SLIDE 3: Usage Limits Warning
+      ============================================== -->
+      <div class="slide" data-slide="3">
+        <div>
+          <div class="px-4 py-1.5 rounded-full bg-rose-500/10 border border-rose-400/40 text-rose-400 font-bold text-sm inline-block">
+            <i class="fa-solid fa-triangle-exclamation mr-1.5"></i> CRITICAL NOTICE
+          </div>
+          <h2 class="text-huge-title text-white mt-2">⚠️ 꼭 알아두기 : 5시간 & 주간 사용 한도</h2>
+          <p class="text-lg text-slate-400 mt-1">에이전트 기능은 무제한이 아닙니다! 수업 시간 실습을 위해 아껴두어야 합니다.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 my-auto">
+          <!-- 5-hour limit -->
+          <div class="card-dark p-8 border-rose-500/40 bg-slate-900/80">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold text-xl">
+                <i class="fa-solid fa-clock"></i>
+              </div>
+              <div>
+                <h3 class="text-2xl font-bold text-white">5시간 단위 한도</h3>
+                <p class="text-sm text-rose-400 font-semibold">단기 폭풍 요청 제한</p>
+              </div>
+            </div>
+            <div class="space-y-4 text-card-body text-slate-300">
+              <div class="p-4 rounded-xl bg-slate-800/60 border border-slate-700">
+                <span class="text-white font-bold block mb-1">뜻 & 작동 방식</span>
+                짧은 시간 동안 한꺼번에 몰아서 요청하는 양을 제어합니다.
+              </div>
+              <div class="p-4 rounded-xl bg-rose-950/40 border border-rose-900/50 text-rose-200">
+                <span class="text-rose-400 font-bold block mb-1">다 쓰면 어떻게 되나요?</span>
+                화면에 표시된 초기화 시간(카운트다운)이 끝날 때까지 기다려야 합니다.
+              </div>
+            </div>
+          </div>
+
+          <!-- Weekly limit -->
+          <div class="card-dark p-8 border-amber-500/40 bg-slate-900/80">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-xl">
+                <i class="fa-solid fa-calendar-week"></i>
+              </div>
+              <div>
+                <h3 class="text-2xl font-bold text-white">주간 사용 한도 (Weekly)</h3>
+                <p class="text-sm text-amber-400 font-semibold">일주일 총 허용량</p>
+              </div>
+            </div>
+            <div class="space-y-4 text-card-body text-slate-300">
+              <div class="p-4 rounded-xl bg-slate-800/60 border border-slate-700">
+                <span class="text-white font-bold block mb-1">뜻 & 작동 방식</span>
+                일주일 동안 계정 전체에서 쓸 수 있는 총량입니다. (Codex, Work 공유)
+              </div>
+              <div class="p-4 rounded-xl bg-amber-950/40 border border-amber-900/50 text-amber-200">
+                <span class="text-amber-400 font-bold block mb-1">다 쓰면 어떻게 되나요?</span>
+                5시간 한도가 남아있어도 다음 주 리셋 날짜 전까지 절대 쓸 수 없습니다!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-blue-950/40 border border-blue-800/60 flex items-center gap-4 text-slate-200 text-base">
+          <i class="fa-solid fa-lightbulb text-amber-400 text-2xl shrink-0"></i>
+          <div>
+            <strong class="text-white">수업 실습 꿀팁 :</strong>
+            개인적인 공부나 무의미한 연속 재생성은 자제하고, 오늘 수업 실습을 위해 한도를 꼭 아껴두세요! (설정 ➔ 사용 한도에서 실시간 잔여량 확인 가능)
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================================
+           SLIDE 4: Practice 1 Overview & Prompt Formula
+      ============================================== -->
+      <div class="slide" data-slide="4">
+        <div>
+          <div class="px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/40 text-sky-300 font-bold text-sm inline-block">
+            실습 1 · 무작정 만들어보기
+          </div>
+          <h2 class="text-huge-title text-white mt-2">동네 빵집 "오늘굽는빵" 랜딩 페이지</h2>
+          <p class="text-lg text-slate-400 mt-1">설명은 잠시 미루고 일단 만듭니다! 코딩 없이 웹사이트가 뚝딱 나오는 마법을 느껴보세요.</p>
+        </div>
+
+        <div class="grid grid-cols-12 gap-6 my-auto">
+          <!-- Left: Goal & Tools -->
+          <div class="col-span-4 card-dark p-6 border-sky-500/40 space-y-4">
+            <h3 class="text-card-title text-sky-400 flex items-center gap-2">
+              <i class="fa-solid fa-bullseye"></i> 실습 목표 & 도구
+            </h3>
+            <div class="p-4 rounded-xl bg-slate-800/60 border border-slate-700/60 space-y-2">
+              <div class="text-xs text-slate-400 font-bold">만들 대상</div>
+              <div class="text-xl font-bold text-white">동네 빵집 랜딩페이지</div>
+              <p class="text-sm text-slate-300">메뉴, 영업시간, 오시는 길을 한눈에 소개하는 원페이지 웹</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-800/60 border border-slate-700/60 space-y-2">
+              <div class="text-xs text-slate-400 font-bold">사용 도구</div>
+              <div class="flex items-center gap-2 text-white font-semibold text-base">
+                <i class="fa-solid fa-robot text-sky-400"></i> ChatGPT 앱 (코드 생성/미리보기)
+              </div>
+              <div class="flex items-center gap-2 text-white font-semibold text-base">
+                <i class="fa-brands fa-chrome text-amber-400"></i> 크롬 브라우저 (내 컴퓨터 열기)
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Prompt 4 Elements -->
+          <div class="col-span-8 card-dark p-6 border-amber-500/40">
+            <h3 class="text-card-title text-amber-400 mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-key"></i> 성공하는 프롬프트의 4대 공식
+            </h3>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700">
+                <div class="flex items-center gap-2 text-sky-400 font-bold text-lg mb-1">
+                  <span class="w-7 h-7 rounded-full bg-sky-500/20 flex items-center justify-center text-sm">1</span> 내용 (Info)
+                </div>
+                <div class="text-slate-300 text-sm leading-relaxed">
+                  가게 이름, 대표 메뉴와 가격, 영업시간, 주소 등 화면에 들어갈 필수 정보를 빠짐없이 명시
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700">
+                <div class="flex items-center gap-2 text-emerald-400 font-bold text-lg mb-1">
+                  <span class="w-7 h-7 rounded-full bg-emerald-500/20 flex items-center justify-center text-sm">2</span> 구성 (Layout)
+                </div>
+                <div class="text-slate-300 text-sm leading-relaxed">
+                  어떤 순서로 보여줄지 지정<br>
+                  (상단바 → 히어로 → 메뉴 → 스토리 → 영업시간 → 지도)
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700">
+                <div class="flex items-center gap-2 text-amber-400 font-bold text-lg mb-1">
+                  <span class="w-7 h-7 rounded-full bg-amber-500/20 flex items-center justify-center text-sm">3</span> 동작·디자인
+                </div>
+                <div class="text-slate-300 text-sm leading-relaxed">
+                  메뉴 필터 클릭, 실시간 영업 중 초록 배지, 따뜻한 베이커리 톤(#fffaf3), 부드러운 스크롤
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700">
+                <div class="flex items-center gap-2 text-rose-400 font-bold text-lg mb-1">
+                  <span class="w-7 h-7 rounded-full bg-rose-500/20 flex items-center justify-center text-sm">4</span> 결과 형식
+                </div>
+                <div class="text-slate-300 text-sm leading-relaxed">
+                  생략 없이 HTML·CSS·JS가 모두 들어간 <strong>index.html 단일 파일</strong> + 여는 방법 3줄
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-sm font-semibold">
+              💡 코드를 몰라도 괜찮습니다. 내가 원하는 것을 말로 정확히 지시하는 것이 핵심입니다!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================================
+           SLIDE 5: Practice 1 - Step 1 Prompt
+      ============================================== -->
+      <div class="slide" data-slide="5">
+        <div>
+          <div class="px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/40 text-sky-300 font-bold text-sm inline-block">
+            실습 1 · STEP 1
+          </div>
+          <h2 class="text-huge-title text-white mt-2">1단계 : ChatGPT에게 한 번에 요청하기</h2>
+          <p class="text-lg text-slate-400 mt-1">준비된 완성형 프롬프트를 복사하여 새 채팅창에 붙여넣습니다.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 my-auto">
+          <!-- Left: Information & Layout -->
+          <div class="card-dark p-6 border-sky-500/40 space-y-4">
+            <h3 class="text-card-title text-sky-400 flex items-center gap-2">
+              <i class="fa-solid fa-list-check"></i> 프롬프트에 담긴 핵심 요구조건
+            </h3>
+            <ul class="text-card-body space-y-3 text-slate-200">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-store text-amber-400 text-lg mt-1"></i>
+                <div>
+                  <strong class="text-white">가게 정보 :</strong>
+                  오늘굽는빵 / "매일 아침 7시 그날 먹을 빵만 굽습니다" / 화~일 07:00~20:00 (월 휴무)
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-utensils text-emerald-400 text-lg mt-1"></i>
+                <div>
+                  <strong class="text-white">대표 메뉴 6개 :</strong>
+                  크루아상, 바게트, 우유식빵, 깜빠뉴, 머핀, 도넛 + <span class="text-emerald-300 font-bold">[전체/식사빵/간식빵] 필터 버튼</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-clock text-sky-400 text-lg mt-1"></i>
+                <div>
+                  <strong class="text-white">스마트 영업시간 :</strong>
+                  현재 한국 시각(Asia/Seoul) 기준 <span class="text-emerald-400 font-bold">"지금 영업 중"</span> 초록 배지 실시간 표시
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right: Action & Rules -->
+          <div class="card-dark p-6 border-amber-500/40 space-y-4">
+            <h3 class="text-card-title text-amber-400 flex items-center gap-2">
+              <i class="fa-solid fa-palette"></i> 디자인 & 결과 형식 제약
+            </h3>
+            <ul class="text-card-body space-y-3 text-slate-200">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-paint-roller text-amber-400 text-lg mt-1"></i>
+                <div>
+                  <strong class="text-white">베이커리 감성 톤 :</strong>
+                  크림색 배경(#fffaf3), 갈색 글씨(#3b2a1a), 주황 강조(#e07a1f)
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-mobile-screen text-sky-400 text-lg mt-1"></i>
+                <div>
+                  <strong class="text-white">반응형 모바일 지원 :</strong>
+                  모바일에서는 메뉴 카드가 1줄로, 상단 메뉴는 ☰ 햄버거 버튼으로 접힘
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-file-code text-rose-400 text-lg mt-1"></i>
+                <div>
+                  <strong class="text-white">절대 생략 금지 :</strong>
+                  "// 기존과 동일" 같은 생략 없이 <strong>완전한 index.html 단일 파일</strong> 요구
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-sky-950/40 border border-sky-800 flex items-center justify-between text-slate-200">
+          <div class="flex items-center gap-3">
+            <i class="fa-regular fa-copy text-sky-400 text-xl"></i>
+            <span>교재/강의 화면의 프롬프트를 <strong>[복사]</strong>하여 Codex 새 채팅에 그대로 붙여넣으세요!</span>
+          </div>
+          <span class="text-xs bg-sky-500/20 text-sky-300 px-3 py-1 rounded-full font-bold">1단계 완료 대기</span>
+        </div>
+      </div>
+
+      <!-- ==============================================
+           SLIDE 6: Practice 1 - Step 2 & 3 Save & Open
+      ============================================== -->
+      <div class="slide" data-slide="6">
+        <div>
+          <div class="px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/40 text-sky-300 font-bold text-sm inline-block">
+            실습 1 · STEP 2 & 3
+          </div>
+          <h2 class="text-huge-title text-white mt-2">미리보기 확인 & 내 컴퓨터에 파일 저장</h2>
+          <p class="text-lg text-slate-400 mt-1">화면 안에서 동작을 점검하고, 내 컴퓨터에 실제 파일로 저장해 더블클릭합니다.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 my-auto">
+          <!-- Step 2 Preview -->
+          <div class="card-dark p-6 border-sky-500/40 space-y-4">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold text-xl">2</div>
+            <h3 class="text-card-title text-white">미리보기 확인</h3>
+            <ul class="text-card-body space-y-2 text-slate-300">
+              <li>1. 코드 상단 <strong>[미리보기]</strong> 클릭</li>
+              <li>2. 상단 메뉴 클릭 시 <strong>부드러운 이동</strong> 확인</li>
+              <li>3. <strong>식사빵/간식빵 필터</strong> 클릭해 메뉴가 바뀌는지 확인</li>
+              <li>4. 실시간 <strong>"영업 중"</strong> 초록 배지 확인</li>
+            </ul>
+          </div>
+
+          <!-- Step 3 Save -->
+          <div class="card-dark p-6 border-emerald-500/40 space-y-4">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-xl">3</div>
+            <h3 class="text-card-title text-white">내 컴퓨터에 저장</h3>
+            <ul class="text-card-body space-y-2 text-slate-300">
+              <li>1. 바탕화면에 <strong>bakery</strong> 폴더 생성</li>
+              <li>2. ChatGPT 답변의 <strong>index.html 다운로드</strong></li>
+              <li>3. bakery 폴더 안에 파일 넣기</li>
+              <li>4. <strong>index.html 더블클릭!</strong> ➔ 크롬 브라우저에서 실제 실행 확인</li>
+            </ul>
+          </div>
+
+          <!-- Tip: Manual Save -->
+          <div class="card-dark p-6 border-amber-500/40 space-y-4">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-xl">TIP</div>
+            <h3 class="text-card-title text-white">다운로드 링크가 없을 때</h3>
+            <div class="space-y-3 text-sm text-slate-300">
+              <div class="p-3 rounded-lg bg-slate-800/80 border border-slate-700">
+                <strong class="text-sky-300 block mb-1">윈도우 (Windows) :</strong>
+                메모장에 복사 ➔ 다른 이름으로 저장 ➔ 형식 <strong>모든 파일</strong> ➔ 인코딩 <strong>UTF-8</strong> ➔ <code>index.html</code>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-800/80 border border-slate-700">
+                <strong class="text-amber-300 block mb-1">맥 (Mac) :</strong>
+                텍스트 편집기 ➔ 포맷: <strong>일반 텍스트 만들기</strong> ➔ 붙여넣기 ➔ <code>index.html</code> 저장
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center text-emerald-400 font-bold text-lg">
+          🎉 축하합니다! 여러분은 코드를 1줄도 쓰지 않고 실제 동작하는 웹사이트를 컴퓨터에 소장했습니다!
+        </div>
+      </div>
+
+      <!-- ==============================================
+           SLIDE 7: Practice 1 - Step 4 & 5 Responsive & Annotate
+      ============================================== -->
+      <div class="slide" data-slide="7">
+        <div>
+          <div class="px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/40 text-sky-300 font-bold text-sm inline-block">
+            실습 1 · STEP 4 & 5
+          </div>
+          <h2 class="text-huge-title text-white mt-2">모바일 반응형 테스트 & "주석"으로 수정하기</h2>
+          <p class="text-lg text-slate-400 mt-1">창 폭을 좁혀 모바일 화면을 확인하고, 마우스로 짚어서 원하는 대로 수정합니다.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 my-auto">
+          <!-- Step 4 Responsive -->
+          <div class="card-dark p-8 border-sky-500/40 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold text-lg">4</div>
+              <h3 class="text-card-title text-white">휴대전화 화면처럼 보기</h3>
+            </div>
+            <ul class="text-card-body space-y-4 text-slate-300">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-arrows-left-right text-sky-400 text-lg mt-1"></i>
+                <div>
+                  <strong class="text-white">브라우저 창 줄이기 :</strong>
+                  창 오른쪽 끝을 마우스로 잡고 스마트폰 폭(360px)만큼 좁게 당겨봅니다.
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-bars text-amber-400 text-lg mt-1"></i>
+                <div>
+                  <strong class="text-white">☰ 햄버거 메뉴 등장 :</strong>
+                  상단 메뉴가 ☰ 버튼으로 접히고, 누르면 아래로 펼쳐지는지 확인합니다.
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-table-cells text-emerald-400 text-lg mt-1"></i>
+                <div>
+                  <strong class="text-white">메뉴 카드 1열 정렬 :</strong>
+                  3열로 보이던 카드들이 모바일에서는 세로 1줄로 예쁘게 배치됩니다.
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Step 5 Annotations -->
+          <div class="card-dark p-8 border-emerald-500/40 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-lg">5</div>
+              <h3 class="text-card-title text-white">주석 기능으로 말하듯 고치기</h3>
+            </div>
+            <p class="text-sm text-slate-300">
+              미리보기 화면에서 바꾸고 싶은 부분을 마우스로 <strong>직접 짚고(주석)</strong> 말하면 AI가 알아서 고칩니다!
+            </p>
+            <div class="space-y-2.5">
+              <div class="p-3 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-200 text-sm">
+                💬 <em>"가게 이름을 내가 정한 <strong>[달콤한 빵집]</strong>으로 바꿔줘"</em>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-200 text-sm">
+                💬 <em>"대표 메뉴에 <strong>[🍰 딸기 케이크 6,500원]</strong>을 추가해줘"</em>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-200 text-sm">
+                💬 <em>"배경색을 따뜻하고 화사한 <strong>연한 민트색</strong>으로 바꿔줘"</em>
+              </div>
+            </div>
+            <div class="text-xs text-amber-300 font-semibold pt-1">
+              ➔ 수정된 index.html을 다시 받아 bakery 폴더에 덮어쓰고 <strong>새로고침(F5)</strong>!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================================
+           SLIDE 8: Practice 2 Overview & Comparison
+      ============================================== -->
+      <div class="slide" data-slide="8">
+        <div>
+          <div class="px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/40 text-emerald-400 font-bold text-sm inline-block">
+            실습 2 · 간단한 게임 만들기
+          </div>
+          <h2 class="text-huge-title text-white mt-2">아이디어만 있어도 OK! "계획 모드"로 게임 만들기</h2>
+          <p class="text-lg text-slate-400 mt-1">모든 것을 정하고 시작하지 않아도 됩니다. AI와 질문을 주고받으며 기획을 구체화합니다.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 my-auto">
+          <!-- Practice 1 vs Practice 2 Comparison -->
+          <div class="card-dark p-8 border-sky-500/40 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-card-title text-sky-400">실습 1 방식 : 일괄 요청</h3>
+              <span class="text-xs px-3 py-1 rounded bg-sky-500/20 text-sky-300 font-bold">명확할 때</span>
+            </div>
+            <ul class="text-card-body space-y-3 text-slate-300">
+              <li><strong class="text-white">시작 :</strong> 조건을 빠짐없이 모두 적은 긴 프롬프트</li>
+              <li><strong class="text-white">구체화 :</strong> 사람이 미리 모든 것을 혼자 결정해서 전송</li>
+              <li><strong class="text-white">적합한 경우 :</strong> 만들고자 하는 화면과 기능이 이미 머릿속에 확실할 때</li>
+            </ul>
+          </div>
+
+          <div class="card-dark p-8 border-emerald-500/40 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-card-title text-emerald-400">실습 2 방식 : 계획 모드 (Plan Mode)</h3>
+              <span class="text-xs px-3 py-1 rounded bg-emerald-500/20 text-emerald-300 font-bold">막연할 때 (강추!)</span>
+            </div>
+            <ul class="text-card-body space-y-3 text-slate-300">
+              <li><strong class="text-white">시작 :</strong> "별 받는 게임 만들고 싶어" 한 줄로 가볍게 출발</li>
+              <li><strong class="text-white">구체화 :</strong> <strong>AI가 질문을 던지고</strong>, 사람이 답변하며 함께 결정</li>
+              <li><strong class="text-white">적합한 경우 :</strong> 아이디어는 있지만 세부 규칙이나 화면 구성을 잘 모를 때</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-emerald-950/40 border border-emerald-800 text-slate-200 text-center font-medium">
+          💡 바로 코드를 짜게 하면 AI가 빈 곳을 제멋대로 짐작하지만, <span class="text-emerald-300 font-bold">계획 모드를 쓰면 빈 곳을 내가 직접 선택할 수 있습니다!</span>
+        </div>
+      </div>
+
+      <!-- ==============================================
+           SLIDE 9: Practice 2 - Planning Mode Steps
+      ============================================== -->
+      <div class="slide" data-slide="9">
+        <div>
+          <div class="px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/40 text-emerald-400 font-bold text-sm inline-block">
+            실습 2 · STEP 1 & 2
+          </div>
+          <h2 class="text-huge-title text-white mt-2">계획 모드 켜기 & 두루뭉실하게 시작하기</h2>
+          <p class="text-lg text-slate-400 mt-1">AI에게 바로 만들지 말라고 브레이크를 걸고, 나에게 질문을 던지게 만듭니다.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 my-auto">
+          <!-- Step 1 -->
+          <div class="card-dark p-8 border-emerald-500/40 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-lg">1</div>
+              <h3 class="text-card-title text-white">계획 모드 켜기</h3>
+            </div>
+            <ul class="text-card-body space-y-4 text-slate-300">
+              <li>1. Codex에서 <strong>새 채팅</strong>을 엽니다.</li>
+              <li>2. 입력창 왼쪽의 <strong>[+] 버튼</strong>을 누릅니다.</li>
+              <li>3. 메뉴 항목 중 <strong>[계획 모드 (Plan Mode)]</strong>를 선택합니다.</li>
+              <li class="p-3 rounded-lg bg-emerald-950/40 border border-emerald-800/60 text-emerald-300 text-sm">
+                🎯 <strong>효과 :</strong> AI가 코드를 바로 출력하지 않고, 필요한 기획 요소를 먼저 물어보는 모드로 전환됩니다.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="card-dark p-8 border-amber-500/40 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-lg">2</div>
+              <h3 class="text-card-title text-white">두루뭉실하게 한 줄 보내기</h3>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-900 border border-slate-700 space-y-2">
+              <div class="text-xs text-amber-400 font-bold">복사해서 보낼 프롬프트 :</div>
+              <p class="text-slate-200 text-base leading-relaxed">
+                "간단한 게임을 하나 만들고 싶어요. <span class="text-amber-300 font-bold">[하늘에서 떨어지는 별을 바구니로 받는 게임]</span>이면 좋겠어요. <strong>바로 만들지 말고, 먼저 저와 함께 계획을 세워주세요.</strong> 정해야 할 것을 하나씩 물어봐 주세요."
+              </p>
+            </div>
+            <p class="text-xs text-slate-400">
+              💡 대괄호 속 내용만 내가 원하는 다른 게임(예: 떨어지는 사과 받기, 눈사람 피하기 등)으로 바꿔도 좋습니다!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================================
+           SLIDE 10: Practice 2 - Planning Elements
+      ============================================== -->
+      <div class="slide" data-slide="10">
+        <div>
+          <div class="px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/40 text-emerald-400 font-bold text-sm inline-block">
+            실습 2 · STEP 3 & 4
+          </div>
+          <h2 class="text-huge-title text-white mt-2">AI와 묻고 답하며 게임의 5대 요소 확정하기</h2>
+          <p class="text-lg text-slate-400 mt-1">답하기 어려운 질문은 "추천해줘"라고 하세요! 최종 확인 후 index.html 생성을 요청합니다.</p>
+        </div>
+
+        <div class="grid grid-cols-12 gap-6 my-auto">
+          <!-- 5 Elements -->
+          <div class="col-span-8 card-dark p-6 border-emerald-500/40">
+            <h3 class="text-card-title text-emerald-400 mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-clipboard-check"></i> 함께 정해야 할 5가지 핵심 항목
+            </h3>
+            <div class="space-y-3 text-slate-200 text-sm">
+              <div class="flex items-center justify-between p-3 rounded-lg bg-slate-800/80 border border-slate-700">
+                <span class="font-bold text-sky-400 w-28">1. 규칙 (Rules)</span>
+                <span class="text-slate-300 flex-1">별 받으면 +1점, 폭탄 받으면 목숨 -1 (기본 목숨 3개)</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-slate-800/80 border border-slate-700">
+                <span class="font-bold text-emerald-400 w-28">2. 조작 (Control)</span>
+                <span class="text-slate-300 flex-1">PC는 좌우 방향키 및 마우스, 모바일은 손가락 터치 드래그</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-slate-800/80 border border-slate-700">
+                <span class="font-bold text-amber-400 w-28">3. 난이도 (Level)</span>
+                <span class="text-slate-300 flex-1">10점마다 레벨이 오르고 별이 더 빠르게 떨어짐</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-slate-800/80 border border-slate-700">
+                <span class="font-bold text-rose-400 w-28">4. 끝나는 조건</span>
+                <span class="text-slate-300 flex-1">목숨 0개 시 게임 오버, 최고 점수 기록 표시, [다시 하기] 버튼</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-slate-800/80 border border-slate-700">
+                <span class="font-bold text-purple-400 w-28">5. 화면 분위기</span>
+                <span class="text-slate-300 flex-1">화사한 하늘색 배경, 귀여운 이모지(🧺, ⭐, 💣), 한국어 안내 문구</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4 Final Request -->
+          <div class="col-span-4 card-dark p-6 border-sky-500/40 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold text-lg mb-3">4</div>
+              <h3 class="text-card-title text-white mb-2">최종 코드 요청</h3>
+              <p class="text-sm text-slate-300 mb-4">계획이 마음에 들면 이렇게 말하세요 :</p>
+              <div class="p-3 rounded-lg bg-slate-900 border border-slate-700 text-xs text-sky-200 leading-relaxed">
+                "지금까지 정한 계획대로 <strong>index.html</strong> 파일 하나에 HTML·CSS·JS를 모두 넣어 생략 없이 전체 코드를 주세요. 미리보기에서 바로 실행되어야 합니다."
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-700 text-xs text-slate-400">
+              💡 마음에 안 드는 부분은 "폭탄 대신 비구름으로 바꿔줘"처럼 언제든 변경 요구 가능!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================================
+           SLIDE 11: Practice 2 - Play & Custom
+      ============================================== -->
+      <div class="slide" data-slide="11">
+        <div>
+          <div class="px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/40 text-emerald-400 font-bold text-sm inline-block">
+            실습 2 · STEP 5 & 6
+          </div>
+          <h2 class="text-huge-title text-white mt-2">플레이 검증 & 주석으로 나만의 게임 커스텀</h2>
+          <p class="text-lg text-slate-400 mt-1">내가 기획한 규칙대로 돌아가는지 직접 해보고, 나만의 개성을 담아 개조합니다.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 my-auto">
+          <!-- Step 5 Testing -->
+          <div class="card-dark p-8 border-emerald-500/40 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-lg">5</div>
+              <h3 class="text-card-title text-white">미리보기로 플레이 검증</h3>
+            </div>
+            <ul class="text-card-body space-y-3 text-slate-300">
+              <li>1. 코드 상단 <strong>[미리보기]</strong> 눌러 즉시 게임 시작</li>
+              <li>2. 별을 받았을 때 <strong>1점씩 올라가는지</strong> 확인</li>
+              <li>3. 폭탄에 닿았을 때 <strong>목숨 하트가 줄어드는지</strong> 확인</li>
+              <li>4. 목숨이 0개가 되었을 때 <strong>게임 오버 창</strong>이 뜨는지 확인</li>
+              <li class="p-3 rounded-lg bg-rose-950/40 border border-rose-800 text-rose-300 text-sm">
+                ⚠️ <strong>계획과 다를 때 :</strong> "계획에서는 목숨이 3개였는데 5개로 나와요. 계획대로 3개로 고쳐주세요."처럼 <strong>계획을 기준으로 지시</strong>합니다.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Step 6 Customization -->
+          <div class="card-dark p-8 border-amber-500/40 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-lg">6</div>
+              <h3 class="text-card-title text-white">주석으로 나만의 게임으로 바꾸기</h3>
+            </div>
+            <p class="text-sm text-slate-300">
+              미리보기에서 바꾸고 싶은 부분을 선택해 주석으로 개조해봅니다 :
+            </p>
+            <div class="space-y-2.5">
+              <div class="p-3 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-200 text-sm">
+                💖 <em>"별 대신 <strong>하트</strong>, 폭탄 대신 <strong>번개</strong>가 떨어지게 바꿔줘"</em>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-200 text-sm">
+                🌌 <em>"게임 이름을 <strong>[하트 받기]</strong>로 바꾸고 배경을 <strong>밤하늘</strong>로 바꿔줘"</em>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-200 text-sm">
+                🎉 <em>"10점마다 화면 중앙에 <strong>'레벨 업!'</strong> 문구가 잠깐 나오게 해줘"</em>
+              </div>
+            </div>
+            <div class="text-xs text-amber-400 font-semibold pt-1">
+              💡 한 번에 하나씩 바꾸고, 바꿀 때마다 플레이해서 원래 규칙이 잘 유지되는지 확인하세요!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================================
+           SLIDE 12: Practice 3 - 3D Solar System
+      ============================================== -->
+      <div class="slide" data-slide="12">
+        <div>
+          <div class="px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/40 text-amber-400 font-bold text-sm inline-block">
+            실습 3 · 3D로 만들어보기
+          </div>
+          <h2 class="text-huge-title text-white mt-2">마우스로 돌려보는 3D 태양계 탐험</h2>
+          <p class="text-lg text-slate-400 mt-1">전문 3D 프로그래밍도 바이브코딩이라면 말 한마디로 브라우저에 펼쳐집니다.</p>
+        </div>
+
+        <div class="grid grid-cols-12 gap-6 my-auto">
+          <!-- Left: 3D Concepts -->
+          <div class="col-span-4 card-dark p-6 border-amber-500/40 space-y-4">
+            <h3 class="text-card-title text-amber-400 flex items-center gap-2">
+              <i class="fa-solid fa-cube"></i> 핵심 3D 기술 요소
+            </h3>
+            <div class="p-4 rounded-xl bg-slate-800/60 border border-slate-700 space-y-2">
+              <div class="text-xs text-slate-400 font-bold">3D 그래픽 엔진</div>
+              <div class="text-xl font-bold text-white">Three.js 라이브러리</div>
+              <p class="text-sm text-slate-300">웹 브라우저에서 입체 그래픽을 렌더링하는 전 세계 표준 3D 엔진</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-800/60 border border-slate-700 space-y-2">
+              <div class="text-xs text-slate-400 font-bold">카메라 시점 제어</div>
+              <div class="text-xl font-bold text-white">OrbitControls</div>
+              <p class="text-sm text-slate-300">마우스 드래그로 360도 회전, 휠로 줌인/줌아웃, 부드러운 감속 효과</p>
+            </div>
+          </div>
+
+          <!-- Right: Solar System Details -->
+          <div class="col-span-8 card-dark p-6 border-sky-500/40 space-y-4">
+            <h3 class="text-card-title text-sky-400 flex items-center gap-2">
+              <i class="fa-solid fa-sun"></i> 태양계 디테일 요구조건
+            </h3>
+            <div class="grid grid-cols-2 gap-4 text-card-body text-slate-200">
+              <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700">
+                <strong class="text-amber-400 block mb-1">☀️ 빛나는 태양과 8개 행성</strong>
+                중앙 태양에서 빛이 뿜어져 나오고 수·금·지·화·목·토·천·해가 각자의 공전 속도로 자전하며 회전
+              </div>
+              <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700">
+                <strong class="text-sky-400 block mb-1">🪐 토성 고리 & 궤도선</strong>
+                토성에는 기울어진 입체 링을 넣고, 각 행성마다 얇고 반투명한 원형 궤도선 표시
+              </div>
+              <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700">
+                <strong class="text-emerald-400 block mb-1">✨ 2,000개 우주 별 배경</strong>
+                검은 심우주 배경에 2,000개의 별을 무작위로 흩뿌려 진짜 우주 공간 같은 분위기 연출
+              </div>
+              <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700">
+                <strong class="text-purple-400 block mb-1">🎛️ 우측 상단 조작 패널</strong>
+                공전 속도 조절 슬라이더 (0~3배), 일시정지/재생 버튼, 궤도선 보이기 체크박스
+              </div>
+            </div>
+            <div class="p-3 rounded-lg bg-sky-950/40 border border-sky-800/60 text-sky-300 text-sm">
+              💡 프롬프트 복사 ➔ Codex 새 채팅창에 붙여넣기 ➔ 완성 코드를 미리보기로 실행합니다!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================================
+           SLIDE 13: Practice 3 - Interaction & Upgrade
+      ============================================== -->
+      <div class="slide" data-slide="13">
+        <div>
+          <div class="px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/40 text-amber-400 font-bold text-sm inline-block">
+            실습 3 · STEP 2 & 3
+          </div>
+          <h2 class="text-huge-title text-white mt-2">3D 태양계 마우스 조작 & 주석으로 업그레이드</h2>
+          <p class="text-lg text-slate-400 mt-1">마우스로 우주를 탐험하고, 추가 천체를 대화로 자유롭게 더해봅니다.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 my-auto">
+          <!-- Step 2 Controls -->
+          <div class="card-dark p-8 border-amber-500/40 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-lg">2</div>
+              <h3 class="text-card-title text-white">3D 공간 마우스 조작법</h3>
+            </div>
+            <ul class="text-card-body space-y-4 text-slate-300">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-arrows-spin text-amber-400 text-lg mt-1"></i>
+                <div>
+                  <strong class="text-white">마우스 좌클릭 + 드래그 :</strong>
+                  시점 360도 자유 회전 (우주를 둘러봅니다)
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-magnifying-glass-plus text-sky-400 text-lg mt-1"></i>
+                <div>
+                  <strong class="text-white">마우스 휠 스크롤 :</strong>
+                  확대 / 축소 (지구나 토성 고리 바로 앞까지 줌인!)
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-hand-pointer text-emerald-400 text-lg mt-1"></i>
+                <div>
+                  <strong class="text-white">행성 클릭 (Raycaster) :</strong>
+                  행성을 클릭하면 좌측 하단 정보창에 <strong>한국어 이름과 한 줄 설명</strong> 표시!
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Step 3 Custom -->
+          <div class="card-dark p-8 border-emerald-500/40 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-lg">3</div>
+              <h3 class="text-card-title text-white">주석으로 기능 더해보기</h3>
+            </div>
+            <p class="text-sm text-slate-300">
+              이미 완성된 3D 우주에 내 아이디어를 말로 덧붙여봅니다 :
+            </p>
+            <div class="space-y-3">
+              <div class="p-3 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-200 text-sm">
+                🌕 <em>"지구 옆에 지구를 공전하는 <strong>달(Moon)</strong>을 추가해줘"</em>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-200 text-sm">
+                🚀 <em>"태양을 누르면 카메라가 태양 쪽으로 <strong>천천히 빨려 들어가듯 다가가게</strong> 해줘"</em>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-200 text-sm">
+                🎨 <em>"행성마다 <strong>궤도선 색상</strong>을 행성 고유 색과 똑같이 맞춰줘"</em>
+              </div>
+            </div>
+            <div class="text-xs text-emerald-400 font-semibold pt-1">
+              ➔ 3D 모델링이나 수학 공식을 몰라도 말 한마디로 우주가 확장됩니다!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================================
+           SLIDE 14: Practice 4 - Air Drawing Overview
+      ============================================== -->
+      <div class="slide" data-slide="14">
+        <div>
+          <div class="px-4 py-1.5 rounded-full bg-rose-500/10 border border-rose-400/40 text-rose-400 font-bold text-sm inline-block">
+            실습 4 · AI 비전 인터랙션
+          </div>
+          <h2 class="text-huge-title text-white mt-2">손가락으로 허공에 그림 그리기 (허공 그림판)</h2>
+          <p class="text-lg text-slate-400 mt-1">구글 MediaPipe AI가 내 손의 21개 관절을 실시간 인식하여 마우스 없이 그림을 그립니다.</p>
+        </div>
+
+        <div class="grid grid-cols-12 gap-6 my-auto">
+          <!-- Left: AI Vision Info -->
+          <div class="col-span-5 card-dark p-6 border-rose-500/40 space-y-4">
+            <h3 class="text-card-title text-rose-400 flex items-center gap-2">
+              <i class="fa-solid fa-camera"></i> 구글 MediaPipe AI 비전
+            </h3>
+            <div class="p-4 rounded-xl bg-slate-800/60 border border-slate-700 space-y-2">
+              <div class="text-xs text-rose-400 font-bold">21개 관절 실시간 추적</div>
+              <p class="text-sm text-slate-200 leading-relaxed">
+                웹캠 영상에서 손가락 마디마디(21개 랜드마크)의 좌표를 밀리초 단위로 찾아냅니다.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-800/60 border border-slate-700 space-y-2">
+              <div class="text-xs text-amber-400 font-bold">마우스도, 펜도 필요 없음!</div>
+              <p class="text-sm text-slate-200 leading-relaxed">
+                검지 끝을 따라 화면 위에 화려한 네온사인 선이 그려집니다. 손떨림 방지 스무딩 탑재!
+              </p>
+            </div>
+            <div class="p-3 rounded-lg bg-emerald-950/40 border border-emerald-800/60 text-xs text-emerald-300">
+              🔒 <strong>보안 안심 :</strong> 영상은 서버로 전송되지 않고 내 컴퓨터 브라우저 안에서만 처리됩니다.
+            </div>
+          </div>
+
+          <!-- Right: UI Layout -->
+          <div class="col-span-7 card-dark p-6 border-purple-500/40 space-y-4">
+            <h3 class="text-card-title text-purple-400 flex items-center gap-2">
+              <i class="fa-solid fa-desktop"></i> 허공 그림판 화면 구성
+            </h3>
+            <div class="space-y-3 text-slate-200 text-sm">
+              <div class="p-3 rounded-lg bg-slate-800/80 border border-slate-700 flex items-center gap-3">
+                <i class="fa-solid fa-video text-rose-400 text-xl w-6"></i>
+                <div><strong class="text-white">거울 반전 웹캠 :</strong> 거울을 보듯 내 움직임과 정확히 일치하도록 좌우 반전 처리</div>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-800/80 border border-slate-700 flex items-center gap-3">
+                <i class="fa-solid fa-palette text-amber-400 text-xl w-6"></i>
+                <div><strong class="text-white">7색 네온 팔레트 :</strong> 빨·주·노·초·파·보·흰 동그라미 (손가락을 대면 색 변경)</div>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-800/80 border border-slate-700 flex items-center gap-3">
+                <i class="fa-solid fa-sliders text-sky-400 text-xl w-6"></i>
+                <div><strong class="text-white">상태판 & 도구 버튼 :</strong> ✏️그리는중 / ✋펜들기 / 굵게·가늘게 / <strong>[그림 저장]</strong></div>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-800/80 border border-slate-700 flex items-center gap-3">
+                <i class="fa-solid fa-file-image text-emerald-400 text-xl w-6"></i>
+                <div><strong class="text-white">PNG 사진 저장 :</strong> 내가 그린 멋진 네온 그림을 <code>허공그림.png</code> 파일로 다운로드</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================================
+           SLIDE 15: Practice 4 - 4 Gestures (Large!)
+      ============================================== -->
+      <div class="slide" data-slide="15">
+        <div>
+          <div class="px-4 py-1.5 rounded-full bg-rose-500/10 border border-rose-400/40 text-rose-400 font-bold text-sm inline-block">
+            실습 4 · 핵심 손동작 마스터
+          </div>
+          <h2 class="text-huge-title text-white mt-2">🖐️ 꼭 외워야 할 4가지 손짓 제스처</h2>
+          <p class="text-lg text-slate-400 mt-1">손가락 모양에 따라 모드가 즉시 바뀝니다. 멀리서도 카메라에 손바닥이 잘 보이게 해주세요.</p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-5 my-auto">
+          <!-- Gesture 1 -->
+          <div class="card-dark p-6 border-sky-500/50 flex flex-col justify-between text-center">
+            <div>
+              <div class="text-5xl mb-3">☝️</div>
+              <h3 class="text-2xl font-bold text-sky-400 mb-2">검지만 펴기</h3>
+              <div class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 font-bold text-xs inline-block mb-4">
+                ✏️ 그리기 모드
+              </div>
+              <p class="text-card-body text-slate-200">
+                검지 끝에 <strong class="text-white">속이 찬 원</strong>이 생기며 허공을 움직이는 대로 네온 선이 그려집니다.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-700 text-xs text-slate-400">
+              다른 손가락은 꼭 접어주세요!
+            </div>
+          </div>
+
+          <!-- Gesture 2 -->
+          <div class="card-dark p-6 border-emerald-500/50 flex flex-col justify-between text-center">
+            <div>
+              <div class="text-5xl mb-3">✌️</div>
+              <h3 class="text-2xl font-bold text-emerald-400 mb-2">검지 + 중지 펴기</h3>
+              <div class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-xs inline-block mb-4">
+                ✋ 펜 들기 모드
+              </div>
+              <p class="text-card-body text-slate-200">
+                검지 끝에 <strong class="text-white">속이 빈 원</strong>이 생기며 선을 그리지 않고 이동만 합니다.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-700 text-xs text-slate-400">
+              선과 선을 끊을 때 사용!
+            </div>
+          </div>
+
+          <!-- Gesture 3 -->
+          <div class="card-dark p-6 border-rose-500/50 flex flex-col justify-between text-center">
+            <div>
+              <div class="text-5xl mb-3">🖐️</div>
+              <h3 class="text-2xl font-bold text-rose-400 mb-2">5손가락 펴고 1초</h3>
+              <div class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 font-bold text-xs inline-block mb-4">
+                🧽 모두 지우기
+              </div>
+              <p class="text-card-body text-slate-200">
+                손바닥에 <strong class="text-white">원형 게이지</strong>가 채워지고 1초 후 도화지 전체가 깨끗이 지워집니다.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-700 text-xs text-slate-400">
+              새로 그릴 때 한번에 싹!
+            </div>
+          </div>
+
+          <!-- Gesture 4 -->
+          <div class="card-dark p-6 border-amber-500/50 flex flex-col justify-between text-center">
+            <div>
+              <div class="text-5xl mb-3">🎯</div>
+              <h3 class="text-2xl font-bold text-amber-400 mb-2">색 원 위에 0.6초</h3>
+              <div class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 font-bold text-xs inline-block mb-4">
+                🎨 색상 바꾸기
+              </div>
+              <p class="text-card-body text-slate-200">
+                ✌️펜을 든 채 상단 색상 동그라미 위에 검지를 대면 원이 커지며 <strong class="text-white">해당 색으로 변경</strong>됩니다.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-700 text-xs text-slate-400">
+              마우스 클릭으로도 변경 가능!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================================
+           SLIDE 16: Practice 4 - Troubleshooting & Camera
+      ============================================== -->
+      <div class="slide" data-slide="16">
+        <div>
+          <div class="px-4 py-1.5 rounded-full bg-rose-500/10 border border-rose-400/40 text-rose-400 font-bold text-sm inline-block">
+            실습 4 · 실행 & 문제 해결
+          </div>
+          <h2 class="text-huge-title text-white mt-2">웹캠 실행 가이드 & 인식률 200% 높이는 팁</h2>
+          <p class="text-lg text-slate-400 mt-1">카메라 권한을 허용하고, 거리를 50cm 이상 유지해야 손이 한눈에 인식됩니다.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 my-auto">
+          <!-- Best practice tips -->
+          <div class="card-dark p-8 border-emerald-500/40 space-y-4">
+            <h3 class="text-card-title text-emerald-400 flex items-center gap-2">
+              <i class="fa-solid fa-thumbs-up"></i> 손 인식이 잘 되는 4대 원칙
+            </h3>
+            <ul class="text-card-body space-y-4 text-slate-200">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-ruler-horizontal text-sky-400 text-lg mt-1"></i>
+                <div>
+                  <strong class="text-white">거리 50cm 유지 :</strong>
+                  손목부터 손가락 끝 전체가 웹캠 화면 안에 다 들어오도록 떨어져 앉습니다.
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-sun text-amber-400 text-lg mt-1"></i>
+                <div>
+                  <strong class="text-white">밝은 조명 환경 :</strong>
+                  역광이나 너무 어두운 곳을 피하고, 얼굴과 손에 빛이 잘 드는 곳에서 진행합니다.
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-hand text-emerald-400 text-lg mt-1"></i>
+                <div>
+                  <strong class="text-white">손바닥을 카메라 쪽으로 :</strong>
+                  손등보다는 손바닥이 웹캠을 마주 볼 때 관절 점 21개가 훨씬 정확하게 잡힙니다.
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Troubleshooting -->
+          <div class="card-dark p-8 border-rose-500/40 space-y-4">
+            <h3 class="text-card-title text-rose-400 flex items-center gap-2">
+              <i class="fa-solid fa-triangle-exclamation"></i> 미리보기에서 카메라가 안 켜질 때
+            </h3>
+            <p class="text-sm text-slate-300">
+              ChatGPT 미리보기 화면 보안 정책 때문에 웹캠 사용이 막힐 수 있습니다. 당황하지 마세요!
+            </p>
+            <div class="space-y-3 text-card-body text-slate-200">
+              <div class="p-3 rounded-lg bg-slate-800/80 border border-slate-700">
+                1. 코드를 복사해 컴퓨터에 <strong>air-draw.html</strong> 파일로 저장
+              </div>
+              <div class="p-3 rounded-lg bg-slate-800/80 border border-slate-700">
+                2. 저장한 파일을 <strong>크롬(Chrome) 브라우저</strong>로 직접 열기
+              </div>
+              <div class="p-3 rounded-lg bg-slate-800/80 border border-slate-700">
+                3. 크롬 팝업창에서 <strong>[카메라 사용 허용]</strong>을 클릭!
+              </div>
+            </div>
+            <div class="text-xs text-rose-300 font-semibold pt-1">
+              ➔ 로컬 파일로 열면 100% 정상 작동하며 성능도 훨씬 빠릅니다!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================================
+           SLIDE 17: Troubleshooting Formula
+      ============================================== -->
+      <div class="slide" data-slide="17">
+        <div>
+          <div class="px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/40 text-amber-400 font-bold text-sm inline-block">
+            골든 룰 · 문제 해결 공식
+          </div>
+          <h2 class="text-huge-title text-white mt-2">❌ "안 돼요" 금지! AI에게 전달하는 3단계 공식</h2>
+          <p class="text-lg text-slate-400 mt-1">원인을 명확히 말해야 AI가 엉뚱한 코드를 뒤엎지 않고 그 문제만 콕 집어 고칩니다.</p>
+        </div>
+
+        <div class="grid grid-cols-12 gap-6 my-auto">
+          <!-- Comparison -->
+          <div class="col-span-5 card-dark p-6 border-rose-500/40 space-y-4">
+            <h3 class="text-card-title text-rose-400">❌ 나쁜 질문 vs ⭕ 좋은 질문</h3>
+            <div class="p-4 rounded-xl bg-rose-950/40 border border-rose-800/60 text-sm space-y-2">
+              <strong class="text-rose-400 block">❌ 나쁜 질문 :</strong>
+              <p class="text-slate-300"><em>"게임이 안 돼요. 고쳐주세요."</em></p>
+              <div class="text-xs text-rose-300">➔ AI는 어디가 안 되는지 몰라 멀쩡한 코드까지 다 바꿔버립니다.</div>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-950/40 border border-emerald-800/60 text-sm space-y-2">
+              <strong class="text-emerald-400 block">⭕ 완벽한 질문 :</strong>
+              <p class="text-slate-200 font-medium"><em>"바구니로 별을 받았는데 점수가 0에서 안 올라갑니다. 기대 결과는 별을 받을 때마다 1점씩 오르는 것입니다. 다른 부분은 건드리지 말고 이 문제만 고쳐주세요."</em></p>
+            </div>
+          </div>
+
+          <!-- 3 Step Formula -->
+          <div class="col-span-7 card-dark p-6 border-sky-500/40 space-y-4">
+            <h3 class="text-card-title text-sky-400 flex items-center gap-2">
+              <i class="fa-solid fa-list-ol"></i> 마법의 오류 보고 3단계 공식
+            </h3>
+            <div class="space-y-3 text-card-body text-slate-200">
+              <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700 flex items-start gap-4">
+                <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold text-base shrink-0">1</span>
+                <div>
+                  <strong class="text-white block mb-0.5">내가 한 행동 (Action)</strong>
+                  <span class="text-slate-300 text-sm">"미리보기에서 [게임 시작]을 누르고 마우스로 바구니를 움직였습니다."</span>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700 flex items-start gap-4">
+                <span class="w-8 h-8 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-base shrink-0">2</span>
+                <div>
+                  <strong class="text-white block mb-0.5">화면에 나타난 현상 (Result)</strong>
+                  <span class="text-slate-300 text-sm">"별과 부딪혔는데도 점수가 0점에서 변하지 않고 그대로 머뭅니다."</span>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700 flex items-start gap-4">
+                <span class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-base shrink-0">3</span>
+                <div>
+                  <strong class="text-white block mb-0.5">내가 기대했던 결과 (Expected)</strong>
+                  <span class="text-slate-300 text-sm">"별을 받을 때마다 점수가 +1점씩 올라가야 정상입니다. 이 부분만 고쳐주세요."</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================================
+           SLIDE 18: Summary & Final Wrap-up
+      ============================================== -->
+      <div class="slide" data-slide="18">
+        <div>
+          <div class="px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/40 text-sky-300 font-bold text-sm inline-block">
+            SUMMARY & WRAP-UP
+          </div>
+          <h2 class="text-huge-title text-white mt-2">바이브코딩의 기본 흐름 & 오늘 나의 결실</h2>
+          <p class="text-lg text-slate-400 mt-1">4가지 결과물은 전혀 달랐지만, 만드는 원리는 하나였습니다!</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 my-auto">
+          <!-- The Vibe Cycle -->
+          <div class="card-dark p-8 border-sky-500/40 space-y-4">
+            <h3 class="text-card-title text-sky-400 flex items-center gap-2">
+              <i class="fa-solid fa-arrows-spin"></i> 바이브코딩 3단계 핵심 사이클
+            </h3>
+            <div class="space-y-4 text-card-body text-slate-200">
+              <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700">
+                <strong class="text-amber-400 block text-lg mb-1">1. 원하는 것을 말로 구체적으로 설명</strong>
+                화면 정보, 구성, 동작, 결과 형식을 빠짐없이 프롬프트에 담아 전송
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700">
+                <strong class="text-sky-400 block text-lg mb-1">2. 화면에서 직접 작동 확인</strong>
+                미리보기와 브라우저에서 버튼을 누르고 플레이하며 기대와 맞는지 검증
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700">
+                <strong class="text-emerald-400 block text-lg mb-1">3. 주석과 대화로 고쳐나가기</strong>
+                코드를 직접 고치지 않고, 바꾸고 싶은 부분을 짚어 말로 지시
+              </div>
+            </div>
+          </div>
+
+          <!-- Today's Outputs -->
+          <div class="card-dark p-8 border-emerald-500/40 space-y-4">
+            <h3 class="text-card-title text-emerald-400 flex items-center gap-2">
+              <i class="fa-solid fa-trophy"></i> 오늘 완성한 나만의 4대 포트폴리오
+            </h3>
+            <ul class="text-card-body space-y-3 text-slate-200">
+              <li class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold text-sm">1</span>
+                <span>내 컴퓨터에서 열리는 <strong>동네 빵집 웹</strong> (<code>index.html</code>)</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">2</span>
+                <span>주석으로 아이템을 개조한 <strong>나만의 별 받기 게임</strong></span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-sm">3</span>
+                <span>마우스로 360도 돌려보는 <strong>3D 태양계 탐험</strong></span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold text-sm">4</span>
+                <span>손가락으로 허공에 그린 네온 사진 (<code>허공그림.png</code>)</span>
+              </li>
+            </ul>
+            <div class="mt-4 p-4 rounded-xl bg-slate-900 border border-slate-700 text-center">
+              <span class="text-white font-bold text-lg">"사람은 기획하고 설명하며, 코딩은 AI가 합니다!"</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center text-slate-400 text-sm">
+          수고 많으셨습니다! 다음 시간에는 내가 만든 웹과 게임을 전 세계에 공개하는 <strong>배포(Deploy)</strong>를 진행합니다.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 18;
+
+    function updateSlide() {
+      document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+      const activeEl = document.querySelector(`.slide[data-slide="${currentSlide}"]`);
+      if (activeEl) activeEl.classList.add('active');
+      document.getElementById('slideCounter').innerText = currentSlide;
+      document.getElementById('totalSlides').innerText = totalSlides;
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+          alert(`전체화면 오류: ${err.message}`);
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    // Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        toggleFullscreen();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        currentSlide = 1;
+        updateSlide();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        currentSlide = totalSlides;
+        updateSlide();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funky Disco Pop 120 BPM - Pure Instrumental</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    body { font-family: 'Pretendard', sans-serif; }
+    
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin-slow 2.5s linear infinite;
+    }
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+    .glow-disco {
+      box-shadow: 0 0 35px rgba(236, 72, 153, 0.35), 0 0 70px rgba(168, 85, 247, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center justify-center p-4 selection:bg-pink-500 selection:text-white">
+
+  <!-- Background Ambient Glow -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-pink-600/20 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber-500/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <main class="relative z-10 w-full max-w-xl bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-xl space-y-6 glow-disco">
+    
+    <!-- Header Badge & Title -->
+    <div class="text-center space-y-2">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-400 text-xs font-semibold uppercase tracking-wider">
+        <i class="fa-solid fa-compact-disc animate-spin"></i>
+        <span>120 BPM • Pure Instrumental</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-300 to-amber-300">
+        Funky Disco Pop
+      </h1>
+      <p class="text-xs text-slate-400">Punchy Brass • Slap Bass • Wah Guitar • Four-on-the-Floor</p>
+    </div>
+
+    <!-- Vinyl Record Player Graphic -->
+    <div class="flex justify-center items-center py-2">
+      <div class="relative w-48 h-48 sm:w-56 sm:h-56">
+        <!-- Vinyl Body -->
+        <div id="vinyl-disc" class="w-full h-full rounded-full bg-slate-950 border-4 border-slate-800 shadow-2xl flex items-center justify-center relative overflow-hidden animate-spin-slow vinyl-paused transition-all duration-300">
+          <!-- Grooves -->
+          <div class="absolute inset-4 rounded-full border border-slate-800/80"></div>
+          <div class="absolute inset-8 rounded-full border border-slate-800/60"></div>
+          <div class="absolute inset-12 rounded-full border border-slate-800/40"></div>
+          <!-- Label Center -->
+          <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-pink-500 to-purple-600 flex flex-col items-center justify-center shadow-inner text-center p-1">
+            <span class="text-[9px] font-bold text-white tracking-widest uppercase">DISCO</span>
+            <span class="text-[8px] text-pink-100 font-medium">120 BPM</span>
+            <div class="w-2 h-2 rounded-full bg-slate-950 mt-1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visualizer Canvas -->
+    <div class="w-full bg-slate-950/80 rounded-2xl p-3 border border-slate-800/60 flex items-center justify-center">
+      <canvas id="visualizer-canvas" class="w-full h-16 rounded-lg"></canvas>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="main-audio" src="./funky_disco_pop_120bpm.wav" preload="auto"></audio>
+
+    <!-- Playback Controls -->
+    <div class="space-y-3">
+      <!-- Time Bar -->
+      <div class="space-y-1">
+        <div class="flex justify-between text-xs text-slate-400 font-mono">
+          <span id="current-time">00:00</span>
+          <span id="total-duration">00:32</span>
+        </div>
+        <input id="seek-bar" type="range" min="0" max="100" value="0" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-pink-500">
+      </div>
+
+      <!-- Main Buttons -->
+      <div class="flex items-center justify-center gap-4 pt-2">
+        <button id="btn-restart" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition active:scale-95" title="처음부터">
+          <i class="fa-solid fa-backward-step text-sm"></i>
+        </button>
+
+        <button id="btn-play-pause" class="w-16 h-16 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white flex items-center justify-center shadow-lg shadow-pink-500/30 transition transform hover:scale-105 active:scale-95">
+          <i id="play-icon" class="fa-solid fa-play text-xl ml-1"></i>
+        </button>
+
+        <button id="btn-loop" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition active:scale-95" title="반복 재생 (Loop)">
+          <i id="loop-icon" class="fa-solid fa-repeat text-sm"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Details & File Info -->
+    <div class="grid grid-cols-2 gap-3 text-xs">
+      <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800/80">
+        <span class="text-slate-500 block mb-1">트랙 정보</span>
+        <span class="font-bold text-slate-200">32초 루프 • 120 BPM</span>
+        <span class="text-pink-400 block mt-0.5">Four-on-the-Floor Pop</span>
+      </div>
+      <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800/80">
+        <span class="text-slate-500 block mb-1">사운드 구성</span>
+        <span class="font-bold text-slate-200">Punchy Brass, Slap Bass</span>
+        <span class="text-purple-400 block mt-0.5">Wah Guitar, Disco Drums</span>
+      </div>
+    </div>
+
+    <!-- Download WAV & Open Location Action -->
+    <div class="pt-1 flex gap-2">
+      <a href="./funky_disco_pop_120bpm.wav" download="funky_disco_pop_120bpm.wav" class="flex-1 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 border border-slate-700 transition">
+        <i class="fa-solid fa-download text-pink-400"></i>
+        <span>WAV 음원 다운로드 (5.4MB)</span>
+      </a>
+      <button id="btn-copy-prompt" class="py-3 px-4 rounded-xl bg-purple-900/30 hover:bg-purple-900/50 border border-purple-500/30 text-purple-300 text-xs font-semibold flex items-center gap-1.5 transition">
+        <i class="fa-regular fa-copy"></i>
+        <span id="copy-btn-text">AI 프롬프트 복사</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Script for Player & Audio Visualizer -->
+  <script>
+    const audio = document.getElementById('main-audio');
+    const playBtn = document.getElementById('btn-play-pause');
+    const playIcon = document.getElementById('play-icon');
+    const restartBtn = document.getElementById('btn-restart');
+    const loopBtn = document.getElementById('btn-loop');
+    const loopIcon = document.getElementById('loop-icon');
+    const seekBar = document.getElementById('seek-bar');
+    const currentTimeEl = document.getElementById('current-time');
+    const totalDurationEl = document.getElementById('total-duration');
+    const vinyl = document.getElementById('vinyl-disc');
+    const canvas = document.getElementById('visualizer-canvas');
+    const ctx = canvas.getContext('2d');
+    const copyPromptBtn = document.getElementById('btn-copy-prompt');
+    const copyBtnText = document.getElementById('copy-btn-text');
+
+    let audioCtx = null;
+    let analyser = null;
+    let source = null;
+    let isLooping = true;
+    audio.loop = true;
+    loopIcon.classList.add('text-pink-400');
+
+    // Format mm:ss
+    function formatTime(sec) {
+      if (isNaN(sec)) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    // Canvas init
+    function resizeCanvas() {
+      canvas.width = canvas.clientWidth * window.devicePixelRatio;
+      canvas.height = canvas.clientHeight * window.devicePixelRatio;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function setupWebAudio() {
+      if (audioCtx) return;
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 64;
+      source = audioCtx.createMediaElementSource(audio);
+      source.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      drawVisualizer();
+    }
+
+    function drawVisualizer() {
+      requestAnimationFrame(drawVisualizer);
+      const bufferLength = analyser.frequencyBinCount;
+      const dataArray = new Uint8Array(bufferLength);
+      analyser.getByteFrequencyData(dataArray);
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const barWidth = (canvas.width / bufferLength) * 0.8;
+      let x = 0;
+
+      for (let i = 0; i < bufferLength; i++) {
+        const barHeight = (dataArray[i] / 255) * canvas.height;
+        const grad = ctx.createLinearGradient(0, canvas.height, 0, 0);
+        grad.addColorStop(0, '#ec4899');
+        grad.addColorStop(0.5, '#a855f7');
+        grad.addColorStop(1, '#fde047');
+
+        ctx.fillStyle = grad;
+        ctx.fillRect(x, canvas.height - barHeight, barWidth, barHeight);
+        x += barWidth + (canvas.width / bufferLength) * 0.2;
+      }
+    }
+
+    // Play/Pause
+    playBtn.addEventListener('click', () => {
+      setupWebAudio();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      if (audio.paused) {
+        audio.play();
+        playIcon.classList.remove('fa-play', 'ml-1');
+        playIcon.classList.add('fa-pause');
+        vinyl.classList.remove('vinyl-paused');
+      } else {
+        audio.pause();
+        playIcon.classList.remove('fa-pause');
+        playIcon.classList.add('fa-play', 'ml-1');
+        vinyl.classList.add('vinyl-paused');
+      }
+    });
+
+    restartBtn.addEventListener('click', () => {
+      audio.currentTime = 0;
+      if (audio.paused) {
+        playBtn.click();
+      }
+    });
+
+    loopBtn.addEventListener('click', () => {
+      isLooping = !isLooping;
+      audio.loop = isLooping;
+      if (isLooping) {
+        loopIcon.classList.add('text-pink-400');
+      } else {
+        loopIcon.classList.remove('text-pink-400');
+      }
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      if (audio.duration) {
+        const progress = (audio.currentTime / audio.duration) * 100;
+        seekBar.value = progress;
+        currentTimeEl.textContent = formatTime(audio.currentTime);
+      }
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+      totalDurationEl.textContent = formatTime(audio.duration);
+    });
+
+    seekBar.addEventListener('input', () => {
+      if (audio.duration) {
+        audio.currentTime = (seekBar.value / 100) * audio.duration;
+      }
+    });
+
+    audio.addEventListener('ended', () => {
+      if (!isLooping) {
+        playIcon.classList.remove('fa-pause');
+        playIcon.classList.add('fa-play', 'ml-1');
+        vinyl.classList.add('vinyl-paused');
+      }
+    });
+
+    // Copy Prompt
+    const promptText = "Instrumental, no vocals, no singing, purely instrumental, funky disco pop, punchy brass section hooks, slap bass, wah guitar, four-on-the-floor, joyful and glamorous, 120 BPM";
+    copyPromptBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(promptText);
+        copyBtnText.textContent = "복사 완료!";
+        setTimeout(() => {
+          copyBtnText.textContent = "AI 프롬프트 복사";
+        }, 2000);
+      } catch (err) {
+        alert("프롬프트: " + promptText);
+      }
+    });
+  </script>
+</body>
+</html>

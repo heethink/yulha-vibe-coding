@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오늘 뭐 먹지? 냉장고 파먹기 룰렛</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Canvas Confetti for 폭죽 효과 -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- Lucide Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    body { font-family: 'Pretendard', sans-serif; }
+    .roulette-board {
+      transition: transform 3.5s cubic-bezier(0.15, 0.9, 0.25, 1);
+    }
+  </style>
+</head>
+<body class="bg-amber-50 min-h-screen flex justify-center items-start sm:py-8">
+
+  <!-- 모바일 프레임 컨테이너 -->
+  <div class="w-full max-w-md bg-white min-h-screen sm:min-h-[850px] sm:rounded-3xl shadow-xl flex flex-col justify-between overflow-hidden relative border border-amber-100">
+    
+    <!-- 상단 헤더 -->
+    <header class="bg-gradient-to-r from-orange-400 to-amber-500 p-6 text-white text-center shadow-md">
+      <div class="inline-block p-2 bg-white/20 rounded-full mb-2">
+        <i class="fa-solid fa-utensils text-2xl"></i>
+      </div>
+      <h1 class="text-2xl font-bold tracking-tight">오늘 저녁 뭐 해먹지? 🍳</h1>
+      <p class="text-orange-100 text-sm mt-1">냉장고 속 재료로 초간단 메뉴 추천!</p>
+    </header>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="p-5 flex-1 space-y-6">
+      
+      <!-- 1. 냉장고 재료 선택 섹션 -->
+      <section class="bg-amber-50/70 p-4 rounded-2xl border border-amber-200/60">
+        <div class="flex justify-between items-center mb-3">
+          <h2 class="text-sm font-bold text-amber-900 flex items-center gap-1.5">
+            <i class="fa-solid fa-box-open text-orange-500"></i>
+            우리 집 냉장고 재료 (선택)
+          </h2>
+          <span class="text-xs text-amber-700" id="selected-count">2개 선택됨</span>
+        </div>
+
+        <!-- 기본 재료 태그 리스트 -->
+        <div class="flex flex-wrap gap-1.5" id="ingredients-container">
+          <button class="ing-tag px-3 py-1.5 rounded-full text-xs font-medium border transition-all duration-200 bg-orange-500 text-white border-orange-500 shadow-sm" data-ing="계란">🥚 계란</button>
+          <button class="ing-tag px-3 py-1.5 rounded-full text-xs font-medium border transition-all duration-200 bg-orange-500 text-white border-orange-500 shadow-sm" data-ing="김치">🥬 김치</button>
+          <button class="ing-tag px-3 py-1.5 rounded-full text-xs font-medium border transition-all duration-200 bg-white text-gray-700 border-gray-200 hover:border-orange-300" data-ing="스팸">🥓 스팸/햄</button>
+          <button class="ing-tag px-3 py-1.5 rounded-full text-xs font-medium border transition-all duration-200 bg-white text-gray-700 border-gray-200 hover:border-orange-300" data-ing="두부">🧊 두부</button>
+          <button class="ing-tag px-3 py-1.5 rounded-full text-xs font-medium border transition-all duration-200 bg-white text-gray-700 border-gray-200 hover:border-orange-300" data-ing="양파">🧅 양파</button>
+          <button class="ing-tag px-3 py-1.5 rounded-full text-xs font-medium border transition-all duration-200 bg-white text-gray-700 border-gray-200 hover:border-orange-300" data-ing="돼지고기">🥩 돼지고기</button>
+          <button class="ing-tag px-3 py-1.5 rounded-full text-xs font-medium border transition-all duration-200 bg-white text-gray-700 border-gray-200 hover:border-orange-300" data-ing="대파">🌱 대파</button>
+          <button class="ing-tag px-3 py-1.5 rounded-full text-xs font-medium border transition-all duration-200 bg-white text-gray-700 border-gray-200 hover:border-orange-300" data-ing="라면">🍜 라면</button>
+        </div>
+
+        <!-- 재료 직접 추가 입력창 -->
+        <div class="mt-3 flex gap-2">
+          <input type="text" id="custom-ing-input" placeholder="새 재료 입력 (예: 참치캔)" class="flex-1 px-3 py-1.5 text-xs rounded-xl border border-amber-200 focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white">
+          <button id="add-ing-btn" class="px-3 py-1.5 bg-amber-200 text-amber-900 rounded-xl text-xs font-semibold hover:bg-amber-300 transition">추가</button>
+        </div>
+      </section>
+
+      <!-- 2. 룰렛 시각 영역 -->
+      <section class="flex flex-col items-center justify-center py-2">
+        <!-- 룰렛 포인터 핀 -->
+        <div class="z-10 -mb-3 text-red-500 text-2xl drop-shadow-md animate-bounce">
+          <i class="fa-solid fa-location-pin"></i>
+        </div>
+
+        <!-- 룰렛 휠 원판 -->
+        <div class="relative w-56 h-56 rounded-full border-4 border-amber-400 shadow-lg overflow-hidden bg-white flex items-center justify-center">
+          <canvas id="roulette-canvas" width="224" height="224" class="roulette-board"></canvas>
+          <!-- 중앙 축 코어 -->
+          <div class="absolute w-12 h-12 bg-gradient-to-tr from-amber-500 to-orange-400 rounded-full shadow-inner flex items-center justify-center border-2 border-white z-10 pointer-events-none">
+            <span class="text-white text-xs font-bold">START</span>
+          </div>
+        </div>
+
+        <!-- 상태 안내 문구 및 실시간 후보 요리 배지 -->
+        <div class="w-full mt-4 text-center">
+          <p id="status-msg" class="text-xs font-semibold text-amber-900 mb-2">선택한 재료에 맞는 요리가 실시간으로 룰렛에 채워집니다.</p>
+          <div id="active-menu-badges" class="flex flex-wrap justify-center gap-1.5 px-2 min-h-[30px]">
+            <!-- 실시간 후보 요리 목록이 여기에 배지로 뜸 -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 하단 액션 버튼 -->
+    <footer class="p-5 bg-white border-t border-gray-100">
+      <button id="spin-btn" class="w-full py-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white rounded-2xl font-bold text-lg shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 hover:brightness-105 active:scale-95 transition-all flex items-center justify-center gap-2">
+        <i class="fa-solid fa-dice"></i>
+        오늘의 메뉴 추천받기!
+      </button>
+    </footer>
+
+    <!-- 결과 모달 팝업 -->
+    <div id="result-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-sm rounded-3xl p-6 text-center shadow-2xl space-y-4 animate-scale-up">
+        
+        <div class="w-16 h-16 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">
+          <span id="modal-icon">🍳</span>
+        </div>
+
+        <div>
+          <span class="inline-block px-3 py-1 bg-amber-100 text-amber-800 text-xs font-semibold rounded-full mb-1.5">오늘의 당첨 메뉴</span>
+          <h3 id="modal-title" class="text-2xl font-extrabold text-gray-800">김치 볶음밥</h3>
+          <p id="modal-desc" class="text-xs text-gray-500 mt-1">계란 + 김치로 10분 만에 뚝딱!</p>
+        </div>
+
+        <!-- 초간단 레시피 안내 -->
+        <div class="bg-amber-50/80 p-3.5 rounded-2xl text-left border border-amber-200/50 space-y-1.5">
+          <p class="text-xs font-bold text-amber-900 flex items-center gap-1">
+            <i class="fa-solid fa-fire-burner text-orange-500"></i> 초간단 3단계 레시피
+          </p>
+          <ol id="modal-recipe" class="text-xs text-gray-600 list-decimal list-inside space-y-1">
+            <li>팬에 기름을 두르고 대파와 김치를 볶습니다.</li>
+            <li>밥을 넣고 골고루 볶아준 뒤 참기름을 두릅니다.</li>
+            <li>노릇하게 부친 반숙 계란후라이를 올리면 완성!</li>
+          </ol>
+        </div>
+
+        <!-- 모달 버튼 -->
+        <div class="flex gap-2 pt-2">
+          <button id="close-modal-btn" class="flex-1 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl text-sm transition">
+            닫기
+          </button>
+          <button id="retry-btn" class="flex-1 py-3 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-xl text-sm transition shadow-md shadow-orange-500/20">
+            다시 뽑기 🎲
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 동작 스크립트 -->
+  <script>
+    // 메뉴 데이터베이스 (각 요리별 포함 재료 태그 매핑)
+    const allRecipes = [
+      { name: "김치 볶음밥", ingredients: ["김치", "계란", "대파"], icon: "🍳", desc: "김치와 계란으로 만드는 국민 힐링푸드", recipe: ["대파와 김치를 잘게 썰어 기름에 달달 볶기", "밥과 굴소스(또는 간장) 한 스푼 넣고 볶기", "반숙 계란후라이 얹어 비벼 먹기!"] },
+      { name: "스팸 김치찌개", ingredients: ["스팸", "김치", "두부", "대파", "양파"], icon: "🍲", desc: "실패 없는 깊은 맛의 보증수표", recipe: ["스팸을 한 입 크기로 썰어 냄비에 먼저 굽기", "김치와 고춧가루를 넣고 볶다가 물 붓기", "두부와 대파를 넣고 10분간 보글보글 끓이기"] },
+      { name: "치즈 계란말이", ingredients: ["계란", "대파", "양파"], icon: "🍱", desc: "냉장고 채소 몽땅 털어 넣는 고소한 반찬", recipe: ["계란 3~4개를 풀고 다진 파와 양파 넣기", "약불에서 천천히 말아가며 모양 잡기", "케첩 콕 찍어 따뜻한 밥과 함께 즐기기"] },
+      { name: "양파 두부조림", ingredients: ["두부", "양파", "대파"], icon: "🥘", desc: "매콤달콤 밥도둑 메인 반찬", recipe: ["두부를 도톰하게 썰어 노릇하게 부치기", "양파를 듬뿍 썰어 간장, 고춧가루 양념장 만들기", "두부 위에 양념장을 붓고 5분간 조려내기"] },
+      { name: "파기름 대파라면", ingredients: ["라면", "대파", "계란"], icon: "🍜", desc: "평범한 라면의 초특급 변신", recipe: ["송송 썬 대파를 식용유에 볶아 파기름 내기", "물을 붓고 끓으면 라면과 스프 넣기", "계란을 풀어 넣고 국물과 함께 흡입하기"] },
+      { name: "돼지고기 두루치기", ingredients: ["돼지고기", "양파", "대파"], icon: "🥩", desc: "든든하고 푸짐한 저녁 한 끼", recipe: ["돼지고기에 고추장, 설탕, 다진마늘 양념하기", "양파와 대파를 넣고 센 불에 빠르게 볶기", "통깨를 솔솔 뿌려 쌈 채소와 함께 먹기"] },
+      { name: "스팸 계란 덮밥", ingredients: ["스팸", "계란", "양파"], icon: "🍚", desc: "달콤짭조름한 단짠단짠 한그릇 요리", recipe: ["스팸과 양파를 깍둑썰기하여 간장, 설탕에 조리기", "스크램블 에그를 만들어 밥 위에 얹기", "조린 스팸과 양파를 올리고 마요네즈 슥슥 뿌리기"] },
+      { name: "두부 김치볶음", ingredients: ["두부", "김치", "돼지고기"], icon: "🥢", desc: "막걸리가 생각나는 매콤 고소한 조합", recipe: ["두부를 끓는 물에 데쳐 먹기 좋게 썰기", "김치와 돼지고기를 참기름에 달달 볶기", "따끈한 두부 위에 볶음김치 올려 한입에 쏙!"] }
+    ];
+
+    const canvas = document.getElementById('roulette-canvas');
+    const ctx = canvas.getContext('2d');
+    const spinBtn = document.getElementById('spin-btn');
+    const resultModal = document.getElementById('result-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const retryBtn = document.getElementById('retry-btn');
+    const customIngInput = document.getElementById('custom-ing-input');
+    const addIngBtn = document.getElementById('add-ing-btn');
+    const ingContainer = document.getElementById('ingredients-container');
+    const selectedCount = document.getElementById('selected-count');
+    const statusMsg = document.getElementById('status-msg');
+    const activeMenuBadges = document.getElementById('active-menu-badges');
+
+    let isSpinning = false;
+    let colors = ["#FFB085", "#FFD384", "#FFF9B0", "#B4F8C8", "#A0E7E5", "#FFAAA6", "#D4A5A5", "#DED2F9"];
+
+    // 현재 활성화된(필터링된) 메뉴 목록
+    let activeMenuList = [];
+
+    // 선택된 재료 목록 가져오기
+    function getSelectedIngredients() {
+      const activeBtns = ingContainer.querySelectorAll('.bg-orange-500');
+      return Array.from(activeBtns).map(btn => btn.getAttribute('data-ing') || btn.innerText.replace(/[^가-힣a-zA-Z0-9]/g, '').trim());
+    }
+
+    // 선택된 재료에 맞게 룰렛 후보 메뉴 갱신
+    function updateMenuList() {
+      // 룰렛 각도 즉시 0도로 초기화
+      canvas.style.transition = 'none';
+      canvas.style.transform = 'rotate(0deg)';
+
+      const selected = getSelectedIngredients();
+      
+      if (selected.length === 0) {
+        // 선택된 재료가 없으면 전체 메뉴 표시
+        activeMenuList = [...allRecipes];
+        statusMsg.innerHTML = `<span class="text-amber-800 font-bold">전체 요리 ${activeMenuList.length}개</span>가 룰렛에 채워져 있습니다.`;
+      } else {
+        // 선택된 재료 중 하나라도 들어간 요리 필터링
+        const matched = allRecipes.filter(recipe => {
+          return recipe.ingredients.some(ing => selected.includes(ing));
+        });
+
+        if (matched.length > 0) {
+          activeMenuList = matched;
+          statusMsg.innerHTML = `선택한 재료로 가능한 <span class="text-orange-600 font-bold">${activeMenuList.length}개 요리</span>로 룰렛이 채워졌습니다!`;
+        } else {
+          // 일치하는 요리가 없으면 기본 전체 표시
+          activeMenuList = [...allRecipes];
+          statusMsg.innerHTML = `해당 재료의 요리가 없어 <span class="text-gray-600">전체 메뉴</span>로 진행합니다.`;
+        }
+      }
+
+      // 후보 요리 배지 목록 렌더링 (눈으로 즉시 확인 가능)
+      renderBadges();
+      drawRoulette();
+    }
+
+    // 후보 요리 배지 표시
+    function renderBadges() {
+      activeMenuBadges.innerHTML = activeMenuList.map(item => `
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-amber-100/80 text-amber-900 border border-amber-300/60 rounded-lg text-[11px] font-medium shadow-xs animate-fade-in">
+          <span>${item.icon}</span> ${item.name}
+        </span>
+      `).join('');
+    }
+
+    // 룰렛 그리기
+    function drawRoulette() {
+      const numSegments = activeMenuList.length;
+      if (numSegments === 0) return;
+
+      const anglePerSegment = (2 * Math.PI) / numSegments;
+      const radius = canvas.width / 2;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < numSegments; i++) {
+        const startAngle = i * anglePerSegment;
+        const endAngle = startAngle + anglePerSegment;
+
+        // 부채꼴 채우기
+        ctx.beginPath();
+        ctx.moveTo(radius, radius);
+        ctx.arc(radius, radius, radius, startAngle, endAngle);
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.stroke();
+
+        // 텍스트 그리기
+        ctx.save();
+        ctx.translate(radius, radius);
+        ctx.rotate(startAngle + anglePerSegment / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#332211";
+        ctx.font = numSegments > 6 ? "bold 11px Pretendard, sans-serif" : "bold 13px Pretendard, sans-serif";
+        ctx.fillText(activeMenuList[i].name, radius - 15, 4);
+        ctx.restore();
+      }
+    }
+
+    // 룰렛 회전 및 추첨
+    function spinRoulette() {
+      if (isSpinning || activeMenuList.length === 0) return;
+      isSpinning = true;
+      spinBtn.disabled = true;
+
+      // 무작위 당첨 인덱스 선정
+      const selectedIndex = Math.floor(Math.random() * activeMenuList.length);
+      const segmentDegrees = 360 / activeMenuList.length;
+      
+      // 12시 방향(포인터 위치: 270도)에 당첨 항목이 오도록 계산
+      // 각 조각의 중심각 = selectedIndex * segmentDegrees + segmentDegrees / 2
+      const targetAngle = 270 - (selectedIndex * segmentDegrees + segmentDegrees / 2);
+      const fullRotations = 360 * 5; // 5바퀴 회전
+      const finalDegree = fullRotations + targetAngle;
+
+      canvas.style.transition = 'transform 3.5s cubic-bezier(0.15, 0.9, 0.25, 1)';
+      canvas.style.transform = `rotate(${finalDegree}deg)`;
+
+      // 3.5초 후 결과 팝업 표시
+      setTimeout(() => {
+        isSpinning = false;
+        spinBtn.disabled = false;
+        showResult(activeMenuList[selectedIndex]);
+      }, 3500);
+    }
+
+    // 결과 팝업 표시 및 축하 폭죽(Confetti)
+    function showResult(item) {
+      document.getElementById('modal-icon').innerText = item.icon;
+      document.getElementById('modal-title').innerText = item.name;
+      document.getElementById('modal-desc').innerText = item.desc;
+      
+      const recipeOl = document.getElementById('modal-recipe');
+      recipeOl.innerHTML = item.recipe.map(step => `<li>${step}</li>`).join('');
+
+      resultModal.classList.remove('hidden');
+
+      // 폭죽 가루 팡!
+      confetti({
+        particleCount: 80,
+        spread: 60,
+        origin: { y: 0.6 }
+      });
+    }
+
+    spinBtn.addEventListener('click', spinRoulette);
+    closeModalBtn.addEventListener('click', () => resultModal.classList.add('hidden'));
+    retryBtn.addEventListener('click', () => {
+      resultModal.classList.add('hidden');
+      spinRoulette();
+    });
+
+    // 재료 태그 토글 인터랙션
+    ingContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('.ing-tag');
+      if (btn) {
+        btn.classList.toggle('bg-orange-500');
+        btn.classList.toggle('text-white');
+        btn.classList.toggle('border-orange-500');
+        btn.classList.toggle('bg-white');
+        btn.classList.toggle('text-gray-700');
+        btn.classList.toggle('border-gray-200');
+        
+        // 카운트 및 룰렛 메뉴 동적 갱신!
+        updateCount();
+        updateMenuList();
+      }
+    });
+
+    function updateCount() {
+      const active = ingContainer.querySelectorAll('.bg-orange-500').length;
+      selectedCount.innerText = `${active}개 선택됨`;
+    }
+
+    // 재료 추가 버튼
+    addIngBtn.addEventListener('click', () => {
+      const val = customIngInput.value.trim();
+      if (!val) return;
+      const newBtn = document.createElement('button');
+      newBtn.className = "ing-tag px-3 py-1.5 rounded-full text-xs font-medium border transition-all duration-200 bg-orange-500 text-white border-orange-500 shadow-sm";
+      newBtn.setAttribute('data-ing', val);
+      newBtn.innerText = `✨ ${val}`;
+      ingContainer.appendChild(newBtn);
+      customIngInput.value = '';
+      updateCount();
+      updateMenuList();
+    });
+
+    // 초기 실행
+    updateCount();
+    updateMenuList();
+  </script>
+  </script>
+</body>
+</html>
