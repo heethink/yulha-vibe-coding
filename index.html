@@ -34,22 +34,25 @@
 
   <!-- 1. 네비게이션 헤더 -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- 좌측 로고 & 타이틀 (클릭 시 홈으로 이동) -->
+      <a href="#" onclick="goHome(event)" class="flex items-center gap-3 cursor-pointer group select-none text-left" title="홈으로 이동">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 group-hover:bg-blue-700 flex items-center justify-center text-white shadow-sm transition-all duration-200 group-hover:scale-105 shrink-0">
           <i class="fa-solid fa-code text-base"></i>
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">바이브 코딩으로 만드는 나만의 웹,앱</h1>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight group-hover:text-blue-600 transition-colors">바이브 코딩으로 만드는 나만의 웹,앱</h1>
           <p class="text-xs text-slate-500">율하도서관 특강 • 강사 박은희</p>
         </div>
-      </div>
+      </a>
 
-      <!-- 상단 배지 -->
-      <div class="flex items-center gap-2 text-xs">
-        <span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold border border-slate-200">
-          율하도서관 수업 전용
-        </span>
+      <!-- 우측: 홈페이지 QR 및 접속 단축 주소 배지 -->
+      <div class="flex items-center gap-2">
+        <button onclick="openHomeQrModal()" class="flex items-center gap-2 px-3 py-1.5 bg-slate-900 hover:bg-blue-600 text-white rounded-xl text-xs font-bold transition-all duration-200 shadow-xs cursor-pointer group shrink-0" title="스마트폰 접속 QR 코드 및 주소 보기">
+          <i class="fa-solid fa-qrcode text-sm text-blue-400 group-hover:text-white transition-colors"></i>
+          <span class="hidden sm:inline text-slate-300 group-hover:text-white font-medium">홈페이지 접속</span>
+          <span class="font-mono text-white font-black tracking-wide">is.gd/yulha</span>
+        </button>
       </div>
     </div>
 
@@ -1570,11 +1573,26 @@
       document.getElementById('submission-form').reset();
     });
 
+    // 홈으로 이동 (로고 및 타이틀 클릭 시)
+    function goHome(e) {
+      if (e) e.preventDefault();
+      mainTabMaterials.click();
+      if (subTabs && subTabs[0]) {
+        subTabs[0].btn.click();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     // QR 코드 모달 제어
     let qrInstance = null;
     function openQrModal(title, url) {
       document.getElementById('qr-title').innerText = title;
-      document.getElementById('qr-desc').innerText = url;
+      const descEl = document.getElementById('qr-desc');
+      descEl.innerHTML = '';
+      const p = document.createElement('p');
+      p.className = 'text-xs text-slate-500 break-all';
+      p.innerText = url;
+      descEl.appendChild(p);
       const container = document.getElementById('qrcode-container');
       container.innerHTML = '';
 
@@ -1589,9 +1607,42 @@
       document.getElementById('qr-modal').classList.remove('hidden');
     }
 
+    // 홈페이지 접속 QR 모달 열기
+    function openHomeQrModal() {
+      document.getElementById('qr-title').innerText = "특강 홈페이지 바로 접속";
+      const container = document.getElementById('qrcode-container');
+      container.innerHTML = '';
+
+      new QRCode(container, {
+        text: "https://is.gd/yulha",
+        width: 180,
+        height: 180,
+        colorDark: "#0f172a",
+        colorLight: "#ffffff"
+      });
+
+      document.getElementById('qr-desc').innerHTML = `
+        <div class="space-y-2.5 mt-2">
+          <p class="text-xs text-slate-500 font-medium leading-relaxed">스마트폰 카메라로 스캔하거나<br>브라우저 주소창에 아래 주소를 입력하세요.</p>
+          <div class="p-3 bg-blue-50 border border-blue-200 rounded-xl flex items-center justify-between gap-2">
+            <span class="font-mono font-black text-sm text-blue-700">is.gd/yulha</span>
+            <button onclick="navigator.clipboard.writeText('https://is.gd/yulha'); showToast('홈페이지 주소가 복사되었습니다!');" class="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1">
+              <i class="fa-regular fa-clone"></i> 복사
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('qr-modal').classList.remove('hidden');
+    }
+
     function closeQrModal() {
       document.getElementById('qr-modal').classList.add('hidden');
     }
+
+    document.getElementById('qr-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'qr-modal') closeQrModal();
+    });
 
     // 초기 실행
     renderGallery();
