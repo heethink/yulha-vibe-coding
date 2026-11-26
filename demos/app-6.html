@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오늘의 점심 메뉴 추천기</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
+</head>
+<body class="bg-amber-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+  <div class="max-w-md mx-auto px-5 py-12 w-full space-y-8 text-center">
+    <div class="space-y-1">
+      <h1 class="text-2xl font-black text-slate-900">오늘 점심 뭐 먹지?</h1>
+      <p class="text-xs text-slate-500">고민 끝! 버튼 한 번으로 점심 메뉴를 정해보세요.</p>
+    </div>
+    <div class="bg-white p-8 rounded-3xl border border-amber-200 shadow-md space-y-6">
+      <div class="w-32 h-32 mx-auto rounded-full bg-amber-100 flex items-center justify-center text-5xl text-amber-700 shadow-inner">
+        <i id="menu-icon" class="fa-solid fa-utensils"></i>
+      </div>
+      <div>
+        <div id="menu-name" class="text-2xl font-black text-slate-900">추천 시작하기</div>
+        <p id="menu-desc" class="text-xs text-slate-500 mt-1">아래 버튼을 눌러주세요</p>
+      </div>
+      <button onclick="pickMenu()" id="pick-btn" class="w-full py-3.5 bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm rounded-xl transition shadow-md flex items-center justify-center gap-2">
+        <i class="fa-solid fa-dice"></i>
+        <span>메뉴 추첨하기</span>
+      </button>
+    </div>
+  </div>
+  <script>
+    const menus = [
+      { name: "따뜻한 김치찌개 & 계란말이", desc: "한국인의 소울푸드, 든든한 찌개 백반!", icon: "fa-bowl-rice" },
+      { name: "바삭한 수제 돈가스", desc: "겉바속촉 등심 돈가스와 아삭한 양배추 샐러드!", icon: "fa-drumstick-bite" },
+      { name: "얼큰한 짬뽕 & 탕수육", desc: "스트레스 확 풀리는 불맛 해물 짬뽕!", icon: "fa-fire" },
+      { name: "신선한 연어 포케 샐러드", desc: "가볍고 건강하게 즐기는 웰빙 한 그릇!", icon: "fa-seedling" },
+      { name: "고소한 베이컨 크림 파스타", desc: "진하고 풍미 넘치는 크림소스 파스타!", icon: "fa-plate-wheat" }
+    ];
+    function pickMenu() {
+      const btn = document.getElementById('pick-btn');
+      btn.disabled = true;
+      let count = 0;
+      const interval = setInterval(() => {
+        const r = menus[Math.floor(Math.random() * menus.length)];
+        document.getElementById('menu-name').innerText = r.name;
+        document.getElementById('menu-desc').innerText = r.desc;
+        count++;
+        if (count > 12) {
+          clearInterval(interval);
+          btn.disabled = false;
+        }
+      }, 80);
+    }
+  </script>
+</body>
+</html>

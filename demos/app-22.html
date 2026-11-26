@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>규칙을 바꾸는 벽돌깨기</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
+</head>
+<body class="bg-slate-900 text-white antialiased min-h-screen flex flex-col justify-between">
+  <div class="max-w-md mx-auto px-5 py-8 w-full space-y-4 text-center">
+    <h1 class="text-xl font-black">벽돌깨기 미니 게임</h1>
+    <div class="bg-slate-800 p-3 rounded-2xl border border-slate-700 flex items-center justify-between text-xs">
+      <span>패들 너비 조절</span>
+      <input type="range" id="paddle-size" min="40" max="150" value="80" oninput="paddleW = parseInt(this.value)">
+    </div>
+    <div class="rounded-2xl overflow-hidden border border-slate-700 bg-slate-950 flex justify-center">
+      <canvas id="game-cvs" width="360" height="320"></canvas>
+    </div>
+  </div>
+  <script>
+    const cvs = document.getElementById('game-cvs');
+    const ctx = cvs.getContext('2d');
+    let x = cvs.width/2, y = cvs.height-30, dx = 2, dy = -2;
+    let paddleW = 80, paddleH = 10, paddleX = (cvs.width-paddleW)/2;
+    cvs.addEventListener('mousemove', (e) => {
+      const rect = cvs.getBoundingClientRect();
+      paddleX = Math.max(0, Math.min(cvs.width - paddleW, e.clientX - rect.left - paddleW/2));
+    });
+    function draw() {
+      ctx.clearRect(0, 0, cvs.width, cvs.height);
+      ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI*2); ctx.fillStyle = "#38bdf8"; ctx.fill(); ctx.closePath();
+      ctx.beginPath(); ctx.rect(paddleX, cvs.height-paddleH-5, paddleW, paddleH); ctx.fillStyle = "#f59e0b"; ctx.fill(); ctx.closePath();
+      if(x + dx > cvs.width-6 || x + dx < 6) dx = -dx;
+      if(y + dy < 6) dy = -dy;
+      else if(y + dy > cvs.height-paddleH-11) {
+        if(x > paddleX && x < paddleX + paddleW) dy = -dy;
+        else if(y + dy > cvs.height-6) { x = cvs.width/2; y = cvs.height-30; dy = -2; }
+      }
+      x += dx; y += dy;
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+</body>
+</html>

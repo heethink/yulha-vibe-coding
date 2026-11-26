@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>심플 지출 기록기</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+  <div class="max-w-md mx-auto px-5 py-10 w-full space-y-6">
+    <div class="text-center space-y-1">
+      <h1 class="text-2xl font-black text-slate-900">심플 지출 기록기</h1>
+      <p class="text-xs text-slate-500">오늘의 씀씀이를 부담 없이 한 줄씩 기록하세요.</p>
+    </div>
+    <!-- 합계 카드 -->
+    <div class="bg-slate-900 text-white p-5 rounded-2xl shadow-xs space-y-1 text-center">
+      <span class="text-xs font-bold text-slate-400">오늘 총 지출액</span>
+      <div id="total-amount" class="text-3xl font-black tracking-tight text-emerald-400">18,500원</div>
+    </div>
+    <!-- 입력 폼 -->
+    <form id="exp-form" class="flex gap-2">
+      <input type="text" id="item-title" placeholder="지출 내용 (예: 점심 식대)" class="flex-1 p-2.5 bg-white border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:border-blue-600" required>
+      <input type="number" id="item-price" placeholder="금액" class="w-24 p-2.5 bg-white border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:border-blue-600" required>
+      <button type="submit" class="px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition">추가</button>
+    </form>
+    <!-- 지출 내역 리스트 -->
+    <div class="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 shadow-xs" id="exp-list">
+      <div class="p-3.5 flex justify-between items-center text-xs">
+        <span class="font-medium text-slate-800">아이스 아메리카노</span>
+        <span class="font-bold text-red-500">-4,500원</span>
+      </div>
+      <div class="p-3.5 flex justify-between items-center text-xs">
+        <span class="font-medium text-slate-800">점심 백반 정식</span>
+        <span class="font-bold text-red-500">-10,000원</span>
+      </div>
+      <div class="p-3.5 flex justify-between items-center text-xs">
+        <span class="font-medium text-slate-800">도서관 노트 구매</span>
+        <span class="font-bold text-red-500">-4,000원</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    let total = 18500;
+    document.getElementById('exp-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('item-title').value;
+      const price = parseInt(document.getElementById('item-price').value);
+      total += price;
+      document.getElementById('total-amount').innerText = total.toLocaleString() + '원';
+      const div = document.createElement('div');
+      div.className = 'p-3.5 flex justify-between items-center text-xs';
+      div.innerHTML = `<span class="font-medium text-slate-800">${title}</span><span class="font-bold text-red-500">-${price.toLocaleString()}원</span>`;
+      document.getElementById('exp-list').prepend(div);
+      document.getElementById('exp-form').reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>반응속도 테스트 게임</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
+</head>
+<body class="bg-slate-900 text-white antialiased min-h-screen flex flex-col justify-between">
+  <div class="max-w-md mx-auto px-5 py-12 w-full space-y-6 text-center">
+    <div class="space-y-1">
+      <h1 class="text-2xl font-black">순발력 반응속도 측정</h1>
+      <p class="text-xs text-slate-400">초록색으로 화면이 바뀌면 최대한 빠르게 클릭하세요!</p>
+    </div>
+    <div id="target-box" onclick="handleClick()" class="h-64 rounded-3xl bg-red-600 flex flex-col items-center justify-center p-6 cursor-pointer select-none transition-colors shadow-lg">
+      <div id="status-title" class="text-2xl font-black">클릭하여 시작</div>
+      <p id="status-desc" class="text-xs opacity-80 mt-2">붉은색일 땐 기다려주세요</p>
+    </div>
+  </div>
+  <script>
+    let state = 'waiting';
+    let startTime = 0;
+    let timer = null;
+    function handleClick() {
+      const box = document.getElementById('target-box');
+      const title = document.getElementById('status-title');
+      const desc = document.getElementById('status-desc');
+      if (state === 'waiting') {
+        state = 'ready';
+        box.className = 'h-64 rounded-3xl bg-red-600 flex flex-col items-center justify-center p-6 cursor-pointer select-none transition-colors shadow-lg';
+        title.innerText = '기다리세요...';
+        desc.innerText = '초록색이 되면 즉시 클릭!';
+        timer = setTimeout(() => {
+          state = 'now';
+          startTime = Date.now();
+          box.className = 'h-64 rounded-3xl bg-emerald-500 flex flex-col items-center justify-center p-6 cursor-pointer select-none transition-colors shadow-lg';
+          title.innerText = '지금 클릭하세요!';
+        }, 1500 + Math.random() * 2000);
+      } else if (state === 'ready') {
+        clearTimeout(timer);
+        state = 'waiting';
+        box.className = 'h-64 rounded-3xl bg-amber-600 flex flex-col items-center justify-center p-6 cursor-pointer select-none transition-colors shadow-lg';
+        title.innerText = '너무 빨랐습니다!';
+        desc.innerText = '다시 클릭하여 도전하세요.';
+      } else if (state === 'now') {
+        const ms = Date.now() - startTime;
+        state = 'waiting';
+        box.className = 'h-64 rounded-3xl bg-blue-600 flex flex-col items-center justify-center p-6 cursor-pointer select-none transition-colors shadow-lg';
+        title.innerText = ms + ' ms';
+        desc.innerText = '대단합니다! 다시 클릭하면 재도전합니다.';
+      }
+    }
+  </script>
+</body>
+</html>

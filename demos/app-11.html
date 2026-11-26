@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>실시간 찬반 투표</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+  <div class="max-w-md mx-auto px-5 py-12 w-full space-y-6">
+    <div class="text-center space-y-1">
+      <h1 class="text-2xl font-black text-slate-900">오늘의 밸런스 투표</h1>
+      <p class="text-xs text-slate-500">당신의 선택은 무엇인가요? 한 표를 행사하세요.</p>
+    </div>
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5">
+      <h3 class="text-base font-bold text-center text-slate-900">"평생 여름 vs 평생 겨울"</h3>
+      <div class="space-y-3">
+        <div>
+          <div class="flex justify-between text-xs font-bold mb-1">
+            <span>A. 시원한 바다의 평생 여름</span>
+            <span id="pct-a">55%</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+            <div id="bar-a" class="bg-orange-500 h-3 rounded-full transition-all" style="width: 55%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs font-bold mb-1">
+            <span>B. 눈 내리는 낭만의 평생 겨울</span>
+            <span id="pct-b">45%</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+            <div id="bar-b" class="bg-blue-500 h-3 rounded-full transition-all" style="width: 45%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button onclick="vote('a')" class="flex-1 py-3 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs rounded-xl transition">여름 투표</button>
+        <button onclick="vote('b')" class="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition">겨울 투표</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    let a = 11, b = 9;
+    function vote(type) {
+      if (type === 'a') a++; else b++;
+      const tot = a + b;
+      const pa = Math.round((a / tot) * 100);
+      const pb = 100 - pa;
+      document.getElementById('pct-a').innerText = pa + '% (' + a + '표)';
+      document.getElementById('pct-b').innerText = pb + '% (' + b + '표)';
+      document.getElementById('bar-a').style.width = pa + '%';
+      document.getElementById('bar-b').style.width = pb + '%';
+    }
+  </script>
+</body>
+</html>

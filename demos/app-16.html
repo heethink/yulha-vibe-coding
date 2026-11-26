@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>디지털 화이트보드 그림판</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+  <div class="max-w-md mx-auto px-5 py-8 w-full space-y-4">
+    <div class="text-center">
+      <h1 class="text-xl font-black text-slate-900">화이트보드 그림판</h1>
+    </div>
+    <!-- 툴바 -->
+    <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5">
+        <button onclick="setColor('#0f172a')" class="w-6 h-6 rounded-full bg-slate-900 border border-slate-300"></button>
+        <button onclick="setColor('#ef4444')" class="w-6 h-6 rounded-full bg-red-500 border border-slate-300"></button>
+        <button onclick="setColor('#3b82f6')" class="w-6 h-6 rounded-full bg-blue-500 border border-slate-300"></button>
+        <button onclick="setColor('#10b981')" class="w-6 h-6 rounded-full bg-emerald-500 border border-slate-300"></button>
+      </div>
+      <button onclick="clearCanvas()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-bold text-slate-700">전체 지우기</button>
+    </div>
+    <!-- 캔버스 영역 -->
+    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+      <canvas id="cvs" width="380" height="360" class="w-full bg-white cursor-crosshair"></canvas>
+    </div>
+  </div>
+  <script>
+    const cvs = document.getElementById('cvs');
+    const ctx = cvs.getContext('2d');
+    let painting = false;
+    let color = '#0f172a';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    function setColor(c) { color = c; }
+    function clearCanvas() { ctx.clearRect(0, 0, cvs.width, cvs.height); }
+    cvs.addEventListener('mousedown', (e) => { painting = true; draw(e); });
+    cvs.addEventListener('mouseup', () => { painting = false; ctx.beginPath(); });
+    cvs.addEventListener('mousemove', draw);
+    function draw(e) {
+      if (!painting) return;
+      const rect = cvs.getBoundingClientRect();
+      ctx.strokeStyle = color;
+      ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+    }
+  </script>
+</body>
+</html>

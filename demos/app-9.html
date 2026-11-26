@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>단어 암기 플래시카드</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
+</head>
+<body class="bg-indigo-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+  <div class="max-w-md mx-auto px-5 py-12 w-full space-y-6 text-center">
+    <div class="space-y-1">
+      <h1 class="text-2xl font-black text-indigo-950">단어 암기 플래시카드</h1>
+      <p class="text-xs text-indigo-700">카드를 탭하여 뜻을 확인하고 다음 단어로 넘어가세요.</p>
+    </div>
+    <!-- 플래시 카드 본체 -->
+    <div onclick="flipCard()" class="bg-white h-52 rounded-3xl border border-indigo-200 shadow-md flex flex-col items-center justify-center cursor-pointer p-6 transition-all hover:scale-[1.02]">
+      <span class="text-[11px] font-bold text-indigo-400 mb-2" id="card-badge">영어 단어</span>
+      <h2 id="card-main" class="text-3xl font-black text-slate-900">Serendipity</h2>
+      <p id="card-sub" class="text-xs text-slate-400 mt-2">클릭해서 뜻 보기</p>
+    </div>
+    <!-- 컨트롤 버튼 -->
+    <div class="flex gap-2 justify-center">
+      <button onclick="prevCard()" class="px-5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs font-bold hover:bg-slate-50 transition">이전 단어</button>
+      <button onclick="nextCard()" class="px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-xs font-bold hover:bg-indigo-700 transition">다음 단어</button>
+    </div>
+  </div>
+  <script>
+    const cards = [
+      { w: "Serendipity", m: "뜻밖의 행운, 우연한 발견", ex: "Finding this book was sheer serendipity." },
+      { w: "Resilience", m: "회복탄력성, 끈기", ex: "Great courage and emotional resilience." },
+      { w: "Ephemeral", m: "수명이 짧은, 덧없는", ex: "The ephemeral joys of childhood." }
+    ];
+    let cur = 0;
+    let flipped = false;
+    function updateCard() {
+      flipped = false;
+      document.getElementById('card-badge').innerText = '영어 단어 (' + (cur+1) + '/' + cards.length + ')';
+      document.getElementById('card-main').innerText = cards[cur].w;
+      document.getElementById('card-sub').innerText = '클릭해서 뜻 보기';
+    }
+    function flipCard() {
+      flipped = !flipped;
+      if (flipped) {
+        document.getElementById('card-main').innerText = cards[cur].m;
+        document.getElementById('card-sub').innerText = cards[cur].ex;
+      } else {
+        document.getElementById('card-main').innerText = cards[cur].w;
+        document.getElementById('card-sub').innerText = '클릭해서 뜻 보기';
+      }
+    }
+    function nextCard() { cur = (cur + 1) % cards.length; updateCard(); }
+    function prevCard() { cur = (cur - 1 + cards.length) % cards.length; updateCard(); }
+    updateCard();
+  </script>
+</body>
+</html>

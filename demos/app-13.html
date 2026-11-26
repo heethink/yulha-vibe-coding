@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>간편 단위·환율 변환기</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+  <div class="max-w-md mx-auto px-5 py-10 w-full space-y-6">
+    <div class="text-center space-y-1">
+      <h1 class="text-2xl font-black text-slate-900">간편 환율 & 면적 변환기</h1>
+      <p class="text-xs text-slate-500">일상에서 자주 찾는 단위를 즉시 계산해보세요.</p>
+    </div>
+    <!-- 환율 변환기 -->
+    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+      <h3 class="text-xs font-bold text-slate-700 flex items-center gap-1.5"><i class="fa-solid fa-dollar-sign text-blue-600"></i> 달러(USD) ↔ 원화(KRW) 변환</h3>
+      <div class="flex items-center gap-2">
+        <input type="number" id="usd" value="10" oninput="convertCurrency()" placeholder="USD ($)" class="flex-1 p-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+        <span class="text-xs text-slate-400">=</span>
+        <div id="krw" class="flex-1 p-2 bg-blue-50 border border-blue-200 rounded-xl text-xs font-bold text-blue-800">14,200 원</div>
+      </div>
+    </div>
+    <!-- 면적 변환기 -->
+    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+      <h3 class="text-xs font-bold text-slate-700 flex items-center gap-1.5"><i class="fa-solid fa-ruler-combined text-emerald-600"></i> 아파트 평수 ↔ 제곱미터(m²)</h3>
+      <div class="flex items-center gap-2">
+        <input type="number" id="pyeong" value="34" oninput="convertArea()" placeholder="평" class="flex-1 p-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+        <span class="text-xs text-slate-400">=</span>
+        <div id="sqm" class="flex-1 p-2 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-bold text-emerald-800">112.4 m²</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function convertCurrency() {
+      const u = parseFloat(document.getElementById('usd').value) || 0;
+      document.getElementById('krw').innerText = Math.round(u * 1420).toLocaleString() + ' 원';
+    }
+    function convertArea() {
+      const p = parseFloat(document.getElementById('pyeong').value) || 0;
+      document.getElementById('sqm').innerText = (p * 3.30578).toFixed(1) + ' m²';
+    }
+  </script>
+</body>
+</html>

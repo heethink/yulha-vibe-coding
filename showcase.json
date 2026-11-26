@@ -1,0 +1,194 @@
+{
+  "app_01": {
+    "author": "수강생 실습작 (1번)",
+    "title": "1페이지 포트폴리오 웹사이트",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-1.html",
+    "desc": "상단 프로필, 대표 경력 및 작품 3종 카드, 연락처 버튼을 배치한 모바일 반응형 1페이지 웹사이트입니다.",
+    "likes": 24,
+    "timestamp": 1795735001000
+  },
+  "app_02": {
+    "author": "수강생 실습작 (2번)",
+    "title": "카페 매장 홍보 웹사이트",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-2.html",
+    "desc": "따뜻한 감성의 카페 '율하 로스터리' 매장 소개, 시그니처 메뉴, 영업시간 및 지도 안내 웹페이지입니다.",
+    "likes": 23,
+    "timestamp": 1795735002000
+  },
+  "app_03": {
+    "author": "수강생 실습작 (3번)",
+    "title": "원데이 클래스 예약 신청",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-3.html",
+    "desc": "일정 선택, 희망 시간대, 신청자 정보를 입력하여 실시간 예약 접수를 처리하는 예약 폼 웹앱입니다.",
+    "likes": 22,
+    "timestamp": 1795735003000
+  },
+  "app_04": {
+    "author": "수강생 실습작 (4번)",
+    "title": "기념일 D-Day 계산기",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-4.html",
+    "desc": "목표 날짜를 선택하면 오늘 기준으로 남은 일수(D-Day) 또는 경과한 일수를 실시간 계산해주는 계산기입니다.",
+    "likes": 21,
+    "timestamp": 1795735004000
+  },
+  "app_05": {
+    "author": "수강생 실습작 (5번)",
+    "title": "여행 짐싸기 체크리스트",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-5.html",
+    "desc": "필수품, 전자기기, 세면도구 등 카테고리별로 짐 목록을 체크하고 진행률을 시각화하는 웹앱입니다.",
+    "likes": 20,
+    "timestamp": 1795735005000
+  },
+  "app_06": {
+    "author": "수강생 실습작 (6번)",
+    "title": "오늘의 점심 메뉴 추천기",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-6.html",
+    "desc": "결정하기 어려운 오늘 점심 메뉴를 룰렛 애니메이션으로 공정하고 재밌게 뽑아주는 추천 웹앱입니다.",
+    "likes": 19,
+    "timestamp": 1795735006000
+  },
+  "app_07": {
+    "author": "수강생 실습작 (7번)",
+    "title": "심플 지출 기록기",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-7.html",
+    "desc": "간단하게 당일 지출 금액과 항목을 메모하고 당일 합계를 확인하는 초경량 가계부입니다.",
+    "likes": 18,
+    "timestamp": 1795735007000
+  },
+  "app_08": {
+    "author": "수강생 실습작 (8번)",
+    "title": "뽀모도로 25분 집중 타이머",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-8.html",
+    "desc": "25분 몰입과 5분 휴식을 반복하여 작업 효율을 극대화하는 생산성 타이머입니다.",
+    "likes": 17,
+    "timestamp": 1795735008000
+  },
+  "app_09": {
+    "author": "수강생 실습작 (9번)",
+    "title": "단어 암기 플래시카드",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-9.html",
+    "desc": "카드를 클릭하면 앞뒤로 뒤집히며 뜻과 발음을 확인할 수 있는 단어 암기 도구입니다.",
+    "likes": 16,
+    "timestamp": 1795735009000
+  },
+  "app_10": {
+    "author": "수강생 실습작 (10번)",
+    "title": "동물 성향 심리테스트",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-10.html",
+    "desc": "3가지 선택형 질문에 답하면 나의 성격 유형을 귀여운 동물 캐릭터로 진단해주는 심리테스트 웹앱입니다.",
+    "likes": 15,
+    "timestamp": 1795735010000
+  },
+  "app_11": {
+    "author": "수강생 실습작 (11번)",
+    "title": "실시간 찬반 투표 웹앱",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-11.html",
+    "desc": "질문에 대해 버튼을 누르면 실시간 백분율 막대 그래프로 집계 결과를 시각화하는 투표 앱입니다.",
+    "likes": 14,
+    "timestamp": 1795735011000
+  },
+  "app_12": {
+    "author": "수강생 실습작 (12번)",
+    "title": "3줄 감정 일기장",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-12.html",
+    "desc": "오늘의 기분을 선택하고 감사한 일, 아쉬운 일, 내일의 다짐을 3줄로 가볍게 정리하는 일기장입니다.",
+    "likes": 13,
+    "timestamp": 1795735012000
+  },
+  "app_13": {
+    "author": "수강생 실습작 (13번)",
+    "title": "실시간 환율·단위 변환기",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-13.html",
+    "desc": "원화-달러 환산 및 아파트 평수-제곱미터(m²) 면적을 즉시 상호 환산해주는 실용적인 단위 변환기입니다.",
+    "likes": 12,
+    "timestamp": 1795735013000
+  },
+  "app_14": {
+    "author": "수강생 실습작 (14번)",
+    "title": "모바일 QR코드 즉석 생성기",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-14.html",
+    "desc": "원하는 웹사이트 주소나 안내 문구를 입력하면 실시간으로 스마트폰 스캔 가능한 QR코드를 생성합니다.",
+    "likes": 11,
+    "timestamp": 1795735014000
+  },
+  "app_15": {
+    "author": "수강생 실습작 (15번)",
+    "title": "0.1초 반응속도 측정 게임",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-15.html",
+    "desc": "붉은 화면이 초록색으로 바뀔 때 재빨리 클릭하여 나의 순발력(밀리초, ms)을 측정하는 미니 게임입니다.",
+    "likes": 10,
+    "timestamp": 1795735015000
+  },
+  "app_16": {
+    "author": "수강생 실습작 (16번)",
+    "title": "화이트보드 디지털 그림판",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-16.html",
+    "desc": "마우스나 터치로 자유롭게 그림을 그리고 색상을 변경하거나 지울 수 있는 캔버스 그림판입니다.",
+    "likes": 9,
+    "timestamp": 1795735016000
+  },
+  "app_17": {
+    "author": "수강생 실습작 (17번)",
+    "title": "스마트폰 디지털 명함",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-17.html",
+    "desc": "다크 네이비와 골드 포인트로 세련되게 디자인된 모바일 원클릭 연락처 디지털 명함입니다.",
+    "likes": 8,
+    "timestamp": 1795735017000
+  },
+  "app_18": {
+    "author": "수강생 실습작 (18번)",
+    "title": "실시간 글자수·바이트 계산기",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-18.html",
+    "desc": "자기소개서나 보고서 작성 시 공백 포함/제외 글자수와 바이트 용량을 실시간으로 측정해주는 도구입니다.",
+    "likes": 7,
+    "timestamp": 1795735018000
+  },
+  "app_19": {
+    "author": "수강생 실습작 (19번)",
+    "title": "하루 영양제 복용 체크기",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-19.html",
+    "desc": "아침, 점심, 저녁마다 챙겨 먹어야 할 영양제와 유산균을 체크하고 달성률을 확인하는 헬스케어 웹앱입니다.",
+    "likes": 6,
+    "timestamp": 1795735019000
+  },
+  "app_20": {
+    "author": "수강생 실습작 (20번)",
+    "title": "매일 긍정 확언 카드 뽑기",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-20.html",
+    "desc": "하루를 시작할 때 카드를 뽑아 마음에 힘이 되는 응원 문구와 명언을 선물해주는 힐링 웹앱입니다.",
+    "likes": 5,
+    "timestamp": 1795735020000
+  },
+  "app_21": {
+    "author": "강사 시연작 (추가 실습 1)",
+    "title": "동네 베이커리 '율하 아뜰리에'",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-21.html",
+    "desc": "따뜻한 베이지 톤의 베이커리 랜딩페이지로 갓 구운 천연발효 빵 라인업과 픽업 장바구니 기능을 제공합니다.",
+    "likes": 4,
+    "timestamp": 1795735021000
+  },
+  "app_22": {
+    "author": "강사 시연작 (추가 실습 2)",
+    "title": "규칙을 바꾸는 벽돌깨기 게임",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-22.html",
+    "desc": "HTML5 Canvas 기반 벽돌깨기 게임으로, 공 속도와 패들 너비 규칙을 슬라이더로 직접 조절할 수 있습니다.",
+    "likes": 3,
+    "timestamp": 1795735022000
+  },
+  "app_23": {
+    "author": "강사 시연작 (추가 실습 3)",
+    "title": "3D 태양계 시뮬레이션",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-23.html",
+    "desc": "Three.js 라이브러리를 사용하여 마우스 드래그로 360도 회전하고 휠로 줌인/아웃하는 3D 우주 시뮬레이션입니다.",
+    "likes": 2,
+    "timestamp": 1795735023000
+  },
+  "app_24": {
+    "author": "강사 시연작 (추가 실습 4)",
+    "title": "허공 핑거 페인팅 화폭",
+    "url": "https://heethink.github.io/yulha-vibe-coding/demos/app-24.html",
+    "desc": "구글 MediaPipe 손인식 비전 기술을 활용하여 웹캠 앞에서 검지손가락으로 그림을 그리는 인터랙티브 화폭입니다.",
+    "likes": 1,
+    "timestamp": 1795735024000
+  }
+}

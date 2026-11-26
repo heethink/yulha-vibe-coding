@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3줄 감정 일기장</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
+</head>
+<body class="bg-emerald-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+  <div class="max-w-md mx-auto px-5 py-10 w-full space-y-6">
+    <div class="text-center space-y-1">
+      <h1 class="text-2xl font-black text-emerald-950">3줄 감정 일기장</h1>
+      <p class="text-xs text-emerald-700">하루를 정돈하는 세 문장으로 마음을 챙겨보세요.</p>
+    </div>
+    <form id="diary-form" class="bg-white p-6 rounded-2xl border border-emerald-200 shadow-xs space-y-4">
+      <div class="space-y-1">
+        <label class="text-xs font-bold text-slate-700">1. 오늘 가장 감사했던 순간</label>
+        <input type="text" id="line1" placeholder="예: 도서관에서 좋은 수업을 들었다" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium" required>
+      </div>
+      <div class="space-y-1">
+        <label class="text-xs font-bold text-slate-700">2. 조금 아쉬웠던 점이나 배운 점</label>
+        <input type="text" id="line2" placeholder="예: 커피를 너무 많이 마셨다" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium" required>
+      </div>
+      <div class="space-y-1">
+        <label class="text-xs font-bold text-slate-700">3. 내일 나에게 전하는 한 줄 응원</label>
+        <input type="text" id="line3" placeholder="예: 내일도 한 걸음씩 나아가자!" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium" required>
+      </div>
+      <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition">일기 저장하기</button>
+    </form>
+    <div id="saved-diary" class="hidden bg-white p-5 rounded-2xl border border-emerald-200 text-xs space-y-2">
+      <span class="font-bold text-emerald-700">오늘의 3줄 기록</span>
+      <p id="out1" class="text-slate-700"></p>
+      <p id="out2" class="text-slate-700"></p>
+      <p id="out3" class="text-slate-700 font-bold text-emerald-800"></p>
+    </div>
+  </div>
+  <script>
+    document.getElementById('diary-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('out1').innerText = '• ' + document.getElementById('line1').value;
+      document.getElementById('out2').innerText = '• ' + document.getElementById('line2').value;
+      document.getElementById('out3').innerText = '• ' + document.getElementById('line3').value;
+      document.getElementById('saved-diary').classList.remove('hidden');
+      document.getElementById('diary-form').reset();
+    });
+  </script>
+</body>
+</html>

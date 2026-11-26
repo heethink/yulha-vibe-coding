@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>뽀모도로 집중 타이머</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
+</head>
+<body class="bg-rose-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+  <div class="max-w-md mx-auto px-5 py-12 w-full space-y-8 text-center">
+    <div class="space-y-1">
+      <h1 class="text-2xl font-black text-rose-950">뽀모도로 집중 타이머</h1>
+      <p class="text-xs text-rose-700">25분 동안 한 가지 목표에만 온전히 몰입하세요.</p>
+    </div>
+    <div class="bg-white p-8 rounded-3xl border border-rose-200 shadow-md space-y-6">
+      <div class="w-44 h-44 mx-auto rounded-full border-4 border-rose-500 flex flex-col items-center justify-center">
+        <span id="timer-display" class="text-4xl font-black text-rose-600 font-mono">25:00</span>
+        <span class="text-xs text-rose-400 font-bold mt-1">FOCUS TIME</span>
+      </div>
+      <div class="flex gap-2">
+        <button id="toggle-btn" onclick="toggleTimer()" class="flex-1 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl transition shadow-xs">
+          <i class="fa-solid fa-play"></i> 시작
+        </button>
+        <button onclick="resetTimer()" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+          <i class="fa-solid fa-rotate-right"></i> 초기화
+        </button>
+      </div>
+    </div>
+  </div>
+  <script>
+    let timeLeft = 25 * 60;
+    let timerId = null;
+    function updateDisplay() {
+      const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+      const s = String(timeLeft % 60).padStart(2, '0');
+      document.getElementById('timer-display').innerText = m + ':' + s;
+    }
+    function toggleTimer() {
+      const btn = document.getElementById('toggle-btn');
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+        btn.innerHTML = '<i class="fa-solid fa-play"></i> 시작';
+      } else {
+        btn.innerHTML = '<i class="fa-solid fa-pause"></i> 일시정지';
+        timerId = setInterval(() => {
+          if (timeLeft > 0) { timeLeft--; updateDisplay(); }
+          else { clearInterval(timerId); alert('25분 집중 세션이 완료되었습니다! 5분간 휴식을 취하세요.'); }
+        }, 1000);
+      }
+    }
+    function resetTimer() {
+      if (timerId) clearInterval(timerId);
+      timerId = null;
+      timeLeft = 25 * 60;
+      updateDisplay();
+      document.getElementById('toggle-btn').innerHTML = '<i class="fa-solid fa-play"></i> 시작';
+    }
+  </script>
+</body>
+</html>

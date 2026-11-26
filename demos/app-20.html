@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오늘의 긍정 확언 뽑기</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
+</head>
+<body class="bg-amber-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+  <div class="max-w-md mx-auto px-5 py-12 w-full space-y-6 text-center">
+    <div class="space-y-1">
+      <h1 class="text-2xl font-black text-amber-950">오늘의 긍정 확언</h1>
+      <p class="text-xs text-amber-700">당신의 오늘을 밝혀줄 따뜻한 한 줄을 선물합니다.</p>
+    </div>
+    <div class="bg-white p-8 rounded-3xl border border-amber-200 shadow-md space-y-5">
+      <div class="text-4xl text-amber-500"><i class="fa-solid fa-sun"></i></div>
+      <p id="affirm-quote" class="text-base font-bold text-slate-900 leading-relaxed">"나는 날마다 모든 면에서 점점 더 좋아지고 있다."</p>
+      <span id="affirm-author" class="text-xs text-slate-400 block font-medium">- 에밀 쿠에</span>
+      <button onclick="drawAffirm()" class="w-full py-3 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-xl transition shadow-xs">
+        <i class="fa-solid fa-shuffle"></i> 새로운 확언 뽑기
+      </button>
+    </div>
+  </div>
+  <script>
+    const quotes = [
+      { q: "내 속도대로 차근차근 걸어가면 반드시 원하는 곳에 닿는다.", a: "오늘의 나에게" },
+      { q: "새로운 배움은 언제나 내 삶의 새로운 지평을 열어준다.", a: "배움의 기쁨" },
+      { q: "완벽하지 않아도 괜찮다. 시작했다는 것 자체가 위대한 용기다.", a: "도전하는 하루" },
+      { q: "오늘 내가 마주할 모든 순간에는 나만의 아름다운 의미가 있다.", a: "감사의 순간" }
+    ];
+    function drawAffirm() {
+      const r = quotes[Math.floor(Math.random() * quotes.length)];
+      document.getElementById('affirm-quote').innerText = '"' + r.q + '"';
+      document.getElementById('affirm-author').innerText = '- ' + r.a;
+    }
+  </script>
+</body>
+</html>

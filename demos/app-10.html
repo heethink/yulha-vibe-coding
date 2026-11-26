@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나의 동물 성향 테스트</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
+</head>
+<body class="bg-amber-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+  <div class="max-w-md mx-auto px-5 py-12 w-full space-y-6 text-center">
+    <div class="space-y-1">
+      <h1 class="text-2xl font-black text-slate-900">나와 닮은 동물 찾기</h1>
+      <p class="text-xs text-slate-500">주말을 보내는 나의 스타일에 따라 닮은 동물을 알려드려요.</p>
+    </div>
+    <div id="quiz-box" class="bg-white p-6 rounded-3xl border border-amber-200 shadow-md space-y-4 text-left">
+      <h3 class="text-sm font-bold text-slate-900">Q. 주말 아침, 가장 하고 싶은 것은?</h3>
+      <div class="space-y-2">
+        <button onclick="showResult('사자')" class="w-full p-3 bg-slate-50 hover:bg-amber-100 rounded-xl text-xs font-medium text-slate-700 text-left transition">A. 친구들과 신나게 야외 모임 나가기</button>
+        <button onclick="showResult('고양이')" class="w-full p-3 bg-slate-50 hover:bg-amber-100 rounded-xl text-xs font-medium text-slate-700 text-left transition">B. 집에서 조용히 커피 마시며 책 읽기</button>
+        <button onclick="showResult('돌고래')" class="w-full p-3 bg-slate-50 hover:bg-amber-100 rounded-xl text-xs font-medium text-slate-700 text-left transition">C. 새로운 취미나 맛집 탐방하러 가기</button>
+      </div>
+    </div>
+    <div id="result-box" class="hidden bg-white p-6 rounded-3xl border border-amber-200 shadow-md space-y-4">
+      <div class="text-4xl" id="res-icon"><i class="fa-solid fa-cat text-amber-600"></i></div>
+      <h2 class="text-xl font-black text-slate-900" id="res-title">당신은 사색을 즐기는 고양이!</h2>
+      <p class="text-xs text-slate-600 leading-relaxed" id="res-desc">혼자만의 시간을 소중히 여기며 섬세하고 깊은 통찰력을 가졌습니다.</p>
+      <button onclick="location.reload()" class="w-full py-2.5 bg-amber-600 text-white rounded-xl text-xs font-bold">다시 테스트하기</button>
+    </div>
+  </div>
+  <script>
+    function showResult(type) {
+      document.getElementById('quiz-box').classList.add('hidden');
+      const rb = document.getElementById('result-box');
+      rb.classList.remove('hidden');
+      if (type === '사자') {
+        document.getElementById('res-icon').innerHTML = '<i class="fa-solid fa-crown text-amber-600"></i>';
+        document.getElementById('res-title').innerText = '당신은 당당한 리더형 사자!';
+        document.getElementById('res-desc').innerText = '주변 사람들에게 긍정적인 에너지를 전파하는 열정적인 성향입니다.';
+      } else if (type === '돌고래') {
+        document.getElementById('res-icon').innerHTML = '<i class="fa-solid fa-water text-blue-600"></i>';
+        document.getElementById('res-title').innerText = '당신은 친절한 교감형 돌고래!';
+        document.getElementById('res-desc').innerText = '호기심이 많고 조화로운 관계를 이끌어내는 매력적인 성격입니다.';
+      }
+    }
+  </script>
+</body>
+</html>
