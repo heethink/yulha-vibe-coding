@@ -3,44 +3,267 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>규칙을 바꾸는 벽돌깨기</title>
+  <title>규칙을 바꾸는 나만의 벽돌깨기 게임</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
 </head>
-<body class="bg-slate-900 text-white antialiased min-h-screen flex flex-col justify-between">
-  <div class="max-w-md mx-auto px-5 py-8 w-full space-y-4 text-center">
-    <h1 class="text-xl font-black">벽돌깨기 미니 게임</h1>
-    <div class="bg-slate-800 p-3 rounded-2xl border border-slate-700 flex items-center justify-between text-xs">
-      <span>패들 너비 조절</span>
-      <input type="range" id="paddle-size" min="40" max="150" value="80" oninput="paddleW = parseInt(this.value)">
+<body class="bg-slate-900 text-slate-100 antialiased min-h-screen flex flex-col justify-between select-none">
+  <header class="bg-slate-950 border-b border-slate-800 sticky top-0 z-20 shadow-xs">
+    <div class="max-w-2xl mx-auto px-5 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">🧱</span>
+        <div>
+          <h1 class="text-base font-bold text-white">규칙을 바꾸는 벽돌깨기</h1>
+          <p class="text-[10px] text-slate-400">초보자 맞춤형 변수 튜닝 미니 게임</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-mono font-bold">
+        <span>SCORE: <strong id="score" class="text-amber-400 text-sm">0</strong></span>
+        <span>LIVES: <strong id="lives" class="text-rose-400 text-sm">❤❤❤</strong></span>
+      </div>
     </div>
-    <div class="rounded-2xl overflow-hidden border border-slate-700 bg-slate-950 flex justify-center">
-      <canvas id="game-cvs" width="360" height="320"></canvas>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-5 py-6 w-full space-y-5">
+    <!-- 초보자 실시간 규칙 변경 패널 -->
+    <div class="bg-slate-800 p-5 rounded-3xl border border-slate-700 shadow-sm space-y-4 text-xs">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+        <span class="font-bold text-amber-400 flex items-center gap-1.5">
+          <i class="fa-solid fa-sliders"></i> [초보자 수정 가이드] 실시간 변수 튜닝
+        </span>
+        <span class="text-[11px] text-slate-400">슬라이더를 움직이면 게임 난이도가 즉시 바뀝니다</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <!-- 1. 공 이동 속도 -->
+        <div class="space-y-1.5 bg-slate-900/60 p-3 rounded-2xl border border-slate-700">
+          <div class="flex justify-between font-mono font-bold">
+            <span class="text-slate-300">1. 공 이동 속도</span>
+            <span id="speed-val" class="text-amber-400 font-black">4</span>
+          </div>
+          <input type="range" id="speed-slider" min="2" max="8" value="4" oninput="updateSpeed(this.value)" class="w-full accent-amber-400">
+          <p class="text-[10px] text-slate-500 font-mono">const BALL_SPEED = <span id="code-speed">4</span>;</p>
+        </div>
+
+        <!-- 2. 패들 가로 크기 -->
+        <div class="space-y-1.5 bg-slate-900/60 p-3 rounded-2xl border border-slate-700">
+          <div class="flex justify-between font-mono font-bold">
+            <span class="text-slate-300">2. 패들 가로 크기</span>
+            <span id="paddle-val" class="text-amber-400 font-black">100px</span>
+          </div>
+          <input type="range" id="paddle-slider" min="50" max="180" value="100" oninput="updatePaddle(this.value)" class="w-full accent-amber-400">
+          <p class="text-[10px] text-slate-500 font-mono">const PADDLE_WIDTH = <span id="code-paddle">100</span>;</p>
+        </div>
+
+        <!-- 3. 시작 목숨 개수 -->
+        <div class="space-y-1.5 bg-slate-900/60 p-3 rounded-2xl border border-slate-700">
+          <div class="flex justify-between font-mono font-bold">
+            <span class="text-slate-300">3. 시작 목숨 개수</span>
+            <span id="lives-val" class="text-amber-400 font-black">3개</span>
+          </div>
+          <input type="range" id="lives-slider" min="1" max="5" value="3" oninput="updateLives(this.value)" class="w-full accent-amber-400">
+          <p class="text-[10px] text-slate-500 font-mono">const INITIAL_LIVES = <span id="code-lives">3</span>;</p>
+        </div>
+      </div>
     </div>
-  </div>
+
+    <!-- 캔버스 게임 화면 -->
+    <div class="flex flex-col items-center gap-3">
+      <div class="p-2 bg-slate-950 rounded-3xl border-2 border-slate-800 shadow-xl">
+        <canvas id="game" width="380" height="380" class="bg-slate-950 rounded-2xl cursor-none block"></canvas>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button onclick="resetGame()" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs rounded-xl transition shadow-md">
+          게임 다시 시작하기
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-slate-950 border-t border-slate-800 py-4 text-center text-xs text-slate-500 font-mono">
+    초보자가 읽기 쉬운 주석과 설정 변수 설계 • 율하도서관 22번 예시 (추가 실습 2)
+  </footer>
+
   <script>
-    const cvs = document.getElementById('game-cvs');
+    /*
+     * ==========================================
+     * [초보자 수정 가이드]
+     * ==========================================
+     * 아래 세 가지 변수의 숫자를 바꾸면 게임의 규칙이 즉시 달라집니다!
+     */
+    let BALL_SPEED = 4;        // 1. 공 이동 속도 (숫자가 클수록 빠름)
+    let PADDLE_WIDTH = 100;    // 2. 패들(막대기) 가로 크기
+    let INITIAL_LIVES = 3;     // 3. 시작 목숨 개수
+    /* ========================================== */
+
+    const cvs = document.getElementById('game');
     const ctx = cvs.getContext('2d');
-    let x = cvs.width/2, y = cvs.height-30, dx = 2, dy = -2;
-    let paddleW = 80, paddleH = 10, paddleX = (cvs.width-paddleW)/2;
+
+    let score = 0;
+    let lives = INITIAL_LIVES;
+
+    let x = cvs.width / 2;
+    let y = cvs.height - 40;
+    let dx = BALL_SPEED * 0.7;
+    let dy = -BALL_SPEED * 0.7;
+    const ballRadius = 6;
+
+    const paddleH = 12;
+    let paddleX = (cvs.width - PADDLE_WIDTH) / 2;
+
+    const rowCount = 4;
+    const colCount = 6;
+    const bW = 54;
+    const bH = 18;
+    const bPadding = 7;
+    const bOffsetTop = 35;
+    const bOffsetLeft = 11;
+
+    const colors = ['#f43f5e', '#fb923c', '#38bdf8', '#a855f7'];
+
+    let bricks = [];
+    function initBricks() {
+      bricks = [];
+      for (let c = 0; c < colCount; c++) {
+        bricks[c] = [];
+        for (let r = 0; r < rowCount; r++) {
+          bricks[c][r] = { x: 0, y: 0, status: 1, color: colors[r] };
+        }
+      }
+    }
+
     cvs.addEventListener('mousemove', (e) => {
       const rect = cvs.getBoundingClientRect();
-      paddleX = Math.max(0, Math.min(cvs.width - paddleW, e.clientX - rect.left - paddleW/2));
+      paddleX = Math.max(0, Math.min(cvs.width - PADDLE_WIDTH, e.clientX - rect.left - PADDLE_WIDTH / 2));
     });
+
+    cvs.addEventListener('touchmove', (e) => {
+      const rect = cvs.getBoundingClientRect();
+      paddleX = Math.max(0, Math.min(cvs.width - PADDLE_WIDTH, e.touches[0].clientX - rect.left - PADDLE_WIDTH / 2));
+    });
+
+    function updateSpeed(v) {
+      BALL_SPEED = parseInt(v);
+      document.getElementById('speed-val').innerText = v;
+      document.getElementById('code-speed').innerText = v;
+      const angle = Math.atan2(dy, dx);
+      dx = Math.cos(angle) * BALL_SPEED;
+      dy = Math.sin(angle) * BALL_SPEED;
+    }
+
+    function updatePaddle(v) {
+      PADDLE_WIDTH = parseInt(v);
+      document.getElementById('paddle-val').innerText = v + 'px';
+      document.getElementById('code-paddle').innerText = v;
+    }
+
+    function updateLives(v) {
+      INITIAL_LIVES = parseInt(v);
+      document.getElementById('lives-val').innerText = v + '개';
+      document.getElementById('code-lives').innerText = v;
+      lives = INITIAL_LIVES;
+      updateLivesUI();
+    }
+
+    function updateLivesUI() {
+      document.getElementById('lives').innerText = '❤'.repeat(Math.max(0, lives));
+    }
+
+    function collisionDetection() {
+      for (let c = 0; c < colCount; c++) {
+        for (let r = 0; r < rowCount; r++) {
+          const b = bricks[c][r];
+          if (b.status === 1) {
+            if (x > b.x && x < b.x + bW && y > b.y && y < b.y + bH) {
+              dy = -dy;
+              b.status = 0;
+              score += 25;
+              document.getElementById('score').innerText = score;
+            }
+          }
+        }
+      }
+    }
+
     function draw() {
       ctx.clearRect(0, 0, cvs.width, cvs.height);
-      ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI*2); ctx.fillStyle = "#38bdf8"; ctx.fill(); ctx.closePath();
-      ctx.beginPath(); ctx.rect(paddleX, cvs.height-paddleH-5, paddleW, paddleH); ctx.fillStyle = "#f59e0b"; ctx.fill(); ctx.closePath();
-      if(x + dx > cvs.width-6 || x + dx < 6) dx = -dx;
-      if(y + dy < 6) dy = -dy;
-      else if(y + dy > cvs.height-paddleH-11) {
-        if(x > paddleX && x < paddleX + paddleW) dy = -dy;
-        else if(y + dy > cvs.height-6) { x = cvs.width/2; y = cvs.height-30; dy = -2; }
+
+      // 벽돌
+      for (let c = 0; c < colCount; c++) {
+        for (let r = 0; r < rowCount; r++) {
+          if (bricks[c][r].status === 1) {
+            const bx = c * (bW + bPadding) + bOffsetLeft;
+            const by = r * (bH + bPadding) + bOffsetTop;
+            bricks[c][r].x = bx;
+            bricks[c][r].y = by;
+            ctx.beginPath();
+            ctx.roundRect(bx, by, bW, bH, [5]);
+            ctx.fillStyle = bricks[c][r].color;
+            ctx.fill();
+            ctx.closePath();
+          }
+        }
       }
-      x += dx; y += dy;
+
+      // 공
+      ctx.beginPath();
+      ctx.arc(x, y, ballRadius, 0, Math.PI * 2);
+      ctx.fillStyle = '#facc15';
+      ctx.fill();
+      ctx.closePath();
+
+      // 패들
+      ctx.beginPath();
+      ctx.roundRect(paddleX, cvs.height - paddleH - 8, PADDLE_WIDTH, paddleH, [6]);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fill();
+      ctx.closePath();
+
+      collisionDetection();
+
+      if (x + dx > cvs.width - ballRadius || x + dx < ballRadius) dx = -dx;
+      if (y + dy < ballRadius) dy = -dy;
+      else if (y + dy > cvs.height - paddleH - 8 - ballRadius) {
+        if (x > paddleX && x < paddleX + PADDLE_WIDTH) {
+          dy = -Math.abs(dy);
+          dx = BALL_SPEED * ((x - (paddleX + PADDLE_WIDTH / 2)) / (PADDLE_WIDTH / 2));
+        } else if (y + dy > cvs.height - ballRadius) {
+          lives--;
+          updateLivesUI();
+          if (!lives) {
+            alert('게임 오버! 최종 점수: ' + score);
+            resetGame();
+            return;
+          } else {
+            x = cvs.width / 2;
+            y = cvs.height - 40;
+            dx = BALL_SPEED * 0.7;
+            dy = -BALL_SPEED * 0.7;
+          }
+        }
+      }
+
+      x += dx;
+      y += dy;
       requestAnimationFrame(draw);
     }
+
+    function resetGame() {
+      score = 0;
+      lives = INITIAL_LIVES;
+      x = cvs.width / 2;
+      y = cvs.height - 40;
+      dx = BALL_SPEED * 0.7;
+      dy = -BALL_SPEED * 0.7;
+      document.getElementById('score').innerText = 0;
+      updateLivesUI();
+      initBricks();
+    }
+
+    initBricks();
+    updateLivesUI();
     draw();
   </script>
 </body>

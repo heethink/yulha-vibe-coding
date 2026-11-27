@@ -3,57 +3,134 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>실시간 찬반 투표</title>
+  <title>한 손 터치 마트 장보기 체크리스트</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
-  <div class="max-w-md mx-auto px-5 py-12 w-full space-y-6">
-    <div class="text-center space-y-1">
-      <h1 class="text-2xl font-black text-slate-900">오늘의 밸런스 투표</h1>
-      <p class="text-xs text-slate-500">당신의 선택은 무엇인가요? 한 표를 행사하세요.</p>
-    </div>
-    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5">
-      <h3 class="text-base font-bold text-center text-slate-900">"평생 여름 vs 평생 겨울"</h3>
-      <div class="space-y-3">
-        <div>
-          <div class="flex justify-between text-xs font-bold mb-1">
-            <span>A. 시원한 바다의 평생 여름</span>
-            <span id="pct-a">55%</span>
-          </div>
-          <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
-            <div id="bar-a" class="bg-orange-500 h-3 rounded-full transition-all" style="width: 55%"></div>
-          </div>
+<body class="bg-emerald-50/40 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+  <header class="bg-white border-b border-emerald-200 sticky top-0 z-20 shadow-xs">
+    <div class="max-w-md mx-auto px-5 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs">
+          <i class="fa-solid fa-cart-shopping"></i>
         </div>
-        <div>
-          <div class="flex justify-between text-xs font-bold mb-1">
-            <span>B. 눈 내리는 낭만의 평생 겨울</span>
-            <span id="pct-b">45%</span>
-          </div>
-          <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
-            <div id="bar-b" class="bg-blue-500 h-3 rounded-full transition-all" style="width: 45%"></div>
-          </div>
-        </div>
+        <h1 class="text-base font-bold text-slate-900">마트 장보기 체크리스트</h1>
       </div>
-      <div class="flex gap-2 pt-2">
-        <button onclick="vote('a')" class="flex-1 py-3 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs rounded-xl transition">여름 투표</button>
-        <button onclick="vote('b')" class="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition">겨울 투표</button>
-      </div>
+      <span class="text-xs text-emerald-700 font-bold" id="rem-badge">남은 품목: 0</span>
     </div>
-  </div>
+  </header>
+
+  <main class="max-w-md mx-auto px-5 py-6 w-full space-y-6">
+    <!-- 품목 추가 폼 -->
+    <form id="item-form" class="bg-white p-4 rounded-3xl border border-emerald-200 shadow-sm space-y-3">
+      <div class="flex gap-2">
+        <input type="text" id="i-name" placeholder="구매할 물품 (예: 애호박)" class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-emerald-600" required>
+        <input type="number" id="i-price" placeholder="예상금액" class="w-24 p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-emerald-600">
+      </div>
+      <div class="flex gap-2 items-center">
+        <select id="i-cat" class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium outline-none">
+          <option>채소·과일</option>
+          <option>정육·수산</option>
+          <option>유제품·가공</option>
+          <option>생활용품</option>
+        </select>
+        <button type="submit" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition">추가</button>
+      </div>
+    </form>
+
+    <!-- 카테고리 필터 -->
+    <div class="flex gap-1.5 overflow-x-auto pb-1" id="cat-pills">
+      <!-- JS -->
+    </div>
+
+    <!-- 체크리스트 -->
+    <div class="space-y-2.5" id="grocery-list">
+      <!-- JS -->
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-emerald-200 py-4 text-center text-xs text-slate-400">
+    터치 한 번으로 완료 취소선 • 율하도서관 11번 예시
+  </footer>
+
   <script>
-    let a = 11, b = 9;
-    function vote(type) {
-      if (type === 'a') a++; else b++;
-      const tot = a + b;
-      const pa = Math.round((a / tot) * 100);
-      const pb = 100 - pa;
-      document.getElementById('pct-a').innerText = pa + '% (' + a + '표)';
-      document.getElementById('pct-b').innerText = pb + '% (' + b + '표)';
-      document.getElementById('bar-a').style.width = pa + '%';
-      document.getElementById('bar-b').style.width = pb + '%';
+    let items = [
+      { id: 1, name: "시금치 1단", price: 2500, cat: "채소·과일", checked: false },
+      { id: 2, name: "국내산 삼겹살 600g", price: 15000, cat: "정육·수산", checked: false },
+      { id: 3, name: "서울우유 1L", price: 2980, cat: "유제품·가공", checked: true },
+      { id: 4, name: "롤휴지 30롤", price: 18900, cat: "생활용품", checked: false }
+    ];
+
+    let curCat = "전체";
+    const categories = ["전체", "채소·과일", "정육·수산", "유제품·가공", "생활용품"];
+
+    function renderCats() {
+      const container = document.getElementById('cat-pills');
+      container.innerHTML = categories.map(c => `
+        <button onclick="setCat('${c}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition ${c === curCat ? 'bg-emerald-600 text-white shadow-xs' : 'bg-white text-slate-600 border border-slate-200'}">
+          ${c}
+        </button>
+      `).join('');
     }
+
+    function setCat(c) {
+      curCat = c;
+      renderCats();
+      renderList();
+    }
+
+    function renderList() {
+      const filtered = items.filter(it => curCat === "전체" || it.cat === curCat);
+      const rem = items.filter(it => !it.checked).length;
+      document.getElementById('rem-badge').innerText = '남은 품목: ' + rem + '개';
+
+      const container = document.getElementById('grocery-list');
+      container.innerHTML = filtered.map(it => `
+        <div onclick="toggleCheck(${it.id})" class="p-4 rounded-2xl border transition flex items-center justify-between cursor-pointer select-none ${it.checked ? 'bg-slate-100/70 border-slate-200 text-slate-400' : 'bg-white border-slate-200 shadow-xs hover:border-emerald-300 text-slate-800'}">
+          <div class="flex items-center gap-3">
+            <div class="w-6 h-6 rounded-lg flex items-center justify-center border transition ${it.checked ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300'}">
+              ${it.checked ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+            </div>
+            <div>
+              <span class="text-xs font-bold ${it.checked ? 'line-through text-slate-400' : ''}">${it.name}</span>
+              <span class="text-[10px] ml-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-500">${it.cat}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-black ${it.checked ? 'line-through text-slate-400' : 'text-emerald-700'}">${it.price ? it.price.toLocaleString() + '원' : ''}</span>
+            <button onclick="deleteItem(event, ${it.id})" class="text-slate-300 hover:text-red-500 transition text-xs p-1">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCheck(id) {
+      const it = items.find(i => i.id === id);
+      if (it) it.checked = !it.checked;
+      renderList();
+    }
+
+    function deleteItem(e, id) {
+      e.stopPropagation();
+      items = items.filter(i => i.id !== id);
+      renderList();
+    }
+
+    document.getElementById('item-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('i-name').value.trim();
+      const price = parseInt(document.getElementById('i-price').value) || 0;
+      const cat = document.getElementById('i-cat').value;
+      items.unshift({ id: Date.now(), name, price, cat, checked: false });
+      renderList();
+      document.getElementById('item-form').reset();
+    });
+
+    renderCats();
+    renderList();
   </script>
 </body>
 </html>

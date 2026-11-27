@@ -3,70 +3,150 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>김율하 | 바이브 코딩 포트폴리오</title>
+  <title>김율하 | AI 바이브 코딩 포트폴리오</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
-  <div class="max-w-2xl mx-auto px-5 py-12 w-full space-y-10">
-    <!-- 헤더 프로필 -->
-    <div class="text-center space-y-3">
-      <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center text-3xl font-black shadow-lg">
-        YH
+  <!-- 상단 네비게이션 -->
+  <header class="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2 font-black text-slate-900 text-lg">
+        <span class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center text-sm font-black">Y</span>
+        <span>Yulha.Kim</span>
       </div>
-      <h1 class="text-2xl font-black text-slate-900 tracking-tight">김율하</h1>
-      <p class="text-sm text-slate-600 font-medium">아이디어를 AI와 함께 현실로 구현하는 바이브 코더</p>
-      <div class="flex items-center justify-center gap-2 pt-1">
-        <span class="px-2.5 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-bold">기획</span>
-        <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold">프롬프트 엔지니어링</span>
-        <span class="px-2.5 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-bold">웹·앱 제작</span>
+      <div class="flex items-center gap-3 text-xs font-bold">
+        <a href="#about" class="text-slate-600 hover:text-blue-600 transition">소개</a>
+        <a href="#projects" class="text-slate-600 hover:text-blue-600 transition">프로젝트</a>
+        <a href="#contact" class="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition">연락하기</a>
       </div>
     </div>
+  </header>
+
+  <!-- 메인 본문 -->
+  <main class="max-w-4xl mx-auto px-6 py-12 w-full space-y-16">
+    <!-- 히어로 섹션 -->
+    <section id="about" class="text-center max-w-2xl mx-auto space-y-5">
+      <div class="relative w-28 h-28 mx-auto">
+        <div class="w-full h-full rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 text-white flex items-center justify-center text-4xl font-black shadow-xl ring-4 ring-white">
+          YH
+        </div>
+        <div class="absolute bottom-1 right-1 w-6 h-6 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-[10px] text-white" title="프로젝트 의뢰 가능">
+          <i class="fa-solid fa-check"></i>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <span class="inline-block px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-bold border border-blue-200">
+          AI Vibe Coder & Creator
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+          아이디어를 AI와 함께<br>현실의 웹과 앱으로 만듭니다
+        </h1>
+        <p class="text-sm text-slate-600 leading-relaxed max-w-lg mx-auto">
+          복잡한 문법 대신 명확한 기획과 프롬프트 엔지니어링으로 하루 만에 프로토타입을 배포하는 바이브 코더 김율하입니다.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
+        <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-semibold">HTML5/Tailwind</span>
+        <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-semibold">Claude Artifacts</span>
+        <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-semibold">ChatGPT Canvas</span>
+        <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-semibold">Netlify 배포</span>
+      </div>
+    </section>
 
     <!-- 대표 프로젝트 3선 -->
-    <div class="space-y-4">
-      <h2 class="text-sm font-bold text-slate-400 tracking-wider uppercase">Featured Projects</h2>
-      <div class="grid grid-cols-1 gap-3">
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs hover:border-blue-400 transition">
-          <div class="flex justify-between items-start mb-2">
-            <h3 class="font-bold text-slate-900 text-base">동네 베이커리 픽업 예약 웹</h3>
-            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-xs">2026</span>
-          </div>
-          <p class="text-xs text-slate-600 leading-relaxed">프롬프트 3회 대화로 완성한 당일 갓 구운 빵 재고 현황 및 예약 주문 서비스입니다.</p>
+    <section id="projects" class="space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">대표 프로젝트 3선</h2>
+          <p class="text-xs text-slate-500">생성형 AI와 함께 기획부터 배포까지 완성한 결과물입니다.</p>
         </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs hover:border-blue-400 transition">
-          <div class="flex justify-between items-start mb-2">
-            <h3 class="font-bold text-slate-900 text-base">독서 모임 도서 추천 룰렛</h3>
-            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-xs">2026</span>
-          </div>
-          <p class="text-xs text-slate-600 leading-relaxed">도서관 회원들이 즐겨 찾는 이달의 추천 도서를 랜덤으로 매칭해주는 인터랙티브 앱입니다.</p>
-        </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs hover:border-blue-400 transition">
-          <div class="flex justify-between items-start mb-2">
-            <h3 class="font-bold text-slate-900 text-base">루틴 케어 영양제 타이머</h3>
-            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-xs">2026</span>
-          </div>
-          <p class="text-xs text-slate-600 leading-relaxed">아침·점심·저녁 잊기 쉬운 복용 알림을 체크할 수 있는 간결한 웹앱입니다.</p>
-        </div>
+        <span class="text-xs font-bold text-blue-600">총 3개 완료</span>
       </div>
-    </div>
 
-    <!-- 하단 연락처 버튼 -->
-    <div class="space-y-3 pt-4 border-t border-slate-200 text-center">
-      <h3 class="text-xs font-bold text-slate-500">Contact & Social</h3>
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <a href="mailto:yulha@example.com" class="px-4 py-2 bg-slate-900 hover:bg-blue-600 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5">
-          <i class="fa-solid fa-envelope"></i> 이메일 문의
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- 1번 카드 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:border-blue-400 hover:shadow-md transition">
+          <div class="p-5 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-bread-slice"></i>
+            </div>
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded">상업용 웹앱</span>
+              <h3 class="font-bold text-slate-900 text-sm">동네 베이커리 픽업 예약 웹</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">갓 구운 빵 나오는 시간 안내 및 당일 포장 픽업 예약 시스템 구현</p>
+            </div>
+          </div>
+          <div class="p-5 pt-0">
+            <a href="app-21.html" class="w-full py-2 bg-slate-900 hover:bg-blue-600 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
+              <span>웹앱 구경하기</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 2번 카드 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:border-blue-400 hover:shadow-md transition">
+          <div class="p-5 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-bowl-rice"></i>
+            </div>
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold text-blue-800 bg-blue-50 px-2 py-0.5 rounded">생활 유틸리티</span>
+              <h3 class="font-bold text-slate-900 text-sm">냉장고 파먹기 레시피 추천</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">선택한 식재료 일치율을 계산하여 지금 당장 만들 수 있는 10종 요리 추천</p>
+            </div>
+          </div>
+          <div class="p-5 pt-0">
+            <a href="app-3.html" class="w-full py-2 bg-slate-900 hover:bg-blue-600 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
+              <span>웹앱 구경하기</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3번 카드 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:border-blue-400 hover:shadow-md transition">
+          <div class="p-5 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold text-purple-800 bg-purple-50 px-2 py-0.5 rounded">생산성 도구</span>
+              <h3 class="font-bold text-slate-900 text-sm">뽀모도로 타이머 & 투두</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">25분 집중 사이클과 할 일 체크리스트를 연동한 개인 맞춤 작업 도구</p>
+            </div>
+          </div>
+          <div class="p-5 pt-0">
+            <a href="app-14.html" class="w-full py-2 bg-slate-900 hover:bg-blue-600 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
+              <span>웹앱 구경하기</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 연락처 및 소셜 섹션 -->
+    <section id="contact" class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-3xl p-8 text-white text-center space-y-4 shadow-lg">
+      <h2 class="text-xl font-bold">새로운 프로젝트를 함께 만들어볼까요?</h2>
+      <p class="text-xs text-blue-100 max-w-md mx-auto leading-relaxed">
+        바이브 코딩 특강, 아이디어 시제품 제작, 협업 문의는 언제든 편하게 이메일이나 SNS로 메시지 남겨주세요.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a href="mailto:yulha.coding@gmail.com" class="px-5 py-2.5 bg-white text-slate-900 hover:bg-blue-50 font-bold text-xs rounded-xl transition flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-envelope"></i> yulha.coding@gmail.com
         </a>
-        <a href="https://instagram.com" target="_blank" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
-          <i class="fa-brands fa-instagram"></i> 인스타그램
+        <a href="https://github.com" target="_blank" class="px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs rounded-xl transition flex items-center gap-1.5 border border-white/20">
+          <i class="fa-brands fa-github"></i> GitHub 프로필
         </a>
       </div>
-    </div>
-  </div>
-  <div class="text-center py-4 bg-white border-t border-slate-200 text-xs text-slate-400 font-medium">
-    율하도서관 바이브 코딩 실습 예시 1번
-  </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-400">
+    © 2026 김율하 • 율하도서관 바이브 코딩 실습 예시 1번
+  </footer>
 </body>
 </html>

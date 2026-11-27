@@ -3,52 +3,141 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>디지털 화이트보드 그림판</title>
+  <title>하루 물 8잔 트래커 & 3분 스트레칭</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
 </head>
-<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
-  <div class="max-w-md mx-auto px-5 py-8 w-full space-y-4">
-    <div class="text-center">
-      <h1 class="text-xl font-black text-slate-900">화이트보드 그림판</h1>
-    </div>
-    <!-- 툴바 -->
-    <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between gap-2">
-      <div class="flex items-center gap-1.5">
-        <button onclick="setColor('#0f172a')" class="w-6 h-6 rounded-full bg-slate-900 border border-slate-300"></button>
-        <button onclick="setColor('#ef4444')" class="w-6 h-6 rounded-full bg-red-500 border border-slate-300"></button>
-        <button onclick="setColor('#3b82f6')" class="w-6 h-6 rounded-full bg-blue-500 border border-slate-300"></button>
-        <button onclick="setColor('#10b981')" class="w-6 h-6 rounded-full bg-emerald-500 border border-slate-300"></button>
+<body class="bg-sky-50/50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+  <header class="bg-white border-b border-sky-200 sticky top-0 z-20 shadow-xs">
+    <div class="max-w-md mx-auto px-5 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-sky-500 text-white flex items-center justify-center text-xs">
+          <i class="fa-solid fa-droplet"></i>
+        </div>
+        <h1 class="text-base font-bold text-slate-900">수분 충전 & 스트레칭</h1>
       </div>
-      <button onclick="clearCanvas()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-bold text-slate-700">전체 지우기</button>
+      <span class="text-xs text-sky-700 font-bold" id="total-water">0ml / 2,000ml</span>
     </div>
-    <!-- 캔버스 영역 -->
-    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-      <canvas id="cvs" width="380" height="360" class="w-full bg-white cursor-crosshair"></canvas>
-    </div>
-  </div>
+  </header>
+
+  <main class="max-w-md mx-auto px-5 py-6 w-full space-y-6">
+    <!-- 물 8잔 트래커 -->
+    <section class="bg-white p-6 rounded-3xl border border-sky-200 shadow-sm space-y-4">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+        <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-glass-water text-sky-500"></i> 하루 물 8잔(2L) 마시기
+        </h2>
+        <span class="text-xs text-slate-400">잔을 클릭하면 채워집니다</span>
+      </div>
+
+      <div class="grid grid-cols-4 gap-3 text-center" id="glass-grid">
+        <!-- JS 렌더링 -->
+      </div>
+
+      <!-- 진행률 바 -->
+      <div class="space-y-1 pt-1">
+        <div class="flex justify-between text-xs font-bold text-slate-600">
+          <span>오늘의 달성률</span>
+          <span id="water-pct">0%</span>
+        </div>
+        <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+          <div id="water-bar" class="bg-sky-500 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3가지 스트레칭 체크 -->
+    <section class="bg-white p-6 rounded-3xl border border-sky-200 shadow-sm space-y-4">
+      <div class="border-b border-slate-100 pb-2">
+        <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-person-walking text-emerald-500"></i> 책상 앞 3분 필수 스트레칭
+        </h2>
+        <p class="text-[11px] text-slate-500">오랜 컴퓨터 작업 후 굳은 몸을 부드럽게 풀어주세요.</p>
+      </div>
+
+      <div class="space-y-2.5">
+        <div onclick="toggleStretch(1)" id="str-1" class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between cursor-pointer select-none transition">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold">1</div>
+            <div>
+              <h4 class="font-bold text-xs text-slate-900">목 천천히 좌우 360도 돌리기</h4>
+              <p class="text-[10px] text-slate-500">거북목 예방 및 긴장 완화 (좌우 5회)</p>
+            </div>
+          </div>
+          <i id="chk-1" class="fa-regular fa-circle-check text-slate-300 text-lg"></i>
+        </div>
+
+        <div onclick="toggleStretch(2)" id="str-2" class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between cursor-pointer select-none transition">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold">2</div>
+            <div>
+              <h4 class="font-bold text-xs text-slate-900">가슴 활짝 열고 등 날개뼈 조이기</h4>
+              <p class="text-[10px] text-slate-500">굽은 어깨 펴기 및 호흡 개선 (10초 유지 3세트)</p>
+            </div>
+          </div>
+          <i id="chk-2" class="fa-regular fa-circle-check text-slate-300 text-lg"></i>
+        </div>
+
+        <div onclick="toggleStretch(3)" id="str-3" class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between cursor-pointer select-none transition">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold">3</div>
+            <div>
+              <h4 class="font-bold text-xs text-slate-900">손목 탈탈 털고 깍지 끼고 기지개</h4>
+              <p class="text-[10px] text-slate-500">손목터널증후군 예방 (20초)</p>
+            </div>
+          </div>
+          <i id="chk-3" class="fa-regular fa-circle-check text-slate-300 text-lg"></i>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-sky-200 py-4 text-center text-xs text-slate-400">
+    몸과 마음을 챙기는 루틴 케어 • 율하도서관 16번 예시
+  </footer>
+
   <script>
-    const cvs = document.getElementById('cvs');
-    const ctx = cvs.getContext('2d');
-    let painting = false;
-    let color = '#0f172a';
-    ctx.lineWidth = 3;
-    ctx.lineCap = 'round';
-    function setColor(c) { color = c; }
-    function clearCanvas() { ctx.clearRect(0, 0, cvs.width, cvs.height); }
-    cvs.addEventListener('mousedown', (e) => { painting = true; draw(e); });
-    cvs.addEventListener('mouseup', () => { painting = false; ctx.beginPath(); });
-    cvs.addEventListener('mousemove', draw);
-    function draw(e) {
-      if (!painting) return;
-      const rect = cvs.getBoundingClientRect();
-      ctx.strokeStyle = color;
-      ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+    let glasses = [true, true, false, false, false, false, false, false];
+    const stretch = { 1: false, 2: false, 3: false };
+
+    function renderGlasses() {
+      const container = document.getElementById('glass-grid');
+      const count = glasses.filter(Boolean).length;
+      const ml = count * 250;
+      const pct = Math.round((count / 8) * 100);
+
+      document.getElementById('total-water').innerText = `${ml.toLocaleString()}ml / 2,000ml`;
+      document.getElementById('water-pct').innerText = `${pct}% (${count}/8잔)`;
+      document.getElementById('water-bar').style.width = `${pct}%`;
+
+      container.innerHTML = glasses.map((isFilled, idx) => `
+        <div onclick="toggleGlass(${idx})" class="p-3.5 rounded-2xl border transition cursor-pointer select-none flex flex-col items-center justify-center gap-1.5 ${isFilled ? 'bg-sky-500 text-white border-sky-600 shadow-md' : 'bg-slate-50 text-slate-400 border-slate-200 hover:bg-slate-100'}">
+          <i class="fa-solid fa-glass-water text-2xl"></i>
+          <span class="text-[10px] font-bold">${idx+1}잔째</span>
+        </div>
+      `).join('');
     }
+
+    function toggleGlass(idx) {
+      glasses[idx] = !glasses[idx];
+      renderGlasses();
+    }
+
+    function toggleStretch(id) {
+      stretch[id] = !stretch[id];
+      const card = document.getElementById('str-' + id);
+      const chk = document.getElementById('chk-' + id);
+      if (stretch[id]) {
+        card.className = "p-3.5 rounded-2xl border border-emerald-300 bg-emerald-50 flex items-center justify-between cursor-pointer select-none transition";
+        chk.className = "fa-solid fa-circle-check text-emerald-600 text-lg";
+      } else {
+        card.className = "p-3.5 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between cursor-pointer select-none transition";
+        chk.className = "fa-regular fa-circle-check text-slate-300 text-lg";
+      }
+    }
+
+    renderGlasses();
   </script>
 </body>
 </html>

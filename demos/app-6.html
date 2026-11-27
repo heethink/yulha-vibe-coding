@@ -3,54 +3,136 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>오늘의 점심 메뉴 추천기</title>
+  <title>나만의 독서 기록장 & 완독률 트래커</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
 </head>
-<body class="bg-amber-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
-  <div class="max-w-md mx-auto px-5 py-12 w-full space-y-8 text-center">
-    <div class="space-y-1">
-      <h1 class="text-2xl font-black text-slate-900">오늘 점심 뭐 먹지?</h1>
-      <p class="text-xs text-slate-500">고민 끝! 버튼 한 번으로 점심 메뉴를 정해보세요.</p>
+<body class="bg-emerald-50/50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+  <header class="bg-white border-b border-emerald-200 sticky top-0 z-20 shadow-xs">
+    <div class="max-w-2xl mx-auto px-5 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs">
+          <i class="fa-solid fa-book-open"></i>
+        </div>
+        <h1 class="text-base font-bold text-slate-900">완독률 독서 기록장</h1>
+      </div>
+      <span class="text-xs text-emerald-700 font-bold">책 읽는 즐거움</span>
     </div>
-    <div class="bg-white p-8 rounded-3xl border border-amber-200 shadow-md space-y-6">
-      <div class="w-32 h-32 mx-auto rounded-full bg-amber-100 flex items-center justify-center text-5xl text-amber-700 shadow-inner">
-        <i id="menu-icon" class="fa-solid fa-utensils"></i>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-5 py-8 w-full space-y-8">
+    <!-- 새 도서 입력 폼 -->
+    <form id="book-form" class="bg-white p-6 rounded-3xl border border-emerald-200 shadow-sm space-y-4">
+      <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+        <i class="fa-solid fa-plus text-emerald-600"></i> 새로운 책 기록 추가
+      </h2>
+
+      <div class="space-y-1">
+        <label class="block text-xs font-bold text-slate-700">도서 제목</label>
+        <input type="text" id="b-title" placeholder="예: 바이브 코딩으로 시작하는 디지털 전환" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:border-emerald-600 outline-none" required>
       </div>
-      <div>
-        <div id="menu-name" class="text-2xl font-black text-slate-900">추천 시작하기</div>
-        <p id="menu-desc" class="text-xs text-slate-500 mt-1">아래 버튼을 눌러주세요</p>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="space-y-1">
+          <label class="block text-xs font-bold text-slate-700">전체 페이지</label>
+          <input type="number" id="b-total" placeholder="320" min="1" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:border-emerald-600 outline-none" required>
+        </div>
+        <div class="space-y-1">
+          <label class="block text-xs font-bold text-slate-700">지금까지 읽은 페이지</label>
+          <input type="number" id="b-current" placeholder="180" min="0" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:border-emerald-600 outline-none" required>
+        </div>
       </div>
-      <button onclick="pickMenu()" id="pick-btn" class="w-full py-3.5 bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm rounded-xl transition shadow-md flex items-center justify-center gap-2">
-        <i class="fa-solid fa-dice"></i>
-        <span>메뉴 추첨하기</span>
+
+      <div class="space-y-1">
+        <label class="block text-xs font-bold text-slate-700">한 줄 감상평</label>
+        <input type="text" id="b-review" placeholder="예: AI가 코드를 직접 짜주니 머릿속 아이디어가 바로 화면으로 완성된다." class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:border-emerald-600 outline-none">
+      </div>
+
+      <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition shadow-xs">
+        독서 기록 추가하기
       </button>
-    </div>
-  </div>
+    </form>
+
+    <!-- 현재 기록된 도서 리스트 -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+        <h3 class="text-base font-bold text-slate-900">나의 서재 독서 목록</h3>
+        <span class="text-xs text-slate-500" id="book-count-text">총 2권</span>
+      </div>
+
+      <div id="book-list" class="space-y-3">
+        <!-- JS 렌더링 -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-emerald-100 py-4 text-center text-xs text-slate-400">
+    율하도서관 바이브 코딩 실습 예시 6번
+  </footer>
+
   <script>
-    const menus = [
-      { name: "따뜻한 김치찌개 & 계란말이", desc: "한국인의 소울푸드, 든든한 찌개 백반!", icon: "fa-bowl-rice" },
-      { name: "바삭한 수제 돈가스", desc: "겉바속촉 등심 돈가스와 아삭한 양배추 샐러드!", icon: "fa-drumstick-bite" },
-      { name: "얼큰한 짬뽕 & 탕수육", desc: "스트레스 확 풀리는 불맛 해물 짬뽕!", icon: "fa-fire" },
-      { name: "신선한 연어 포케 샐러드", desc: "가볍고 건강하게 즐기는 웰빙 한 그릇!", icon: "fa-seedling" },
-      { name: "고소한 베이컨 크림 파스타", desc: "진하고 풍미 넘치는 크림소스 파스타!", icon: "fa-plate-wheat" }
+    let books = [
+      { id: 1, title: "아주 작은 습관의 힘", total: 320, current: 240, review: "하루 1%의 변화가 복리로 쌓여 엄청난 결과를 만든다." },
+      { id: 2, title: "불편한 편의점", total: 268, current: 268, review: "따뜻한 도시의 야간 편의점에서 위로받는 힐링 소설 완독!" }
     ];
-    function pickMenu() {
-      const btn = document.getElementById('pick-btn');
-      btn.disabled = true;
-      let count = 0;
-      const interval = setInterval(() => {
-        const r = menus[Math.floor(Math.random() * menus.length)];
-        document.getElementById('menu-name').innerText = r.name;
-        document.getElementById('menu-desc').innerText = r.desc;
-        count++;
-        if (count > 12) {
-          clearInterval(interval);
-          btn.disabled = false;
-        }
-      }, 80);
+
+    function renderBooks() {
+      const container = document.getElementById('book-list');
+      document.getElementById('book-count-text').innerText = '총 ' + books.length + '권';
+
+      container.innerHTML = books.map((b, idx) => {
+        const pct = Math.min(100, Math.round((b.current / b.total) * 100));
+        const isFinished = pct >= 100;
+        return `
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="px-2 py-0.5 rounded text-[10px] font-black ${isFinished ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}">
+                  ${isFinished ? '완독 완료' : '독서 중'}
+                </span>
+                <h4 class="font-bold text-sm text-slate-900 mt-1">${b.title}</h4>
+              </div>
+              <button onclick="deleteBook(${b.id})" class="text-xs text-slate-300 hover:text-red-500 transition">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+
+            <!-- 진행률 게이지 바 -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-500 font-medium">${b.current}p / ${b.total}p</span>
+                <span class="font-black text-emerald-600">${pct}%</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                <div class="bg-emerald-500 h-3 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+
+            ${b.review ? `<p class="text-xs text-slate-600 bg-emerald-50/50 p-2.5 rounded-xl border border-emerald-100 leading-relaxed font-medium">“${b.review}”</p>` : ''}
+          </div>
+        `;
+      }).join('');
     }
+
+    function deleteBook(id) {
+      books = books.filter(b => b.id !== id);
+      renderBooks();
+    }
+
+    document.getElementById('book-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('b-title').value.trim();
+      const total = parseInt(document.getElementById('b-total').value);
+      const current = parseInt(document.getElementById('b-current').value);
+      const review = document.getElementById('b-review').value.trim();
+
+      books.unshift({ id: Date.now(), title, total, current, review });
+      renderBooks();
+      document.getElementById('book-form').reset();
+    });
+
+    renderBooks();
   </script>
 </body>
 </html>

@@ -3,55 +3,132 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>반응속도 테스트 게임</title>
+  <title>어린이 동물·공룡 척척박사 퀴즈 10문제</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
 </head>
-<body class="bg-slate-900 text-white antialiased min-h-screen flex flex-col justify-between">
-  <div class="max-w-md mx-auto px-5 py-12 w-full space-y-6 text-center">
-    <div class="space-y-1">
-      <h1 class="text-2xl font-black">순발력 반응속도 측정</h1>
-      <p class="text-xs text-slate-400">초록색으로 화면이 바뀌면 최대한 빠르게 클릭하세요!</p>
+<body class="bg-amber-100/60 text-slate-900 antialiased min-h-screen flex flex-col justify-between">
+  <header class="bg-white border-b-2 border-amber-300 sticky top-0 z-20 shadow-xs">
+    <div class="max-w-md mx-auto px-5 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🦖</span>
+        <h1 class="text-base font-black text-amber-900">동물·공룡 척척박사 퀴즈</h1>
+      </div>
+      <div class="flex items-center gap-1.5 font-black text-amber-700 text-xs">
+        <i class="fa-solid fa-star text-amber-500"></i>
+        <span>점수: <strong id="score-text">0</strong>점</span>
+      </div>
     </div>
-    <div id="target-box" onclick="handleClick()" class="h-64 rounded-3xl bg-red-600 flex flex-col items-center justify-center p-6 cursor-pointer select-none transition-colors shadow-lg">
-      <div id="status-title" class="text-2xl font-black">클릭하여 시작</div>
-      <p id="status-desc" class="text-xs opacity-80 mt-2">붉은색일 땐 기다려주세요</p>
+  </header>
+
+  <main class="max-w-md mx-auto px-5 py-8 w-full space-y-6 text-center">
+    <!-- 퀴즈 진행 박스 -->
+    <div id="quiz-container" class="bg-white p-7 rounded-3xl border-3 border-amber-300 shadow-lg space-y-5">
+      <div class="flex justify-between items-center text-xs font-bold text-slate-400 border-b border-slate-100 pb-2">
+        <span id="quiz-num">문제 1 / 10</span>
+        <span id="quiz-cat" class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded">공룡 상식</span>
+      </div>
+
+      <div class="space-y-3">
+        <div class="text-5xl" id="quiz-emoji">🦕</div>
+        <h2 id="quiz-question" class="text-lg font-black text-slate-900 leading-snug">
+          브라키오사우루스는 고기를 먹는 육식 공룡이었을까요?
+        </h2>
+      </div>
+
+      <!-- 선택지 버튼 -->
+      <div class="grid grid-cols-2 gap-3 pt-2" id="answer-buttons">
+        <!-- JS -->
+      </div>
+      <div id="feedback-box" class="hidden p-3 rounded-2xl text-xs font-bold leading-relaxed"></div>
     </div>
-  </div>
+
+    <!-- 결과 화면 (숨김) -->
+    <div id="result-container" class="hidden bg-white p-8 rounded-3xl border-3 border-amber-300 shadow-xl space-y-5">
+      <div class="text-6xl">🏆</div>
+      <h2 class="text-2xl font-black text-slate-900">퀴즈 완료! 당신은 척척박사!</h2>
+      <p class="text-sm font-bold text-amber-700" id="final-score-text">100점 만점에 90점입니다!</p>
+      <p class="text-xs text-slate-500 leading-relaxed">손주, 아이들과 함께 풀며 즐거운 대화를 나눠보세요.</p>
+      <button onclick="restartQuiz()" class="w-full py-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs rounded-xl shadow-md transition">
+        다시 도전하기
+      </button>
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-amber-200 py-4 text-center text-xs text-slate-400">
+    별 스티커와 칭찬 메시지 • 율하도서관 15번 예시
+  </footer>
+
   <script>
-    let state = 'waiting';
-    let startTime = 0;
-    let timer = null;
-    function handleClick() {
-      const box = document.getElementById('target-box');
-      const title = document.getElementById('status-title');
-      const desc = document.getElementById('status-desc');
-      if (state === 'waiting') {
-        state = 'ready';
-        box.className = 'h-64 rounded-3xl bg-red-600 flex flex-col items-center justify-center p-6 cursor-pointer select-none transition-colors shadow-lg';
-        title.innerText = '기다리세요...';
-        desc.innerText = '초록색이 되면 즉시 클릭!';
-        timer = setTimeout(() => {
-          state = 'now';
-          startTime = Date.now();
-          box.className = 'h-64 rounded-3xl bg-emerald-500 flex flex-col items-center justify-center p-6 cursor-pointer select-none transition-colors shadow-lg';
-          title.innerText = '지금 클릭하세요!';
-        }, 1500 + Math.random() * 2000);
-      } else if (state === 'ready') {
-        clearTimeout(timer);
-        state = 'waiting';
-        box.className = 'h-64 rounded-3xl bg-amber-600 flex flex-col items-center justify-center p-6 cursor-pointer select-none transition-colors shadow-lg';
-        title.innerText = '너무 빨랐습니다!';
-        desc.innerText = '다시 클릭하여 도전하세요.';
-      } else if (state === 'now') {
-        const ms = Date.now() - startTime;
-        state = 'waiting';
-        box.className = 'h-64 rounded-3xl bg-blue-600 flex flex-col items-center justify-center p-6 cursor-pointer select-none transition-colors shadow-lg';
-        title.innerText = ms + ' ms';
-        desc.innerText = '대단합니다! 다시 클릭하면 재도전합니다.';
+    const quizList = [
+      { q: "브라키오사우루스는 고기를 먹는 무서운 육식 공룡이었다?", a: "X", exp: "틀렸습니다! 브라키오사우루스는 거대한 몸집으로 높은 나무의 잎을 뜯어먹던 순한 초식 공룡입니다.", emoji: "🦕", cat: "공룡" },
+      { q: "티라노사우루스의 앞다리는 뒷다리에 비해 아주 작고 짧았다?", a: "O", exp: "정답! 티라노사우루스는 앞다리가 아주 짧았지만 엄청나게 강력한 턱 힘을 가졌습니다.", emoji: "🦖", cat: "공룡" },
+      { q: "치타는 지구상에서 가장 빠르게 달릴 수 있는 육상 동물이다?", a: "O", exp: "정답! 치타는 시속 100km가 넘는 속도로 바람처럼 질주할 수 있습니다.", emoji: "🐆", cat: "동물" },
+      { q: "기린은 목이 아주 길어서 사람보다 목뼈의 개수가 훨씬 많다?", a: "X", exp: "틀렸습니다! 사람과 기린 모두 목뼈의 개수는 7개로 똑같습니다.", emoji: "🦒", cat: "동물" },
+      { q: "펭귄은 남극에 사는 새이지만 날개로 하늘을 날지 못한다?", a: "O", exp: "정답! 펭귄은 하늘 대신 바닷속을 물고기처럼 헤엄치도록 진화했습니다.", emoji: "🐧", cat: "동물" },
+      { q: "북극곰의 피부는 털처럼 하얀색이다?", a: "X", exp: "틀렸습니다! 북극곰의 피부는 태양열을 잘 흡수하기 위해 검은색이고, 털은 투명한 튜브 모양입니다.", emoji: "🐻‍❄️", cat: "동물" },
+      { q: "익룡은 하늘을 날아다니는 공룡의 한 종류였다?", a: "X", exp: "틀렸습니다! 익룡은 공룡과 같은 시대에 살았던 날아다니는 파충류이지, 엄밀히 공룡은 아닙니다.", emoji: "🦅", cat: "공룡" },
+      { q: "코끼리는 점프(뛰어오르기)를 할 수 없는 유일한 포유류이다?", a: "O", exp: "정답! 무거운 체중 때문에 네 발이 모두 공중에 뜨는 점프를 할 수 없습니다.", emoji: "🐘", cat: "동물" },
+      { q: "돌고래는 물속에서 숨을 쉬는 아가미가 있다?", a: "X", exp: "틀렸습니다! 돌고래는 폐로 숨을 쉬기 때문에 물 위로 올라와 숨구멍으로 호흡합니다.", emoji: "🐬", cat: "동물" },
+      { q: "판다는 하루 종일 대나무를 10kg 넘게 먹는다?", a: "O", exp: "정답! 판다는 대나무의 영양가가 낮아서 하루의 대부분을 대나무 먹는 데 씁니다.", emoji: "🐼", cat: "동물" }
+    ];
+
+    let curIdx = 0;
+    let score = 0;
+
+    function renderQuestion() {
+      const q = quizList[curIdx];
+      document.getElementById('quiz-num').innerText = `문제 ${curIdx + 1} / ${quizList.length}`;
+      document.getElementById('quiz-cat').innerText = q.cat;
+      document.getElementById('quiz-emoji').innerText = q.emoji;
+      document.getElementById('quiz-question').innerText = q.q;
+      document.getElementById('score-text').innerText = score;
+      document.getElementById('feedback-box').className = "hidden";
+
+      document.getElementById('answer-buttons').innerHTML = `
+        <button onclick="pickAnswer('O')" class="py-5 bg-blue-50 hover:bg-blue-100 border-2 border-blue-300 text-blue-700 text-3xl font-black rounded-2xl transition shadow-xs">O</button>
+        <button onclick="pickAnswer('X')" class="py-5 bg-red-50 hover:bg-red-100 border-2 border-red-300 text-red-600 text-3xl font-black rounded-2xl transition shadow-xs">X</button>
+      `;
+    }
+
+    function pickAnswer(choice) {
+      const q = quizList[curIdx];
+      const isCorrect = (choice === q.a);
+      if (isCorrect) score += 10;
+      document.getElementById('score-text').innerText = score;
+
+      const fb = document.getElementById('feedback-box');
+      fb.className = isCorrect ? "p-4 rounded-2xl bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold leading-relaxed" : "p-4 rounded-2xl bg-red-100 text-red-900 border border-red-300 text-xs font-bold leading-relaxed";
+      fb.innerHTML = `<strong>${isCorrect ? '🎉 딩동댕! 정답입니다!' : '😢 아쉽네요!'}</strong><br>${q.exp}<br><button onclick="nextQuiz()" class="mt-2.5 px-4 py-1.5 bg-slate-900 text-white rounded-xl text-xs font-bold">다음 문제로 이동</button>`;
+      fb.classList.remove('hidden');
+
+      document.getElementById('answer-buttons').innerHTML = `
+        <button disabled class="py-5 bg-slate-100 text-slate-400 text-3xl font-black rounded-2xl opacity-50">O</button>
+        <button disabled class="py-5 bg-slate-100 text-slate-400 text-3xl font-black rounded-2xl opacity-50">X</button>
+      `;
+    }
+
+    function nextQuiz() {
+      curIdx++;
+      if (curIdx < quizList.length) {
+        renderQuestion();
+      } else {
+        document.getElementById('quiz-container').classList.add('hidden');
+        document.getElementById('result-container').classList.remove('hidden');
+        document.getElementById('final-score-text').innerText = `100점 만점에 ${score}점입니다!`;
       }
     }
+
+    function restartQuiz() {
+      curIdx = 0;
+      score = 0;
+      document.getElementById('quiz-container').classList.remove('hidden');
+      document.getElementById('result-container').classList.add('hidden');
+      renderQuestion();
+    }
+
+    renderQuestion();
   </script>
 </body>
 </html>

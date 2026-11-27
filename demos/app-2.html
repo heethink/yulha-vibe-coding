@@ -3,65 +3,147 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>카페 율하 로스터리</title>
+  <title>카페 율하 로스터리 | 스페셜티 커피</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
 </head>
 <body class="bg-[#faf7f2] text-stone-800 antialiased min-h-screen flex flex-col justify-between">
-  <div class="max-w-xl mx-auto px-5 py-10 w-full space-y-8">
-    <div class="text-center space-y-2">
-      <span class="px-3 py-1 bg-amber-100 text-amber-900 rounded-full text-xs font-bold tracking-wider">SPECIALTY COFFEE</span>
-      <h1 class="text-3xl font-black text-stone-900">율하 로스터리</h1>
-      <p class="text-xs text-stone-600 font-medium leading-relaxed">매일 아침 직접 볶는 원두의 깊은 향미를 도서관 앞 골목에서 전합니다.</p>
-    </div>
-
-    <!-- 시그니처 메뉴 3종 -->
-    <div class="space-y-3">
-      <h2 class="text-sm font-bold text-stone-700 flex items-center gap-1.5">
-        <i class="fa-solid fa-mug-hot text-amber-700"></i> 시그니처 메뉴
-      </h2>
-      <div class="space-y-2.5">
-        <div class="bg-white p-4 rounded-xl border border-stone-200 flex justify-between items-center shadow-xs">
-          <div>
-            <h3 class="font-bold text-stone-900 text-sm">율하 크림 라떼</h3>
-            <p class="text-xs text-stone-500">진한 에스프레소 위에 올린 수제 견과 크림</p>
-          </div>
-          <span class="font-black text-amber-800 text-sm">6,000원</span>
+  <!-- 상단 헤더 -->
+  <header class="bg-[#f2ebe1]/90 backdrop-blur-md border-b border-[#e2d5c5] sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-[#5c3e29] text-[#faf7f2] flex items-center justify-center text-sm shadow-sm">
+          <i class="fa-solid fa-mug-hot"></i>
         </div>
-        <div class="bg-white p-4 rounded-xl border border-stone-200 flex justify-between items-center shadow-xs">
-          <div>
-            <h3 class="font-bold text-stone-900 text-sm">에티오피아 예가체프 드립</h3>
-            <p class="text-xs text-stone-500">꽃향기와 화사한 산미가 일품인 싱글 오리진</p>
-          </div>
-          <span class="font-black text-amber-800 text-sm">5,500원</span>
-        </div>
-        <div class="bg-white p-4 rounded-xl border border-stone-200 flex justify-between items-center shadow-xs">
-          <div>
-            <h3 class="font-bold text-stone-900 text-sm">얼그레이 바닐라 휘낭시에</h3>
-            <p class="text-xs text-stone-500">프랑스산 고메버터로 당일 구워낸 구움과자</p>
-          </div>
-          <span class="font-black text-amber-800 text-sm">3,200원</span>
+        <div>
+          <h1 class="text-base font-bold text-[#3d2717]">율하 로스터리</h1>
+          <p class="text-[10px] text-[#7d5f47]">Specialty Coffee & Bakes</p>
         </div>
       </div>
-    </div>
-
-    <!-- 운영 안내 -->
-    <div class="bg-stone-100 p-4 rounded-xl space-y-2 text-xs text-stone-700">
-      <div class="flex items-center gap-2 font-bold text-stone-900">
-        <i class="fa-solid fa-clock text-amber-700"></i> 운영 시간
+      <div class="flex items-center gap-3 text-xs font-bold">
+        <a href="#menu" class="text-stone-700 hover:text-[#5c3e29]">메뉴</a>
+        <a href="#info" class="text-stone-700 hover:text-[#5c3e29]">오시는 길</a>
+        <a href="tel:055-000-0000" class="px-3 py-1.5 bg-[#5c3e29] text-white rounded-xl hover:bg-[#432c1c] transition">전화 문의</a>
       </div>
-      <p>화~일: 09:00 - 21:00 (매주 월요일 정기 휴무)</p>
-      <p class="text-stone-500">경남 김해시 율하서로 도서관 도보 3분</p>
     </div>
+  </header>
 
-    <button onclick="alert('카카오맵/네이버 지도 길안내로 연결됩니다.')" class="w-full py-3 bg-stone-900 hover:bg-amber-800 text-white font-bold text-xs rounded-xl transition flex items-center justify-center gap-2 shadow-xs">
-      <i class="fa-solid fa-location-dot"></i>
-      <span>네이버 지도 길찾기</span>
-    </button>
-  </div>
-  <div class="text-center py-4 bg-white border-t border-stone-200 text-xs text-stone-400">
-    율하도서관 바이브 코딩 실습 예시 2번
-  </div>
+  <main class="max-w-4xl mx-auto px-5 py-8 w-full space-y-12">
+    <!-- 히어로 배너 -->
+    <section class="bg-gradient-to-r from-[#ebdccb] to-[#f4ebe1] rounded-3xl p-8 border border-[#e2d5c5] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="space-y-3 max-w-lg">
+        <span class="px-3 py-1 bg-[#5c3e29] text-[#faf7f2] rounded-full text-[11px] font-bold">SINCE 2024 • 율하도서관 앞</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#2e1c10] leading-snug">
+          도서관 앞 골목에서 시작되는<br>가장 향긋한 하루의 쉼표
+        </h2>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          세계 3대 스페셜티 생두를 엄선하여 매일 아침 직화 로스팅합니다. 고요한 햇살 속에서 깊은 단맛과 향미를 즐겨보세요.
+        </p>
+      </div>
+      <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-3xl bg-[#5c3e29] text-[#f4ebe1] flex flex-col items-center justify-center p-4 text-center shrink-0 shadow-md">
+        <i class="fa-solid fa-seedling text-3xl mb-2 text-amber-300"></i>
+        <span class="text-xs font-bold">오늘의 원두</span>
+        <span class="text-[11px] text-amber-200 mt-1">에티오피아 예가체프</span>
+      </div>
+    </section>
+
+    <!-- 대표 메뉴 4가지 가격표 -->
+    <section id="menu" class="space-y-5">
+      <div class="border-b border-stone-200 pb-2 flex justify-between items-end">
+        <div>
+          <h3 class="text-lg font-bold text-stone-900 flex items-center gap-2">
+            <i class="fa-solid fa-list text-[#5c3e29]"></i> 대표 시그니처 메뉴
+          </h3>
+          <p class="text-xs text-stone-500">율하 로스터리만의 철학을 담은 4가지 음료 및 디저트</p>
+        </div>
+        <span class="text-xs text-[#5c3e29] font-bold">포장 시 1,000원 할인</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- 1 -->
+        <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs flex justify-between items-start hover:border-[#5c3e29] transition">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <h4 class="font-bold text-stone-900 text-sm">율하 크림 아인슈페너</h4>
+              <span class="px-2 py-0.5 bg-amber-100 text-amber-900 rounded text-[10px] font-bold">시그니처</span>
+            </div>
+            <p class="text-xs text-stone-500 leading-relaxed">진한 에스프레소 베이스 위에 수제 헤이즐넛 생크림을 듬뿍 올린 대표 메뉴</p>
+          </div>
+          <span class="text-base font-black text-[#5c3e29] ml-3 shrink-0">6,500원</span>
+        </div>
+        <!-- 2 -->
+        <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs flex justify-between items-start hover:border-[#5c3e29] transition">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <h4 class="font-bold text-stone-900 text-sm">싱글오리진 핸드드립</h4>
+              <span class="px-2 py-0.5 bg-blue-100 text-blue-900 rounded text-[10px] font-bold">스페셜티</span>
+            </div>
+            <p class="text-xs text-stone-500 leading-relaxed">화사한 재스민 꽃향기와 산뜻한 살구 풍미를 깔끔하게 추출한 필터 커피</p>
+          </div>
+          <span class="text-base font-black text-[#5c3e29] ml-3 shrink-0">6,000원</span>
+        </div>
+        <!-- 3 -->
+        <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs flex justify-between items-start hover:border-[#5c3e29] transition">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <h4 class="font-bold text-stone-900 text-sm">수제 바닐라빈 라떼</h4>
+              <span class="px-2 py-0.5 bg-stone-100 text-stone-700 rounded text-[10px] font-bold">달콤</span>
+            </div>
+            <p class="text-xs text-stone-500 leading-relaxed">마다가스카르산 천연 바닐라빈을 2주간 숙성한 시럽으로 완성한 고급 라떼</p>
+          </div>
+          <span class="text-base font-black text-[#5c3e29] ml-3 shrink-0">5,800원</span>
+        </div>
+        <!-- 4 -->
+        <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs flex justify-between items-start hover:border-[#5c3e29] transition">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <h4 class="font-bold text-stone-900 text-sm">프랑스 고메버터 휘낭시에</h4>
+              <span class="px-2 py-0.5 bg-emerald-100 text-emerald-900 rounded text-[10px] font-bold">당일 구움</span>
+            </div>
+            <p class="text-xs text-stone-500 leading-relaxed">헤이즐넛 버터의 깊은 풍미와 겉바속쫀 식감이 매력적인 구움과자</p>
+          </div>
+          <span class="text-base font-black text-[#5c3e29] ml-3 shrink-0">3,200원</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 매장 정보 & 오시는 길 -->
+    <section id="info" class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
+      <h3 class="text-lg font-bold text-stone-900 flex items-center gap-2">
+        <i class="fa-solid fa-clock text-[#5c3e29]"></i> 영업 안내 및 오시는 길
+      </h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs">
+        <div class="space-y-3">
+          <div class="flex items-start gap-3">
+            <span class="w-16 font-bold text-stone-500">영업 시간</span>
+            <span class="font-medium text-stone-800">화~일 09:00 - 21:00 (라스트오더 20:30)<br><strong class="text-red-600 font-normal">* 매주 월요일 정기 휴무</strong></span>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="w-16 font-bold text-stone-500">매장 주소</span>
+            <span class="font-medium text-stone-800">경남 김해시 율하서로 도서관 정문 도보 2분</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="w-16 font-bold text-stone-500">주차 안내</span>
+            <span class="font-medium text-stone-800">매장 앞 3대 및 도서관 공영주차장(무료) 이용 가능</span>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <button onclick="alert('네이버 지도로 이동합니다: 경남 김해시 율하서로 율하 로스터리')" class="w-full py-3 bg-[#03c75a] hover:bg-[#02b350] text-white font-bold text-xs rounded-xl transition flex items-center justify-center gap-2 shadow-xs">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>네이버 지도에서 위치 보기</span>
+          </button>
+          <button onclick="alert('카카오맵으로 이동합니다: 율하 로스터리 길찾기')" class="w-full py-3 bg-[#fee500] hover:bg-[#ebd300] text-stone-900 font-bold text-xs rounded-xl transition flex items-center justify-center gap-2 shadow-xs">
+            <i class="fa-solid fa-map-pin"></i>
+            <span>카카오맵 길찾기</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#ebe3d7] py-6 text-center text-xs text-stone-500 border-t border-[#ded4c5]">
+    카페 율하 로스터리 • 율하도서관 바이브 코딩 실습 예시 2번
+  </footer>
 </body>
 </html>

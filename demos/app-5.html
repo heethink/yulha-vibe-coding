@@ -3,62 +3,116 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>여행 짐싸기 체크리스트</title>
+  <title>여행 영어 핵심 15문장 플래시카드</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
-  <div class="max-w-md mx-auto px-5 py-10 w-full space-y-6">
-    <div class="text-center space-y-1">
-      <h1 class="text-2xl font-black text-slate-900">여행 짐싸기 체크리스트</h1>
-      <p class="text-xs text-slate-500">빠뜨린 물건이 없는지 하나씩 체크해보세요.</p>
+<body class="bg-indigo-50/60 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+  <header class="bg-white border-b border-indigo-100 sticky top-0 z-20 shadow-xs">
+    <div class="max-w-md mx-auto px-5 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs">
+          <i class="fa-solid fa-plane-departure"></i>
+        </div>
+        <h1 class="text-sm font-bold text-slate-900">여행 영어 필수 15 표현</h1>
+      </div>
+      <span id="counter" class="text-xs font-mono font-bold text-indigo-600">1 / 15</span>
+    </div>
+  </header>
+
+  <main class="max-w-md mx-auto px-5 py-8 w-full space-y-6 text-center">
+    <!-- 플래시 카드 본체 -->
+    <div onclick="flipCard()" class="bg-white rounded-3xl border border-indigo-200 shadow-md p-8 min-h-[260px] flex flex-col items-center justify-between cursor-pointer hover:border-indigo-400 transition select-none relative group">
+      <span class="text-[11px] font-bold text-indigo-400 uppercase tracking-wider" id="card-cat">공항 & 기내</span>
+      
+      <div class="space-y-3 my-auto">
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 leading-snug" id="card-en">Could I have a blanket, please?</h2>
+        <p class="text-sm text-indigo-600 font-bold" id="card-ko">담요 한 장 주실 수 있나요?</p>
+        <p class="text-[11px] text-slate-400 font-medium" id="card-tip">클릭하면 앞뒤가 뒤집힙니다</p>
+      </div>
+
+      <div class="w-full flex items-center justify-between pt-4 border-t border-slate-100 text-xs">
+        <span class="text-slate-400">카드를 탭하여 회전</span>
+        <button onclick="speakWord(event)" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl font-bold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-volume-high"></i> <span>발음 듣기</span>
+        </button>
+      </div>
     </div>
 
-    <!-- 진행률 바 -->
-    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-2">
-      <div class="flex justify-between text-xs font-bold text-slate-700">
-        <span>준비 진행률</span>
-        <span id="prog-text">0%</span>
-      </div>
-      <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
-        <div id="prog-bar" class="bg-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-      </div>
+    <!-- 네비게이션 버튼 -->
+    <div class="flex items-center justify-between gap-3">
+      <button onclick="prevCard()" class="flex-1 py-3 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-2xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs">
+        <i class="fa-solid fa-arrow-left"></i> 이전 표현
+      </button>
+      <button onclick="shuffleCards()" class="p-3 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-2xl text-xs font-bold transition shadow-xs" title="랜덤 섞기">
+        <i class="fa-solid fa-shuffle"></i>
+      </button>
+      <button onclick="nextCard()" class="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs">
+        다음 표현 <i class="fa-solid fa-arrow-right"></i>
+      </button>
     </div>
+  </main>
 
-    <!-- 체크리스트 아이템들 -->
-    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3" id="list-container">
-      <label class="flex items-center gap-3 p-2 hover:bg-slate-50 rounded-xl cursor-pointer">
-        <input type="checkbox" onchange="updateProgress()" class="w-4 h-4 rounded text-blue-600">
-        <span class="text-xs font-medium text-slate-700">여권 및 신분증 (필수)</span>
-      </label>
-      <label class="flex items-center gap-3 p-2 hover:bg-slate-50 rounded-xl cursor-pointer">
-        <input type="checkbox" onchange="updateProgress()" class="w-4 h-4 rounded text-blue-600">
-        <span class="text-xs font-medium text-slate-700">스마트폰 충전기 및 보조배터리</span>
-      </label>
-      <label class="flex items-center gap-3 p-2 hover:bg-slate-50 rounded-xl cursor-pointer">
-        <input type="checkbox" onchange="updateProgress()" class="w-4 h-4 rounded text-blue-600">
-        <span class="text-xs font-medium text-slate-700">칫솔, 치약 및 여행용 세면도구</span>
-      </label>
-      <label class="flex items-center gap-3 p-2 hover:bg-slate-50 rounded-xl cursor-pointer">
-        <input type="checkbox" onchange="updateProgress()" class="w-4 h-4 rounded text-blue-600">
-        <span class="text-xs font-medium text-slate-700">상비약 (소화제, 두통약, 밴드)</span>
-      </label>
-      <label class="flex items-center gap-3 p-2 hover:bg-slate-50 rounded-xl cursor-pointer">
-        <input type="checkbox" onchange="updateProgress()" class="w-4 h-4 rounded text-blue-600">
-        <span class="text-xs font-medium text-slate-700">여벌 옷 및 편안한 신발</span>
-      </label>
-    </div>
-  </div>
+  <footer class="bg-white border-t border-indigo-100 py-4 text-center text-xs text-slate-400">
+    브라우저 음성 합성(SpeechSynthesis) 지원 • 율하도서관 5번 예시
+  </footer>
+
   <script>
-    function updateProgress() {
-      const inputs = document.querySelectorAll('#list-container input[type="checkbox"]');
-      const checked = document.querySelectorAll('#list-container input[type="checkbox"]:checked');
-      const pct = Math.round((checked.length / inputs.length) * 100);
-      document.getElementById('prog-text').innerText = pct + '% (' + checked.length + '/' + inputs.length + ')';
-      document.getElementById('prog-bar').style.width = pct + '%';
+    const items = [
+      { cat: "공항 & 기내", en: "Where is the baggage claim area?", ko: "수하물 찾는 곳이 어디인가요?" },
+      { cat: "공항 & 기내", en: "Could I have a glass of water, please?", ko: "물 한 잔만 주실 수 있나요?" },
+      { cat: "호텔 체크인", en: "I have a reservation under the name Yulha.", ko: "율하라는 이름으로 예약했습니다." },
+      { cat: "호텔 체크인", en: "Can I leave my luggage here until check-in?", ko: "체크인 전까지 짐을 맡길 수 있나요?" },
+      { cat: "식당 주문", en: "Table for two, please.", ko: "두 명 자리 부탁드립니다." },
+      { cat: "식당 주문", en: "What is the most popular dish here?", ko: "여기서 가장 인기 있는 메뉴가 무엇인가요?" },
+      { cat: "식당 주문", en: "Check, please. Can we pay separately?", ko: "계산서 주세요. 따로 결제할 수 있나요?" },
+      { cat: "길 찾기", en: "Excuse me, how do I get to the subway station?", ko: "실례합니다, 지하철역에 어떻게 가나요?" },
+      { cat: "길 찾기", en: "Is this the right way to the museum?", ko: "이 길이 박물관으로 가는 방향이 맞나요?" },
+      { cat: "쇼핑", en: "How much is this? Do you have this in medium?", ko: "이거 얼마인가요? M 사이즈 있나요?" },
+      { cat: "쇼핑", en: "Can I get a tax refund on this?", ko: "택스 리펀(면세 환급) 받을 수 있나요?" },
+      { cat: "카페", en: "Can I get an iced Americano to go, please?", ko: "아이스 아메리카노 테이크아웃으로 한 잔 주세요." },
+      { cat: "비상 상황", en: "Could you please help me? I lost my wallet.", ko: "도와주실 수 있나요? 지갑을 잃어버렸어요." },
+      { cat: "비상 상황", en: "Is there a pharmacy nearby?", ko: "근처에 약국이 있나요?" },
+      { cat: "인사 & 소통", en: "Thank you so much for your kind help!", ko: "친절하게 도와주셔서 정말 감사합니다!" }
+    ];
+
+    let cur = 0;
+    let showKo = true;
+
+    function renderCard() {
+      const it = items[cur];
+      document.getElementById('counter').innerText = (cur + 1) + ' / ' + items.length;
+      document.getElementById('card-cat').innerText = it.cat;
+      document.getElementById('card-en').innerText = it.en;
+      document.getElementById('card-ko').innerText = it.ko;
+      document.getElementById('card-ko').style.visibility = showKo ? 'visible' : 'hidden';
     }
-    updateProgress();
+
+    function flipCard() {
+      showKo = !showKo;
+      document.getElementById('card-ko').style.visibility = showKo ? 'visible' : 'hidden';
+    }
+
+    function nextCard() { cur = (cur + 1) % items.length; showKo = true; renderCard(); }
+    function prevCard() { cur = (cur - 1 + items.length) % items.length; showKo = true; renderCard(); }
+    function shuffleCards() { items.sort(() => Math.random() - 0.5); cur = 0; showKo = true; renderCard(); }
+
+    function speakWord(e) {
+      if (e) e.stopPropagation();
+      const text = items[cur].en;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      } else {
+        alert('이 브라우저는 음성 합성을 지원하지 않습니다.');
+      }
+    }
+
+    renderCard();
   </script>
 </body>
 </html>

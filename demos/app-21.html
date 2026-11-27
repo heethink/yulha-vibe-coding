@@ -3,31 +3,389 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>율하 아뜰리에 베이커리</title>
+  <title>동네 베이커리 | 달콤한 오후 (율하 아뜰리에)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    body { font-family: 'Pretendard', sans-serif; }
+  </style>
 </head>
-<body class="bg-[#faf6f0] text-[#3d3228] antialiased min-h-screen flex flex-col justify-between">
-  <div class="max-w-xl mx-auto px-5 py-10 w-full space-y-8">
-    <div class="text-center space-y-2">
-      <span class="px-3 py-1 bg-amber-100 text-amber-900 rounded-full text-xs font-bold">ARTISAN BAKERY</span>
-      <h1 class="text-3xl font-black text-[#2e231b]">율하 아뜰리에</h1>
-      <p class="text-xs text-stone-600 font-medium">유기농 밀가루와 천연 발효종으로 18시간 저온 숙성한 건강한 식사빵</p>
-    </div>
-    <!-- 빵 리스트 -->
-    <div class="grid grid-cols-2 gap-3">
-      <div class="bg-white p-4 rounded-2xl border border-stone-200 space-y-2 text-center shadow-xs">
-        <div class="w-16 h-16 mx-auto rounded-full bg-amber-100 flex items-center justify-center text-amber-800 text-2xl"><i class="fa-solid fa-bread-slice"></i></div>
-        <h3 class="font-bold text-xs text-stone-900">클래식 사워도우</h3>
-        <span class="text-xs font-black text-amber-900">6,500원</span>
+<body class="bg-[#fcf9f2] text-[#3e342c] antialiased min-h-screen flex flex-col justify-between selection:bg-[#ebd5b3]">
+
+  <!-- 헤더 -->
+  <header class="bg-[#f5ede0]/90 backdrop-blur-md border-b border-[#e8dbca] sticky top-0 z-30 shadow-xs">
+    <div class="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-[#7c4d29] text-[#fbf7f0] flex items-center justify-center text-lg shadow-sm">
+          <i class="fa-solid fa-wheat-awn"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-black text-[#302117] tracking-tight">달콤한 오후 <span class="text-xs font-normal text-[#8c674e] ml-1">율하 아뜰리에</span></h1>
+          <p class="text-[11px] text-[#937762]">매일 아침 18시간 저온숙성 천연발효 빵</p>
+        </div>
       </div>
-      <div class="bg-white p-4 rounded-2xl border border-stone-200 space-y-2 text-center shadow-xs">
-        <div class="w-16 h-16 mx-auto rounded-full bg-amber-100 flex items-center justify-center text-amber-800 text-2xl"><i class="fa-solid fa-cookie"></i></div>
-        <h3 class="font-bold text-xs text-stone-900">소금빵 (시오빵)</h3>
-        <span class="text-xs font-black text-amber-900">3,000원</span>
+      <div class="flex items-center gap-3">
+        <a href="#cart-section" class="relative px-3.5 py-1.5 bg-[#7c4d29] hover:bg-[#633a1b] text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-basket-shopping text-xs"></i>
+          <span>장바구니</span>
+          <span id="header-cart-count" class="ml-0.5 px-1.5 py-0.2 bg-[#f4a261] text-slate-900 rounded-full text-[10px] font-black">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 본문 -->
+  <main class="max-w-4xl mx-auto px-5 py-8 w-full space-y-10">
+
+    <!-- 히어로 배너 -->
+    <div class="bg-gradient-to-br from-[#ebd5b3]/40 via-[#f5ede0] to-[#e4cbab]/50 rounded-3xl p-6 sm:p-8 border border-[#e2d0ba] shadow-sm relative overflow-hidden">
+      <div class="relative z-10 max-w-xl space-y-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-[#7c4d29] text-[#fcf9f2] rounded-full text-[11px] font-bold tracking-wider">
+          <i class="fa-solid fa-star text-[10px] text-amber-300"></i> ARTISAN BAKERY
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#2e1f15] leading-snug">
+          정직한 밀과 시간으로 빚은<br>따뜻한 동네 빵집
+        </h2>
+        <p class="text-xs sm:text-sm text-[#665040] leading-relaxed">
+          프랑스산 유기농 밀가루와 르방(천연 발효종)을 사용하여 18시간 동안 느리게 숙성합니다. 속이 편안하고 고소한 유럽식 식사빵과 디저트를 만나보세요.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 pt-2 text-xs text-[#7c5d46] font-medium">
+          <span><i class="fa-regular fa-clock text-[#7c4d29]"></i> 08:30 - 20:00 (월요일 휴무)</span>
+          <span><i class="fa-solid fa-location-dot text-[#7c4d29]"></i> 김해시 율하서로 도서관 앞</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 갓 구운 빵 나오는 시간표 -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between border-b border-[#e8dbca] pb-2">
+        <h3 class="text-sm sm:text-base font-bold text-[#302117] flex items-center gap-2">
+          <i class="fa-solid fa-bell-concierge text-[#7c4d29]"></i>
+          <span>오늘의 빵 나오는 시간 안내</span>
+        </h3>
+        <span class="text-[11px] text-[#8c674e] font-medium">따끈따끈한 상태로 포장해 드립니다</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div class="bg-white p-4 rounded-2xl border border-[#e8dbca] shadow-xs flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg font-black shrink-0">
+            09:00
+          </div>
+          <div>
+            <h4 class="font-bold text-[#302117]">클래식 사워도우 & 바게트</h4>
+            <p class="text-[11px] text-[#8c674e]">담백한 아침 식사용 하드롤</p>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-[#e8dbca] shadow-xs flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg font-black shrink-0">
+            11:00
+          </div>
+          <div>
+            <h4 class="font-bold text-[#302117]">고메버터 크루아상 & 소금빵</h4>
+            <p class="text-[11px] text-[#8c674e]">버터 향 솔솔, 풍미 가득 패스트리</p>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-[#e8dbca] shadow-xs flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg font-black shrink-0">
+            14:00
+          </div>
+          <div>
+            <h4 class="font-bold text-[#302117]">우유 생식빵 & 퀸아망</h4>
+            <p class="text-[11px] text-[#8c674e]">달콤한 오후 티타임 디저트</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 대표 시그니처 메뉴 4선 -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between border-b border-[#e8dbca] pb-2">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold text-[#302117] flex items-center gap-2">
+            <i class="fa-solid fa-award text-[#7c4d29]"></i>
+            <span>대표 빵 라인업</span>
+          </h3>
+          <p class="text-xs text-[#8c674e] mt-0.5">매일 한정 수량으로 굽는 시그니처 4종</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="bread-cards">
+        <!-- JS로 동적 렌더링 -->
+      </div>
+    </section>
+
+    <!-- 장바구니 및 포장 예약 섹션 -->
+    <section id="cart-section" class="bg-white rounded-3xl p-6 border border-[#e2d0ba] shadow-md space-y-5">
+      <div class="flex items-center justify-between border-b border-[#f0e4d4] pb-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-[#7c4d29] text-white flex items-center justify-center text-xs">
+            <i class="fa-solid fa-basket-shopping"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-[#302117]">당일 픽업 포장 장바구니</h3>
+            <p class="text-[11px] text-[#8c674e]">원하시는 메뉴를 담고 픽업 예약을 남겨주세요</p>
+          </div>
+        </div>
+        <button onclick="clearCart()" class="text-xs text-[#9c7860] hover:text-red-500 transition">전체 비우기</button>
+      </div>
+
+      <!-- 담긴 품목 리스트 -->
+      <div id="cart-items" class="space-y-2.5 divide-y divide-[#f7f0e6]">
+        <p class="text-xs text-[#a08470] text-center py-6">장바구니가 비어 있습니다. 위 메뉴에서 빵을 담아보세요.</p>
+      </div>
+
+      <!-- 포장 옵션 및 총 결제 금액 -->
+      <div class="pt-4 border-t border-[#f0e4d4] space-y-4">
+        <div class="flex items-center justify-between text-xs text-[#6e5442]">
+          <span class="font-medium">포장 방식 선택</span>
+          <div class="flex items-center gap-3">
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input type="radio" name="packaging" value="종이봉투" checked class="text-[#7c4d29]">
+              <span>친환경 종이봉투 (무료)</span>
+            </label>
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input type="radio" name="packaging" value="선물용 박스(+1,000원)" class="text-[#7c4d29]">
+              <span>선물용 박스 포장 (+1,000원)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between bg-[#fdfaf5] p-4 rounded-2xl border border-[#eee2d3]">
+          <div>
+            <span class="text-xs text-[#8c674e] block">총 결제 예정 금액</span>
+            <span class="text-[11px] text-[#b3957f]">매장에서 픽업 시 결제</span>
+          </div>
+          <div class="text-right">
+            <span id="cart-total-price" class="text-2xl font-black text-[#7c4d29]">0원</span>
+          </div>
+        </div>
+
+        <button onclick="openOrderModal()" id="order-submit-btn" disabled class="w-full py-3.5 bg-[#7c4d29] hover:bg-[#633a1b] disabled:bg-[#d6c4b2] text-white font-bold text-sm rounded-2xl transition shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span>포장 예약 신청하기</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 하단 풋터 -->
+  <footer class="bg-[#f0e5d5] border-t border-[#e2d2c0] py-6 text-center text-xs text-[#826652] space-y-1 mt-12">
+    <p class="font-bold">달콤한 오후 (Sweet Afternoon Bakery Atelier)</p>
+    <p>경남 김해시 율하서로 도서관 앞 • 055-000-0000</p>
+    <p class="text-[11px] text-[#a18774]">율하도서관 바이브 코딩 실습 예시 21번 (추가 실습 1)</p>
+  </footer>
+
+  <!-- 포장 예약 확인 모달 -->
+  <div id="order-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 sm:p-7 max-w-sm w-full shadow-2xl space-y-5 border border-[#e8dbca]">
+      <div class="text-center space-y-1">
+        <div class="w-12 h-12 mx-auto rounded-full bg-[#ebd5b3] text-[#7c4d29] flex items-center justify-center text-xl">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h4 class="text-lg font-black text-[#302117]">포장 픽업 예약</h4>
+        <p class="text-xs text-[#8c674e]">방문 예정 시간과 연락처를 입력해주세요.</p>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-[#5c4433] mb-1">예약자 성함</label>
+          <input type="text" id="order-name" value="김율하" class="w-full p-2.5 bg-[#faf7f2] border border-[#e8dbca] rounded-xl font-medium">
+        </div>
+        <div>
+          <label class="block font-bold text-[#5c4433] mb-1">연락처</label>
+          <input type="text" id="order-phone" value="010-1234-5678" class="w-full p-2.5 bg-[#faf7f2] border border-[#e8dbca] rounded-xl font-medium">
+        </div>
+        <div>
+          <label class="block font-bold text-[#5c4433] mb-1">방문 예정 시간</label>
+          <select id="pickup-time" class="w-full p-2.5 bg-[#faf7f2] border border-[#e8dbca] rounded-xl font-medium">
+            <option>30분 뒤 픽업 (가장 빠름)</option>
+            <option>1시간 뒤 픽업</option>
+            <option>오후 2시 갓 구운 빵 나오는 시간</option>
+            <option>오후 5시 퇴근길 픽업</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="p-3.5 bg-[#fcf9f2] rounded-xl border border-[#eee0d0] text-xs space-y-1 text-[#665040]">
+        <div class="flex justify-between font-bold text-[#302117]">
+          <span>최종 결제 금액</span>
+          <span id="modal-total-price" class="text-[#7c4d29]">0원</span>
+        </div>
+        <p class="text-[11px] text-[#937762]">매장에서 빵 수령 시 카드/현금/제로페이 결제</p>
+      </div>
+
+      <div class="flex gap-2">
+        <button onclick="closeOrderModal()" class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">취소</button>
+        <button onclick="completeOrder()" class="flex-1 py-3 bg-[#7c4d29] hover:bg-[#633a1b] text-white font-bold text-xs rounded-xl transition">예약 확정하기</button>
       </div>
     </div>
   </div>
+
+  <script>
+    const breadList = [
+      {
+        id: 1,
+        name: "AOP 고메버터 크루아상",
+        tag: "베스트셀러",
+        tagColor: "bg-amber-100 text-amber-800",
+        desc: "프랑스 AOP 인증 천연 발효버터의 풍미와 바삭한 27겹 결이 살아있는 시그니처 패스트리",
+        price: 4200,
+        icon: "fa-bread-slice",
+        bakingTime: "매일 11:00"
+      },
+      {
+        id: 2,
+        name: "게랑드 소금빵 (시오빵)",
+        tag: "인기 폭발",
+        tagColor: "bg-emerald-100 text-emerald-800",
+        desc: "바닥면은 버터로 튀기듯 바삭하고 속은 쫄깃하며, 최고급 프랑스 게랑드 토판염의 깔끔한 짠맛",
+        price: 3200,
+        icon: "fa-cookie",
+        bakingTime: "매일 11:00 / 14:00"
+      },
+      {
+        id: 3,
+        name: "18시간 저온숙성 사워도우",
+        tag: "건강 식사빵",
+        tagColor: "bg-blue-100 text-blue-800",
+        desc: "유기농 통밀과 호밀, 직접 키운 르방으로 18시간 동안 자연 발효하여 소화가 잘되는 식사빵",
+        price: 6500,
+        icon: "fa-wheat-awn",
+        bakingTime: "매일 09:00"
+      },
+      {
+        id: 4,
+        name: "프리미엄 바닐라 퀸아망",
+        tag: "디저트 추천",
+        tagColor: "bg-purple-100 text-purple-800",
+        desc: "마다가스카르산 천연 바닐라빈과 카라멜라이징된 달콤 바삭한 페이스트리의 환상적인 조화",
+        price: 4800,
+        icon: "fa-cake-candles",
+        bakingTime: "매일 14:00"
+      }
+    ];
+
+    let cart = {};
+
+    function renderBreadCards() {
+      const container = document.getElementById('bread-cards');
+      container.innerHTML = breadList.map(item => `
+        <div class="bg-white p-5 rounded-3xl border border-[#e6d8c5] shadow-xs flex flex-col justify-between hover:border-[#bda389] transition space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${item.tagColor}">${item.tag}</span>
+              <span class="text-[11px] text-[#8c674e] font-medium"><i class="fa-regular fa-clock text-[10px]"></i> ${item.bakingTime}</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-[#faf2e6] text-[#7c4d29] flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid ${item.icon}"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-[#302117] leading-snug">${item.name}</h4>
+                <p class="text-xs text-[#7d6756] mt-1 leading-relaxed line-clamp-2">${item.desc}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[#f4ebe0] flex items-center justify-between">
+            <div>
+              <span class="text-xs text-[#9c816d] block text-[10px]">가격</span>
+              <span class="text-base font-black text-[#7c4d29]">${item.price.toLocaleString()}원</span>
+            </div>
+            <button onclick="addToCart(${item.id})" class="px-4 py-2 bg-[#7c4d29] hover:bg-[#633a1b] text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
+              <i class="fa-solid fa-plus text-[10px]"></i>
+              <span>장바구니 담기</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id] += delta;
+      if (cart[id] <= 0) delete cart[id];
+      updateCartUI();
+    }
+
+    function clearCart() {
+      cart = {};
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const container = document.getElementById('cart-items');
+      const keys = Object.keys(cart);
+      let total = 0;
+      let count = 0;
+
+      if (keys.length === 0) {
+        container.innerHTML = '<p class="text-xs text-[#a08470] text-center py-6">장바구니가 비어 있습니다. 위 메뉴에서 빵을 담아보세요.</p>';
+        document.getElementById('cart-total-price').innerText = '0원';
+        document.getElementById('header-cart-count').innerText = '0';
+        document.getElementById('order-submit-btn').disabled = true;
+        return;
+      }
+
+      container.innerHTML = keys.map(id => {
+        const item = breadList.find(b => b.id === parseInt(id));
+        const qty = cart[id];
+        const subtotal = item.price * qty;
+        total += subtotal;
+        count += qty;
+        return `
+          <div class="pt-2.5 flex items-center justify-between text-xs">
+            <div>
+              <span class="font-bold text-[#302117]">${item.name}</span>
+              <span class="text-[#8c674e] ml-1 text-[11px]">(${item.price.toLocaleString()}원)</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-1.5 bg-[#faf2e6] px-2 py-1 rounded-lg border border-[#e8dbca]">
+                <button onclick="changeQty(${id}, -1)" class="w-4 h-4 text-[#7c4d29] font-black hover:text-black">-</button>
+                <span class="w-5 text-center font-bold text-[#302117]">${qty}</span>
+                <button onclick="changeQty(${id}, 1)" class="w-4 h-4 text-[#7c4d29] font-black hover:text-black">+</button>
+              </div>
+              <span class="font-black text-[#7c4d29] w-16 text-right">${subtotal.toLocaleString()}원</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-total-price').innerText = total.toLocaleString() + '원';
+      document.getElementById('header-cart-count').innerText = count;
+      document.getElementById('order-submit-btn').disabled = false;
+    }
+
+    function openOrderModal() {
+      const total = document.getElementById('cart-total-price').innerText;
+      document.getElementById('modal-total-price').innerText = total;
+      document.getElementById('order-modal').classList.remove('hidden');
+    }
+
+    function closeOrderModal() {
+      document.getElementById('order-modal').classList.add('hidden');
+    }
+
+    function completeOrder() {
+      const name = document.getElementById('order-name').value.trim();
+      const time = document.getElementById('pickup-time').value;
+      const total = document.getElementById('modal-total-price').innerText;
+
+      alert(`[예약 확정 안내]\n${name}님, 포장 예약이 완료되었습니다!\n방문 시간: ${time}\n결제 예정 금액: ${total}\n따뜻하고 바삭하게 정성껏 준비해두겠습니다.`);
+      closeOrderModal();
+      clearCart();
+    }
+
+    renderBreadCards();
+  </script>
 </body>
 </html>

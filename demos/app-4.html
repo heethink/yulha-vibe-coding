@@ -3,48 +3,130 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>기념일 D-Day 계산기</title>
+  <title>2026 율하고 정기 동창회 초대장</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
-  <div class="max-w-md mx-auto px-5 py-12 w-full space-y-6">
-    <div class="text-center space-y-1">
-      <h1 class="text-2xl font-black text-slate-900">D-Day 계산기</h1>
-      <p class="text-xs text-slate-500">소중한 기념일과 목표일까지 남은 시간을 확인하세요.</p>
+<body class="bg-[#1e293b] text-slate-100 antialiased min-h-screen flex justify-center py-8 px-4 selection:bg-amber-400 selection:text-slate-900">
+  <div class="max-w-sm w-full bg-slate-900 rounded-3xl border border-slate-800 shadow-2xl overflow-hidden flex flex-col justify-between">
+    <!-- 초대장 상단 비주얼 -->
+    <div class="p-8 text-center space-y-4 bg-gradient-to-b from-slate-800 to-slate-900 border-b border-slate-800">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-500/20 text-amber-300 rounded-full text-xs font-bold border border-amber-500/30">
+        <i class="fa-solid fa-champagne-glasses text-[11px]"></i> ANNUAL REUNION
+      </div>
+      <div class="space-y-1">
+        <h1 class="text-2xl font-black text-white tracking-tight">2026 율하고 제15회<br>정기 동창회의 밤</h1>
+        <p class="text-xs text-slate-400 mt-2">반가운 얼굴, 그리운 추억 속으로 초대합니다.</p>
+      </div>
     </div>
-    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5">
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">기념일 제목</label>
-        <input type="text" id="d-title" value="2027년 새해 카운트다운" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:border-blue-600">
+
+    <!-- 모임 상세 안내 -->
+    <div class="p-6 space-y-5 text-xs">
+      <div class="space-y-3 bg-slate-800/60 p-4 rounded-2xl border border-slate-700/60">
+        <div class="flex items-start gap-3">
+          <i class="fa-regular fa-calendar-check text-amber-400 text-sm mt-0.5"></i>
+          <div>
+            <span class="font-bold text-white block">일시</span>
+            <span class="text-slate-300">2026년 12월 19일 (토) 오후 6시</span>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <i class="fa-solid fa-location-dot text-amber-400 text-sm mt-0.5"></i>
+          <div>
+            <span class="font-bold text-white block">장소</span>
+            <span class="text-slate-300">율하 컨벤션 홀 그랜드볼룸 2층</span>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <i class="fa-solid fa-shirt text-amber-400 text-sm mt-0.5"></i>
+          <div>
+            <span class="font-bold text-white block">드레스코드</span>
+            <span class="text-slate-300">스마트 캐주얼 (포인트 컬러: 네이비/골드)</span>
+          </div>
+        </div>
       </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">목표 날짜</label>
-        <input type="date" id="d-date" value="2027-01-01" onchange="calcDday()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:border-blue-600">
+
+      <!-- 참석 여부 체크 폼 -->
+      <form id="rsvp-form" class="space-y-4 bg-slate-800 p-5 rounded-2xl border border-slate-700">
+        <h3 class="font-bold text-sm text-white">참석 여부 회신</h3>
+        <div class="space-y-1.5">
+          <label class="block text-[11px] text-slate-400">성함 및 졸업 기수</label>
+          <input type="text" id="guest-name" placeholder="홍길동 (3반)" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-medium focus:outline-none focus:border-amber-400" required>
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1.5">참석 상태</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="flex items-center justify-center p-2 rounded-xl bg-slate-900 border border-slate-700 cursor-pointer has-[:checked]:border-amber-400 has-[:checked]:bg-amber-400/20 font-bold text-center">
+              <input type="radio" name="attend" value="참석" checked class="hidden">
+              <span class="text-xs">참석</span>
+            </label>
+            <label class="flex items-center justify-center p-2 rounded-xl bg-slate-900 border border-slate-700 cursor-pointer has-[:checked]:border-amber-400 has-[:checked]:bg-amber-400/20 font-bold text-center">
+              <input type="radio" name="attend" value="불참" class="hidden">
+              <span class="text-xs">불참</span>
+            </label>
+            <label class="flex items-center justify-center p-2 rounded-xl bg-slate-900 border border-slate-700 cursor-pointer has-[:checked]:border-amber-400 has-[:checked]:bg-amber-400/20 font-bold text-center">
+              <input type="radio" name="attend" value="미정" class="hidden">
+              <span class="text-xs">미정</span>
+            </label>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <label class="block text-[11px] text-slate-400">친구들에게 남기는 한마디</label>
+          <input type="text" id="guest-msg" placeholder="오랜만에 다들 보고 싶다!" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-medium focus:outline-none focus:border-amber-400">
+        </div>
+        <button type="submit" class="w-full py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs rounded-xl transition shadow-md">
+          회신 완료하기
+        </button>
+      </form>
+
+      <!-- 방명록 목록 -->
+      <div class="space-y-2">
+        <h4 class="font-bold text-slate-300">남겨진 메시지 (<span id="msg-cnt">3</span>)</h4>
+        <div id="guestbook" class="space-y-2 max-h-40 overflow-y-auto pr-1">
+          <div class="p-3 bg-slate-800/40 rounded-xl border border-slate-800 space-y-1">
+            <div class="flex justify-between items-center text-[10px]">
+              <span class="font-bold text-amber-300">이진호 (1반) • 참석</span>
+              <span class="text-slate-500">방금 전</span>
+            </div>
+            <p class="text-slate-300 text-[11px]">드디어 모이네요! 부산에서 퇴근하고 바로 달려갑니다.</p>
+          </div>
+          <div class="p-3 bg-slate-800/40 rounded-xl border border-slate-800 space-y-1">
+            <div class="flex justify-between items-center text-[10px]">
+              <span class="font-bold text-amber-300">박소연 (4반) • 참석</span>
+              <span class="text-slate-500">10분 전</span>
+            </div>
+            <p class="text-slate-300 text-[11px]">다들 10년 만에 보겠네요 너무 기대돼요!</p>
+          </div>
+        </div>
       </div>
-      <div class="p-6 bg-blue-50 rounded-2xl text-center space-y-2 border border-blue-100">
-        <h3 id="display-title" class="text-xs font-bold text-blue-900">2027년 새해 카운트다운</h3>
-        <div id="dday-count" class="text-4xl font-black text-blue-600 tracking-tight">D-35</div>
-        <p id="dday-desc" class="text-[11px] text-blue-700 font-medium">설레는 마음으로 기다리는 날</p>
-      </div>
+    </div>
+
+    <div class="p-4 text-center text-[11px] text-slate-500 border-t border-slate-800">
+      율하도서관 바이브 코딩 실습 예시 4번
     </div>
   </div>
+
   <script>
-    function calcDday() {
-      const dt = new Date(document.getElementById('d-date').value);
-      const title = document.getElementById('d-title').value;
-      const today = new Date();
-      today.setHours(0,0,0,0);
-      dt.setHours(0,0,0,0);
-      const diff = Math.ceil((dt - today) / (1000 * 60 * 60 * 24));
-      document.getElementById('display-title').innerText = title;
-      const cntEl = document.getElementById('dday-count');
-      if (diff > 0) { cntEl.innerText = 'D-' + diff; cntEl.className = 'text-4xl font-black text-blue-600 tracking-tight'; }
-      else if (diff === 0) { cntEl.innerText = 'D-DAY'; cntEl.className = 'text-4xl font-black text-emerald-600 tracking-tight'; }
-      else { cntEl.innerText = 'D+' + Math.abs(diff); cntEl.className = 'text-4xl font-black text-purple-600 tracking-tight'; }
-    }
-    calcDday();
+    document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const attend = document.querySelector('input[name="attend"]:checked').value;
+      const msg = document.getElementById('guest-msg').value.trim() || '반갑습니다!';
+
+      const div = document.createElement('div');
+      div.className = 'p-3 bg-slate-800/40 rounded-xl border border-slate-800 space-y-1';
+      div.innerHTML = `
+        <div class="flex justify-between items-center text-[10px]">
+          <span class="font-bold text-amber-300">${name} • ${attend}</span>
+          <span class="text-slate-500">방금</span>
+        </div>
+        <p class="text-slate-300 text-[11px]">${msg}</p>
+      `;
+      document.getElementById('guestbook').prepend(div);
+      alert(`${name}님, 회신이 완료되었습니다. 12월 19일에 뵙겠습니다!`);
+      document.getElementById('rsvp-form').reset();
+    });
   </script>
 </body>
 </html>

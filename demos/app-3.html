@@ -3,60 +3,174 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>원데이 클래스 간편 예약</title>
+  <title>냉장고 파먹기 레시피 추천기</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
-  <div class="max-w-md mx-auto px-5 py-10 w-full space-y-6">
-    <div class="text-center space-y-1">
-      <h1 class="text-2xl font-black text-slate-900">클래스 예약 신청</h1>
-      <p class="text-xs text-slate-500">희망하시는 클래스와 날짜를 선택해주세요.</p>
-    </div>
-
-    <form id="book-form" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">참여 프로그램</label>
-        <select class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:border-blue-600">
-          <option>나만의 감성 캔들 공예 클래스</option>
-          <option>초보자를 위한 가죽 카드지갑 만들기</option>
-          <option>바이브 코딩으로 나만의 웹 만들기</option>
-        </select>
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">희망 날짜</label>
-        <input type="date" value="2026-12-01" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:border-blue-600" required>
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">참여 인원</label>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="changeCount(-1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">-</button>
-          <span id="count" class="w-8 text-center text-xs font-bold text-slate-800">1</span>
-          <button type="button" onclick="changeCount(1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">+</button>
-          <span class="text-xs text-slate-400">명</span>
+<body class="bg-amber-50/50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+  <header class="bg-white border-b border-amber-200/80 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg">
+          <i class="fa-solid fa-refrigerator"></i>
         </div>
+        <h1 class="text-base font-bold text-slate-900">냉장고 파먹기 레시피 추천기</h1>
+      </div>
+      <span class="text-xs text-amber-700 font-bold">10대 황금 레시피 수록</span>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-5 py-8 w-full space-y-8">
+    <!-- 재료 선택 박스 -->
+    <section class="bg-white p-6 rounded-3xl border border-amber-200 shadow-sm space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">1. 지금 냉장고에 있는 재료를 골라주세요</h2>
+          <p class="text-xs text-slate-500">많이 고를수록 일치율이 높은 요리를 똑똑하게 찾아드립니다.</p>
+        </div>
+        <button onclick="resetIngredients()" class="text-xs text-slate-400 hover:text-red-500 transition">선택 초기화</button>
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="tag-container">
+        <!-- JS로 동적 생성 -->
+      </div>
+      <div class="text-xs text-amber-800 font-medium bg-amber-50 p-3 rounded-xl border border-amber-100 flex items-center gap-2">
+        <i class="fa-solid fa-circle-info text-amber-600"></i>
+        <span>현재 <strong id="selected-count" class="text-amber-900">0</strong>개의 재료가 선택되었습니다.</span>
+      </div>
+    </section>
+
+    <!-- 추천 요리 리스트 -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+        <h3 class="text-base font-bold text-slate-900">2. 지금 바로 만들 수 있는 추천 요리</h3>
+        <span class="text-xs text-slate-500">재료 일치율 순으로 정렬됩니다</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="recipe-list">
+        <!-- JS로 동적 렌더링 -->
+      </div>
+    </section>
+  </main>
+
+  <!-- 조리법 상세 모달 -->
+  <div id="recipe-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-start border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[10px] font-bold text-amber-600 uppercase" id="m-time"></span>
+          <h4 class="text-lg font-black text-slate-900" id="m-title"></h4>
+        </div>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
       </div>
       <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">신청자 성함 / 연락처</label>
-        <input type="text" id="user-name" placeholder="홍길동 / 010-1234-5678" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:border-blue-600" required>
+        <h5 class="text-xs font-bold text-slate-700 mb-1">필요한 재료</h5>
+        <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-200" id="m-ing"></p>
       </div>
-      <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition shadow-xs flex items-center justify-center gap-1.5">
-        <i class="fa-solid fa-check"></i> 예약 신청 완료
-      </button>
-    </form>
-    <div id="result" class="hidden p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs text-center font-bold"></div>
+      <div>
+        <h5 class="text-xs font-bold text-slate-700 mb-2">단계별 조리 순서</h5>
+        <div class="space-y-2 text-xs text-slate-700 leading-relaxed" id="m-steps"></div>
+      </div>
+      <button onclick="closeModal()" class="w-full py-2.5 bg-slate-900 text-white font-bold text-xs rounded-xl">닫기</button>
+    </div>
   </div>
+
+  <footer class="bg-white py-6 text-center text-xs text-slate-400 border-t border-slate-200">
+    율하도서관 바이브 코딩 실습 예시 3번
+  </footer>
+
   <script>
-    let cnt = 1;
-    function changeCount(v) { cnt = Math.max(1, Math.min(5, cnt + v)); document.getElementById('count').innerText = cnt; }
-    document.getElementById('book-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const n = document.getElementById('user-name').value;
-      const res = document.getElementById('result');
-      res.innerText = n + '님, ' + cnt + '명 예약 신청이 정상 접수되었습니다! 안내 문자가 발송됩니다.';
-      res.classList.remove('hidden');
-    });
+    const availableIngredients = ["계란", "두부", "양파", "김치", "대파", "스팸", "콩나물", "참치캔", "어묵", "돼지고기", "감자", "마늘"];
+    let selected = new Set(["계란", "김치", "대파"]);
+
+    const recipes = [
+      { name: "진한 돼지고기 김치찌개", time: "20분 소요", ingredients: ["김치", "돼지고기", "두부", "대파", "양파", "마늘"], steps: ["1. 냄비에 돼지고기와 김치를 참기름에 달달 볶습니다.", "2. 고기가 익으면 쌀뜨물이나 물 500ml를 붓고 끓입니다.", "3. 찌개가 끓어오르면 두부, 양파, 다진 마늘을 넣습니다.", "4. 마지막에 어슷 썬 대파를 올리고 5분간 뭉근하게 끓여 완성합니다."] },
+      { name: "두부김치 두루치기", time: "15분 소요", ingredients: ["두부", "김치", "대파", "마늘", "돼지고기"], steps: ["1. 두부는 끓는 물에 소금 살짝 넣고 3분간 데쳐 먹기 좋게 썹니다.", "2. 팬에 김치와 설탕 1큰술, 들기름을 넣고 볶습니다.", "3. 대파와 통깨를 솔솔 뿌려 데친 두부와 곁들여 냅니다."] },
+      { name: "황금 파기름 스팸 계란볶음밥", time: "10분 소요", ingredients: ["계란", "대파", "스팸", "양파"], steps: ["1. 팬에 식용유를 두르고 송송 썬 대파를 볶아 파기름을 냅니다.", "2. 잘게 깍둑썰기한 스팸과 양파를 넣고 노릇하게 볶습니다.", "3. 밥을 넣고 굴소스 1큰술로 간한 뒤 팬 한쪽에 계란을 스크램블하여 합칩니다."] },
+      { name: "부드러운 치즈 계란말이", time: "10분 소요", ingredients: ["계란", "대파", "양파"], steps: ["1. 계란 4개를 풀고 소금 한 꼬집과 다진 대파, 양파를 섞습니다.", "2. 약불로 달군 팬에 계란물을 얇게 붓고 반쯤 익으면 돌돌 맙니다.", "3. 남은 계란물을 이어 부어가며 도톰하게 말아 완성합니다."] },
+      { name: "시원 칼칼한 콩나물 김칫국", time: "15분 소요", ingredients: ["콩나물", "김치", "대파", "마늘"], steps: ["1. 멸치 다시마 육수에 쫑쫑 썬 김치를 넣고 끓입니다.", "2. 깨끗이 씻은 콩나물과 다진 마늘을 넣고 뚜껑을 연 채 5분간 끓입니다.", "3. 국간장으로 간을 맞추고 송송 썬 대파로 마무리합니다."] },
+      { name: "고소한 캔참치 두부조림", time: "15분 소요", ingredients: ["두부", "참치캔", "양파", "대파", "마늘"], steps: ["1. 냄비 바닥에 채 썬 양파를 깔고 도톰하게 썬 두부를 얹습니다.", "2. 기름을 살짝 뺀 참치와 진간장, 고춧가루, 다진 마늘 양념장을 올립니다.", "3. 물 1컵을 붓고 중약불에서 국물이 자작해질 때까지 조립니다."] },
+      { name: "포슬포슬 감자 된장찌개", time: "20분 소요", ingredients: ["감자", "양파", "대파", "두부", "마늘"], steps: ["1. 뚝배기에 물과 된장 2큰술을 풀고 깍둑썬 감자를 먼저 넣고 끓입니다.", "2. 감자가 반쯤 익으면 양파와 두부를 넣습니다.", "3. 다진 마늘과 대파를 넣고 한소끔 끓여 구수하게 완성합니다."] },
+      { name: "바삭바삭 김치전", time: "15분 소요", ingredients: ["김치", "대파", "양파"], steps: ["1. 신김치를 잘게 썰고 김치 국물 3큰술, 부침가루, 물을 섞어 반죽합니다.", "2. 달군 팬에 기름을 넉넉히 두르고 얇고 넓게 반죽을 폅니다.", "3. 가장자리가 바삭하게 익으면 뒤집어 노릇노릇 부쳐냅니다."] },
+      { name: "단짠 밥도둑 어묵볶음", time: "10분 소요", ingredients: ["어묵", "양파", "대파", "마늘"], steps: ["1. 사각 어묵과 양파, 대파를 먹기 좋은 크기로 썹니다.", "2. 팬에 식용유를 두르고 다진 마늘과 어묵, 양파를 볶습니다.", "3. 진간장, 올리고당, 물 2스푼을 넣고 윤기 나게 졸입니다."] },
+      { name: "간단 마파두부 덮밥", time: "15분 소요", ingredients: ["두부", "대파", "마늘", "돼지고기"], steps: ["1. 두부는 깍둑썰기하여 끓는 물에 살짝 데쳐둡니다.", "2. 팬에 파, 마늘, 다진 고기를 볶다가 두반장(또는 된장+고춧가루)을 넣습니다.", "3. 물을 붓고 끓이다가 두부를 넣고 전분물로 농도를 맞춰 밥 위에 얹습니다."] }
+    ];
+
+    function renderTags() {
+      const container = document.getElementById('tag-container');
+      container.innerHTML = availableIngredients.map(item => {
+        const isSel = selected.has(item);
+        return `
+          <button onclick="toggleTag('${item}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${isSel ? 'bg-amber-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+            <span>${item}</span>
+            <i class="fa-solid ${isSel ? 'fa-check' : 'fa-plus'} text-[10px]"></i>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('selected-count').innerText = selected.size;
+    }
+
+    function toggleTag(item) {
+      if (selected.has(item)) selected.delete(item);
+      else selected.add(item);
+      renderTags();
+      renderRecipes();
+    }
+
+    function resetIngredients() {
+      selected.clear();
+      renderTags();
+      renderRecipes();
+    }
+
+    function renderRecipes() {
+      const container = document.getElementById('recipe-list');
+      const scored = recipes.map(r => {
+        let match = 0;
+        r.ingredients.forEach(i => { if (selected.has(i)) match++; });
+        const pct = Math.round((match / r.ingredients.length) * 100);
+        return { ...r, match, pct };
+      }).sort((a, b) => b.pct - a.pct);
+
+      container.innerHTML = scored.map(r => `
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between hover:border-amber-400 transition space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black ${r.pct >= 60 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">일치율 ${r.pct}%</span>
+              <span class="text-xs text-slate-400">${r.time}</span>
+            </div>
+            <h4 class="font-bold text-sm text-slate-900">${r.name}</h4>
+            <div class="flex flex-wrap gap-1">
+              ${r.ingredients.map(i => `<span class="px-2 py-0.5 rounded text-[10px] font-medium ${selected.has(i) ? 'bg-amber-100 text-amber-900 font-bold' : 'bg-slate-100 text-slate-400'}">${i}</span>`).join('')}
+            </div>
+          </div>
+          <button onclick="openModal('${r.name}')" class="w-full py-2 bg-slate-900 hover:bg-amber-600 text-white font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5">
+            <span>조리 순서 보기</span>
+            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function openModal(name) {
+      const r = recipes.find(item => item.name === name);
+      if (!r) return;
+      document.getElementById('m-title').innerText = r.name;
+      document.getElementById('m-time').innerText = r.time;
+      document.getElementById('m-ing').innerText = r.ingredients.join(', ');
+      document.getElementById('m-steps').innerHTML = r.steps.map(s => `<p class="p-2 bg-slate-50 rounded-lg border border-slate-100">${s}</p>`).join('');
+      document.getElementById('recipe-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('recipe-modal').classList.add('hidden');
+    }
+
+    renderTags();
+    renderRecipes();
   </script>
 </body>
 </html>

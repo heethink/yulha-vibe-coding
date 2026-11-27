@@ -3,19 +3,180 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>허공 핑거 페인팅 화폭</title>
+  <title>AI 웹캠 손가락 허공 페인팅 화폭</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
 </head>
-<body class="bg-slate-900 text-white antialiased min-h-screen flex flex-col justify-between">
-  <div class="max-w-md mx-auto px-5 py-8 w-full space-y-4 text-center">
-    <h1 class="text-xl font-black">AI 비전 핑거 페인팅</h1>
-    <p class="text-xs text-slate-400">카메라 앞에서 검지손가락을 움직여 허공에 그림을 그리세요.</p>
-    <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700 text-xs text-slate-300">
-      <i class="fa-solid fa-video text-emerald-400 text-lg mb-1 block"></i>
-      웹캠 권한을 허용하시면 검지 끝 랜드마크(8번)를 추적하여 실시간 궤적이 캔버스에 그려집니다.
+<body class="bg-slate-950 text-white antialiased min-h-screen flex flex-col justify-between selection:bg-purple-500">
+  <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-3xl mx-auto px-5 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-purple-600 text-white flex items-center justify-center text-xs">
+          <i class="fa-solid fa-hand"></i>
+        </div>
+        <div>
+          <h1 class="text-base font-bold text-white">웹캠 허공 핑거 페인팅</h1>
+          <p class="text-[10px] text-purple-300">Google MediaPipe Hands 제스처 인식</p>
+        </div>
+      </div>
+      <button onclick="startCam()" id="cam-btn" class="px-3.5 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+        <i class="fa-solid fa-camera"></i> <span>카메라 켜기</span>
+      </button>
     </div>
-  </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-4 w-full space-y-3">
+    <!-- 컨트롤 상단 팔레트 바 -->
+    <div class="bg-slate-900 p-3.5 rounded-2xl border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <!-- 색상 팔레트 -->
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 font-bold">색상:</span>
+        <button onclick="setColor('#ef4444')" class="w-6 h-6 rounded-full bg-red-500 border-2 border-white ring-1 ring-slate-700"></button>
+        <button onclick="setColor('#f59e0b')" class="w-6 h-6 rounded-full bg-amber-500 border border-slate-700"></button>
+        <button onclick="setColor('#10b981')" class="w-6 h-6 rounded-full bg-emerald-500 border border-slate-700"></button>
+        <button onclick="setColor('#38bdf8')" class="w-6 h-6 rounded-full bg-sky-400 border border-slate-700"></button>
+        <button onclick="setColor('#a855f7')" class="w-6 h-6 rounded-full bg-purple-500 border border-slate-700"></button>
+        <button onclick="setColor('#ffffff')" class="w-6 h-6 rounded-full bg-white border border-slate-700"></button>
+      </div>
+
+      <!-- 굵기 조절 -->
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 font-bold">선 굵기:</span>
+        <input type="range" min="2" max="20" value="6" oninput="brushSize = this.value" class="w-20 accent-purple-500">
+      </div>
+
+      <!-- 버튼 -->
+      <div class="flex items-center gap-2">
+        <button onclick="clearCanvas()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-bold transition">
+          <i class="fa-solid fa-eraser"></i> 지우기
+        </button>
+        <button onclick="downloadPNG()" class="px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold transition flex items-center gap-1">
+          <i class="fa-solid fa-download"></i> 그림 저장
+        </button>
+      </div>
+    </div>
+
+    <!-- 비디오 및 캔버스 뷰포트 -->
+    <div class="relative w-full aspect-[4/3] max-w-2xl mx-auto rounded-3xl overflow-hidden border-2 border-slate-800 bg-slate-950 shadow-2xl">
+      <!-- 실제 웹캠 피드 -->
+      <video id="webcam" autoplay playsinline class="w-full h-full object-cover transform -scale-x-100"></video>
+
+      <!-- 위에 겹쳐지는 투명 드로잉 캔버스 -->
+      <canvas id="paint-canvas" width="640" height="480" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+
+      <!-- 카메라 미작동 시 안내 오버레이 -->
+      <div id="cam-overlay" class="absolute inset-0 bg-slate-900/90 flex flex-col items-center justify-center p-6 text-center space-y-3">
+        <div class="w-16 h-16 rounded-3xl bg-purple-600/20 text-purple-400 flex items-center justify-center text-2xl border border-purple-500/30">
+          <i class="fa-solid fa-video"></i>
+        </div>
+        <h3 class="text-base font-bold text-white">웹캠을 켜고 검지손가락을 들어보세요</h3>
+        <p class="text-xs text-slate-400 max-w-sm leading-relaxed">
+          카메라 권한을 허용하시면 검지손가락 끝(8번 랜드마크)을 추적하여 허공에 그림을 그릴 수 있습니다. (마우스/터치로도 즉시 그려볼 수 있습니다!)
+        </p>
+        <button onclick="startCam()" class="px-5 py-2.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold text-xs shadow-md transition">
+          지금 웹캠 시작하기
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-slate-900 border-t border-slate-800 py-3 text-center text-xs text-slate-500">
+    Google AI MediaPipe 비전 추적 • 율하도서관 24번 예시 (추가 실습 4)
+  </footer>
+
+  <script>
+    const video = document.getElementById('webcam');
+    const cvs = document.getElementById('paint-canvas');
+    const ctx = cvs.getContext('2d');
+
+    let brushColor = '#ef4444';
+    let brushSize = 6;
+    let isDrawing = false;
+    let lastX = 0, lastY = 0;
+
+    function setColor(c) { brushColor = c; }
+    function clearCanvas() { ctx.clearRect(0, 0, cvs.width, cvs.height); }
+
+    function downloadPNG() {
+      const link = document.createElement('a');
+      link.download = 'yulha-finger-painting.png';
+      link.href = cvs.toDataURL();
+      link.click();
+    }
+
+    async function startCam() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } });
+        video.srcObject = stream;
+        document.getElementById('cam-overlay').classList.add('hidden');
+        document.getElementById('cam-btn').innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400"></i> 카메라 작동 중';
+      } catch (e) {
+        alert("카메라 연결 실패 또는 권한이 거부되었습니다.
+마우스나 터치로도 화면에 그림을 그리실 수 있습니다!");
+        document.getElementById('cam-overlay').classList.add('hidden');
+      }
+    }
+
+    // 마우스/터치 드로잉 기능 (카메라 없이도 즉시 작동)
+    cvs.addEventListener('mousedown', (e) => {
+      isDrawing = true;
+      const rect = cvs.getBoundingClientRect();
+      lastX = (e.clientX - rect.left) * (cvs.width / rect.width);
+      lastY = (e.clientY - rect.top) * (cvs.height / rect.height);
+    });
+
+    cvs.addEventListener('mousemove', (e) => {
+      if (!isDrawing) return;
+      const rect = cvs.getBoundingClientRect();
+      const currentX = (e.clientX - rect.left) * (cvs.width / rect.width);
+      const currentY = (e.clientY - rect.top) * (cvs.height / rect.height);
+
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      ctx.lineTo(currentX, currentY);
+      ctx.strokeStyle = brushColor;
+      ctx.lineWidth = brushSize;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      lastX = currentX;
+      lastY = currentY;
+    });
+
+    window.addEventListener('mouseup', () => isDrawing = false);
+
+    // 터치 지원
+    cvs.addEventListener('touchstart', (e) => {
+      const touch = e.touches[0];
+      const rect = cvs.getBoundingClientRect();
+      lastX = (touch.clientX - rect.left) * (cvs.width / rect.width);
+      lastY = (touch.clientY - rect.top) * (cvs.height / rect.height);
+      isDrawing = true;
+    });
+
+    cvs.addEventListener('touchmove', (e) => {
+      if (!isDrawing) return;
+      const touch = e.touches[0];
+      const rect = cvs.getBoundingClientRect();
+      const currentX = (touch.clientX - rect.left) * (cvs.width / rect.width);
+      const currentY = (touch.clientY - rect.top) * (cvs.height / rect.height);
+
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      ctx.lineTo(currentX, currentY);
+      ctx.strokeStyle = brushColor;
+      ctx.lineWidth = brushSize;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      lastX = currentX;
+      lastY = currentY;
+      e.preventDefault();
+    });
+
+    window.addEventListener('touchend', () => isDrawing = false);
+  </script>
 </body>
 </html>

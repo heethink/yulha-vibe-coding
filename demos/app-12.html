@@ -3,48 +3,167 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3줄 감정 일기장</title>
+  <title>올인원 만능 단위·환율 변환기</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
 </head>
-<body class="bg-emerald-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
-  <div class="max-w-md mx-auto px-5 py-10 w-full space-y-6">
-    <div class="text-center space-y-1">
-      <h1 class="text-2xl font-black text-emerald-950">3줄 감정 일기장</h1>
-      <p class="text-xs text-emerald-700">하루를 정돈하는 세 문장으로 마음을 챙겨보세요.</p>
+<body class="bg-blue-50/40 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+  <header class="bg-white border-b border-blue-200 sticky top-0 z-20 shadow-xs">
+    <div class="max-w-md mx-auto px-5 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs">
+          <i class="fa-solid fa-calculator"></i>
+        </div>
+        <h1 class="text-base font-bold text-slate-900">올인원 스마트 변환기</h1>
+      </div>
+      <span class="text-xs text-blue-700 font-bold">면적·길이·온도·환율</span>
     </div>
-    <form id="diary-form" class="bg-white p-6 rounded-2xl border border-emerald-200 shadow-xs space-y-4">
-      <div class="space-y-1">
-        <label class="text-xs font-bold text-slate-700">1. 오늘 가장 감사했던 순간</label>
-        <input type="text" id="line1" placeholder="예: 도서관에서 좋은 수업을 들었다" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium" required>
-      </div>
-      <div class="space-y-1">
-        <label class="text-xs font-bold text-slate-700">2. 조금 아쉬웠던 점이나 배운 점</label>
-        <input type="text" id="line2" placeholder="예: 커피를 너무 많이 마셨다" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium" required>
-      </div>
-      <div class="space-y-1">
-        <label class="text-xs font-bold text-slate-700">3. 내일 나에게 전하는 한 줄 응원</label>
-        <input type="text" id="line3" placeholder="예: 내일도 한 걸음씩 나아가자!" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium" required>
-      </div>
-      <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition">일기 저장하기</button>
-    </form>
-    <div id="saved-diary" class="hidden bg-white p-5 rounded-2xl border border-emerald-200 text-xs space-y-2">
-      <span class="font-bold text-emerald-700">오늘의 3줄 기록</span>
-      <p id="out1" class="text-slate-700"></p>
-      <p id="out2" class="text-slate-700"></p>
-      <p id="out3" class="text-slate-700 font-bold text-emerald-800"></p>
+  </header>
+
+  <main class="max-w-md mx-auto px-5 py-6 w-full space-y-6">
+    <!-- 상단 탭 4종 -->
+    <div class="grid grid-cols-4 gap-1 bg-slate-200/80 p-1 rounded-2xl text-xs font-bold text-center">
+      <button onclick="setTab('area')" id="tab-area" class="py-2 rounded-xl transition bg-white text-blue-700 shadow-xs">면적</button>
+      <button onclick="setTab('length')" id="tab-length" class="py-2 rounded-xl transition text-slate-600">길이</button>
+      <button onclick="setTab('temp')" id="tab-temp" class="py-2 rounded-xl transition text-slate-600">온도</button>
+      <button onclick="setTab('currency')" id="tab-currency" class="py-2 rounded-xl transition text-slate-600">환율</button>
     </div>
-  </div>
+
+    <!-- 변환 카드 패널 -->
+    <div class="bg-white p-6 rounded-3xl border border-blue-200 shadow-sm space-y-6 text-center" id="converter-box">
+      <!-- JS 렌더링 -->
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-blue-200 py-4 text-center text-xs text-slate-400">
+    율하도서관 바이브 코딩 실습 예시 12번
+  </footer>
+
   <script>
-    document.getElementById('diary-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      document.getElementById('out1').innerText = '• ' + document.getElementById('line1').value;
-      document.getElementById('out2').innerText = '• ' + document.getElementById('line2').value;
-      document.getElementById('out3').innerText = '• ' + document.getElementById('line3').value;
-      document.getElementById('saved-diary').classList.remove('hidden');
-      document.getElementById('diary-form').reset();
-    });
+    let curTab = "area";
+
+    function setTab(t) {
+      curTab = t;
+      document.querySelectorAll('div.grid button').forEach(b => {
+        b.className = "py-2 rounded-xl transition text-slate-600";
+      });
+      document.getElementById('tab-' + t).className = "py-2 rounded-xl transition bg-white text-blue-700 shadow-xs";
+      renderTab();
+    }
+
+    function renderTab() {
+      const box = document.getElementById('converter-box');
+      if (curTab === 'area') {
+        box.innerHTML = `
+          <div class="space-y-1">
+            <span class="text-xs font-bold text-blue-600 uppercase">아파트 면적 변환</span>
+            <h3 class="text-xl font-black text-slate-900">평수 ↔ 제곱미터(㎡)</h3>
+          </div>
+          <div class="space-y-4">
+            <div class="space-y-1 text-left">
+              <label class="text-xs font-bold text-slate-600">평수 입력</label>
+              <input type="number" id="in-pyeong" value="34" oninput="calcArea(1)" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl text-xl font-black text-slate-900 outline-none">
+            </div>
+            <div class="p-5 bg-blue-50 rounded-2xl border border-blue-200 space-y-1">
+              <span class="text-xs text-blue-600 font-bold">제곱미터 환산 결과</span>
+              <div id="out-sqm" class="text-3xl font-black text-blue-800">112.40 ㎡</div>
+            </div>
+          </div>
+        `;
+        calcArea(1);
+      } else if (curTab === 'length') {
+        box.innerHTML = `
+          <div class="space-y-1">
+            <span class="text-xs font-bold text-blue-600 uppercase">길이 규격 변환</span>
+            <h3 class="text-xl font-black text-slate-900">인치(Inch) ↔ 센티미터(㎝)</h3>
+          </div>
+          <div class="space-y-4">
+            <div class="space-y-1 text-left">
+              <label class="text-xs font-bold text-slate-600">인치(in) 입력</label>
+              <input type="number" id="in-inch" value="65" oninput="calcLength()" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl text-xl font-black text-slate-900 outline-none">
+            </div>
+            <div class="p-5 bg-blue-50 rounded-2xl border border-blue-200 space-y-1">
+              <span class="text-xs text-blue-600 font-bold">센티미터 환산 결과</span>
+              <div id="out-cm" class="text-3xl font-black text-blue-800">165.10 ㎝</div>
+            </div>
+          </div>
+        `;
+        calcLength();
+      } else if (curTab === 'temp') {
+        box.innerHTML = `
+          <div class="space-y-1">
+            <span class="text-xs font-bold text-blue-600 uppercase">온도 변환</span>
+            <h3 class="text-xl font-black text-slate-900">섭씨(℃) ↔ 화씨(℉)</h3>
+          </div>
+          <div class="space-y-4">
+            <div class="space-y-1 text-left">
+              <label class="text-xs font-bold text-slate-600">섭씨(℃) 입력</label>
+              <input type="number" id="in-c" value="25" oninput="calcTemp()" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl text-xl font-black text-slate-900 outline-none">
+            </div>
+            <div class="p-5 bg-blue-50 rounded-2xl border border-blue-200 space-y-1">
+              <span class="text-xs text-blue-600 font-bold">화씨 환산 결과</span>
+              <div id="out-f" class="text-3xl font-black text-blue-800">77.0 ℉</div>
+            </div>
+          </div>
+        `;
+        calcTemp();
+      } else if (curTab === 'currency') {
+        box.innerHTML = `
+          <div class="space-y-1">
+            <span class="text-xs font-bold text-blue-600 uppercase">기준 환율 계산</span>
+            <h3 class="text-xl font-black text-slate-900">외화 ↔ 원화(KRW) 변환</h3>
+          </div>
+          <div class="space-y-4">
+            <div class="grid grid-cols-2 gap-2">
+              <div class="space-y-1 text-left">
+                <label class="text-xs font-bold text-slate-600">달러 ($1 = 1,420원)</label>
+                <input type="number" id="in-usd" value="100" oninput="calcCurrency()" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl text-base font-black text-slate-900 outline-none">
+              </div>
+              <div class="space-y-1 text-left">
+                <label class="text-xs font-bold text-slate-600">엔화 (100엔 = 930원)</label>
+                <input type="number" id="in-jpy" value="10000" oninput="calcCurrency()" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl text-base font-black text-slate-900 outline-none">
+              </div>
+            </div>
+            <div class="p-5 bg-blue-50 rounded-2xl border border-blue-200 space-y-2 text-left">
+              <div class="flex justify-between items-center text-xs">
+                <span class="text-slate-600">달러 환산액:</span>
+                <strong id="out-usd-krw" class="text-base text-blue-800">142,000 원</strong>
+              </div>
+              <div class="flex justify-between items-center text-xs border-t border-blue-200 pt-2">
+                <span class="text-slate-600">엔화 환산액:</span>
+                <strong id="out-jpy-krw" class="text-base text-blue-800">93,000 원</strong>
+              </div>
+            </div>
+          </div>
+        `;
+        calcCurrency();
+      }
+    }
+
+    function calcArea() {
+      const p = parseFloat(document.getElementById('in-pyeong').value) || 0;
+      document.getElementById('out-sqm').innerText = (p * 3.305785).toFixed(2) + ' ㎡';
+    }
+
+    function calcLength() {
+      const inc = parseFloat(document.getElementById('in-inch').value) || 0;
+      document.getElementById('out-cm').innerText = (inc * 2.54).toFixed(2) + ' ㎝';
+    }
+
+    function calcTemp() {
+      const c = parseFloat(document.getElementById('in-c').value) || 0;
+      document.getElementById('out-f').innerText = ((c * 9/5) + 32).toFixed(1) + ' ℉';
+    }
+
+    function calcCurrency() {
+      const usd = parseFloat(document.getElementById('in-usd').value) || 0;
+      const jpy = parseFloat(document.getElementById('in-jpy').value) || 0;
+      document.getElementById('out-usd-krw').innerText = Math.round(usd * 1420).toLocaleString() + ' 원';
+      document.getElementById('out-jpy-krw').innerText = Math.round(jpy * 9.3).toLocaleString() + ' 원';
+    }
+
+    renderTab();
   </script>
 </body>
 </html>

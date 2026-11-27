@@ -3,31 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>디지털 비즈니스 명함</title>
+  <title>디지털 명함 | 김율하 대표</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased min-h-screen flex flex-col justify-center items-center p-5">
-  <div class="max-w-xs w-full bg-slate-900 border border-amber-500/30 rounded-3xl p-6 shadow-2xl text-center space-y-5">
-    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-amber-400 to-amber-600 text-slate-950 font-black text-2xl flex items-center justify-center shadow-lg border-2 border-amber-300">
-      YH
+<body class="bg-slate-950 text-slate-100 antialiased min-h-screen flex items-center justify-center p-4 selection:bg-amber-400 selection:text-slate-950">
+  <div class="max-w-xs w-full bg-slate-900 border-2 border-amber-500/40 rounded-3xl p-6 shadow-2xl space-y-6 text-center relative overflow-hidden">
+    <!-- 골드 장식 링 & 프로필 -->
+    <div class="relative w-24 h-24 mx-auto pt-1">
+      <div class="w-full h-full rounded-full bg-gradient-to-tr from-amber-400 via-amber-300 to-amber-600 p-0.5 shadow-lg">
+        <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center text-3xl font-black text-amber-400">
+          YH
+        </div>
+      </div>
+      <span class="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-slate-900" title="업무 가능"></span>
     </div>
-    <div>
-      <h1 class="text-xl font-black text-white">김율하 팀장</h1>
-      <p class="text-xs text-amber-400 font-bold mt-0.5">율하 에듀테크 연구소</p>
-      <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">AI 바이브 코딩 교육 및 생성형 AI 기반 비즈니스 자동화 전문가</p>
+
+    <!-- 성함 및 직함 -->
+    <div class="space-y-1">
+      <h1 class="text-2xl font-black text-white tracking-tight">김율하 <span class="text-xs font-normal text-amber-400 ml-1">대표</span></h1>
+      <p class="text-xs text-amber-300 font-bold">율하 에듀테크 &amp; AI 비즈니스 연구소</p>
     </div>
-    <div class="space-y-2 pt-2">
-      <a href="tel:010-0000-0000" class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs rounded-xl transition flex items-center justify-center gap-2">
-        <i class="fa-solid fa-phone"></i> 전화 걸기
+
+    <!-- 주요 활동 3줄 -->
+    <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700/80 text-left space-y-2 text-xs">
+      <div class="flex items-start gap-2.5">
+        <i class="fa-solid fa-graduation-cap text-amber-400 mt-0.5"></i>
+        <span class="text-slate-300">공공도서관·기관 AI 바이브 코딩 전문 강사</span>
+      </div>
+      <div class="flex items-start gap-2.5">
+        <i class="fa-solid fa-laptop-code text-amber-400 mt-0.5"></i>
+        <span class="text-slate-300">생성형 AI 기반 원클릭 업무 자동화 솔루션 기획</span>
+      </div>
+      <div class="flex items-start gap-2.5">
+        <i class="fa-solid fa-lightbulb text-amber-400 mt-0.5"></i>
+        <span class="text-slate-300">비전공자를 위한 실용 프로토타이핑 멘토</span>
+      </div>
+    </div>
+
+    <!-- 4대 바로가기 큰 버튼 -->
+    <div class="space-y-2.5 pt-1">
+      <a href="tel:010-1234-5678" class="w-full py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs rounded-xl transition flex items-center justify-center gap-2 shadow-md">
+        <i class="fa-solid fa-phone text-sm"></i>
+        <span>전화 걸기 (010-1234-5678)</span>
       </a>
-      <a href="sms:010-0000-0000" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-xl transition flex items-center justify-center gap-2">
-        <i class="fa-solid fa-message"></i> 문자 메시지 보내기
+
+      <a href="sms:010-1234-5678" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-xl border border-slate-700 transition flex items-center justify-center gap-2">
+        <i class="fa-solid fa-message text-amber-400"></i>
+        <span>문자 메시지 보내기</span>
       </a>
-      <a href="mailto:contact@example.com" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-xl transition flex items-center justify-center gap-2">
-        <i class="fa-solid fa-envelope"></i> 이메일 문의
+
+      <a href="mailto:yulha.ai@gmail.com" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-xl border border-slate-700 transition flex items-center justify-center gap-2">
+        <i class="fa-solid fa-envelope text-amber-400"></i>
+        <span>이메일 문의하기</span>
       </a>
+
+      <a href="https://blog.naver.com" target="_blank" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-xl border border-slate-700 transition flex items-center justify-center gap-2">
+        <i class="fa-solid fa-globe text-amber-400"></i>
+        <span>공식 네이버 블로그 바로가기</span>
+      </a>
+    </div>
+
+    <div class="pt-2 border-t border-slate-800 text-[10px] text-slate-500">
+      율하도서관 바이브 코딩 실습 예시 17번
     </div>
   </div>
 </body>

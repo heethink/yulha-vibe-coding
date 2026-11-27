@@ -3,36 +3,166 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>글자수 & 바이트 계산기</title>
+  <title>A4 표준 견적서 생성기 & 인쇄 출력</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
-</head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
-  <div class="max-w-md mx-auto px-5 py-10 w-full space-y-6">
-    <div class="text-center space-y-1">
-      <h1 class="text-2xl font-black text-slate-900">글자수 세기 도구</h1>
-      <p class="text-xs text-slate-500">본문을 붙여넣으면 실시간으로 글자수와 바이트를 계산합니다.</p>
-    </div>
-    <!-- 통계 카드 -->
-    <div class="grid grid-cols-2 gap-2">
-      <div class="bg-white p-4 rounded-xl border border-slate-200 text-center">
-        <span class="text-[11px] font-bold text-slate-400">공백 포함</span>
-        <div id="cnt-with" class="text-2xl font-black text-blue-600">0자</div>
-      </div>
-      <div class="bg-white p-4 rounded-xl border border-slate-200 text-center">
-        <span class="text-[11px] font-bold text-slate-400">공백 제외</span>
-        <div id="cnt-without" class="text-2xl font-black text-emerald-600">0자</div>
-      </div>
-    </div>
-    <textarea id="txt-input" oninput="countText()" rows="8" placeholder="이곳에 글을 작성하거나 붙여넣으세요..." class="w-full p-4 bg-white border border-slate-200 rounded-2xl text-xs font-medium focus:outline-none focus:border-blue-600 shadow-xs"></textarea>
-  </div>
-  <script>
-    function countText() {
-      const val = document.getElementById('txt-input').value;
-      document.getElementById('cnt-with').innerText = val.length + '자';
-      document.getElementById('cnt-without').innerText = val.replace(/\s/g, '').length + '자';
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    body { font-family: 'Pretendard', sans-serif; }
+    @media print {
+      body { background: white; padding: 0; }
+      .no-print { display: none !important; }
+      #printable-sheet { border: none !important; box-shadow: none !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; }
     }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen py-8 px-4">
+  <div class="max-w-3xl mx-auto space-y-4">
+    <!-- 컨트롤 상단 바 (인쇄 시 숨김) -->
+    <div class="no-print bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs">
+          <i class="fa-solid fa-file-invoice"></i>
+        </div>
+        <div>
+          <h1 class="text-sm font-bold text-slate-900">A4 비즈니스 견적서 도구</h1>
+          <p class="text-[11px] text-slate-500">입력 후 즉시 PDF 저장 또는 A4 인쇄 가능</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="addRow()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+          <i class="fa-solid fa-plus"></i> 항목 추가
+        </button>
+        <button onclick="window.print()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition flex items-center gap-1.5 shadow-xs">
+          <i class="fa-solid fa-print"></i> PDF / 인쇄하기
+        </button>
+      </div>
+    </div>
+
+    <!-- A4 규격 시트 본문 -->
+    <div id="printable-sheet" class="bg-white p-8 sm:p-12 rounded-3xl border border-slate-200 shadow-lg space-y-8 text-xs">
+      <!-- 타이틀 & 날짜 -->
+      <div class="flex justify-between items-start border-b-2 border-slate-900 pb-4">
+        <div>
+          <h2 class="text-3xl font-black text-slate-900 tracking-wider">견 적 서</h2>
+          <p class="text-slate-500 text-[11px] mt-1">ESTIMATE SHEET</p>
+        </div>
+        <div class="text-right space-y-1">
+          <p class="font-bold text-slate-700">견적일자: <span id="est-date">2026년 11월 27일</span></p>
+          <p class="text-slate-500">문서번호: EST-2026-1127</p>
+        </div>
+      </div>
+
+      <!-- 공급자 & 수신자 정보 그리드 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+        <!-- 수신자 -->
+        <div class="space-y-1.5">
+          <span class="text-[10px] font-bold text-blue-600 uppercase">수신자 (고객)</span>
+          <div class="flex items-center gap-2">
+            <input type="text" value="율하도서관 귀하" class="font-bold text-sm text-slate-900 bg-transparent border-b border-dashed border-slate-300 w-full outline-none">
+          </div>
+          <p class="text-slate-500 text-[11px]">아래와 같이 견적을 제출합니다.</p>
+        </div>
+        <!-- 공급자 -->
+        <div class="space-y-1 text-slate-600 text-[11px]">
+          <span class="text-[10px] font-bold text-blue-600 uppercase block">공급자 (제출처)</span>
+          <p><strong class="text-slate-800">상호명:</strong> 율하 에듀테크</p>
+          <p><strong class="text-slate-800">대표자:</strong> 김율하 (인)</p>
+          <p><strong class="text-slate-800">사업자번호:</strong> 123-45-67890</p>
+          <p><strong class="text-slate-800">연락처:</strong> 055-000-0000</p>
+        </div>
+      </div>
+
+      <!-- 품목 테이블 -->
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse border border-slate-200 text-left">
+          <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+            <tr>
+              <th class="p-2.5 border-r border-slate-200 w-12 text-center">번호</th>
+              <th class="p-2.5 border-r border-slate-200">품목 및 내역</th>
+              <th class="p-2.5 border-r border-slate-200 w-20 text-center">수량</th>
+              <th class="p-2.5 border-r border-slate-200 w-28 text-right">단가(원)</th>
+              <th class="p-2.5 border-r border-slate-200 w-28 text-right">공급가액(원)</th>
+              <th class="p-2.5 w-12 text-center no-print">삭제</th>
+            </tr>
+          </thead>
+          <tbody id="item-tbody" class="divide-y divide-slate-200 text-slate-700">
+            <!-- JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 합계 요약 -->
+      <div class="bg-slate-900 text-white p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="space-y-0.5">
+          <span class="text-[11px] text-slate-400 font-medium">총 견적 금액 (부가세 10% 포함)</span>
+          <div class="text-xl sm:text-2xl font-black text-amber-400" id="grand-total-krw">일금 일백삼십이만원정</div>
+        </div>
+        <div class="text-right space-y-1 text-xs">
+          <div><span class="text-slate-400">공급가액:</span> <strong id="sub-total">1,200,000원</strong></div>
+          <div><span class="text-slate-400">부 가 세:</span> <strong id="vat-total">120,000원</strong></div>
+          <div class="text-sm font-black text-white border-t border-slate-700 pt-1">
+            <span>합 계:</span> <span id="final-total" class="text-amber-400">1,320,000원</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-slate-400 text-[11px] space-y-1">
+        <p>• 본 견적서의 유효기간은 발행일로부터 30일간입니다.</p>
+        <p>• 계약 확정 후 세금계산서 발행 및 납품 일정이 확정됩니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let rows = [
+      { name: "바이브 코딩 입문 성인 특강 (3시간 세션)", qty: 1, price: 600000 },
+      { name: "수업용 단일 HTML 실습 템플릿 제작 및 배포", qty: 1, price: 400000 },
+      { name: "실시간 클라우드 갤러리 동기화 서버 구축", qty: 1, price: 200000 }
+    ];
+
+    function renderRows() {
+      const tbody = document.getElementById('item-tbody');
+      let subTotal = 0;
+
+      tbody.innerHTML = rows.map((r, idx) => {
+        const lineTotal = r.qty * r.price;
+        subTotal += lineTotal;
+        return `
+          <tr>
+            <td class="p-2.5 border-r border-slate-200 text-center font-bold text-slate-400">${idx+1}</td>
+            <td class="p-2.5 border-r border-slate-200">
+              <input type="text" value="${r.name}" oninput="updateName(${idx}, this.value)" class="w-full bg-transparent outline-none font-medium">
+            </td>
+            <td class="p-2.5 border-r border-slate-200 text-center">
+              <input type="number" value="${r.qty}" min="1" oninput="updateQty(${idx}, this.value)" class="w-12 text-center bg-transparent outline-none font-bold">
+            </td>
+            <td class="p-2.5 border-r border-slate-200 text-right">
+              <input type="number" value="${r.price}" step="1000" oninput="updatePrice(${idx}, this.value)" class="w-24 text-right bg-transparent outline-none font-bold">
+            </td>
+            <td class="p-2.5 border-r border-slate-200 text-right font-black">${lineTotal.toLocaleString()}</td>
+            <td class="p-2.5 text-center no-print">
+              <button onclick="removeRow(${idx})" class="text-slate-300 hover:text-red-500 transition"><i class="fa-solid fa-xmark"></i></button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const vat = Math.round(subTotal * 0.1);
+      const total = subTotal + vat;
+
+      document.getElementById('sub-total').innerText = subTotal.toLocaleString() + '원';
+      document.getElementById('vat-total').innerText = vat.toLocaleString() + '원';
+      document.getElementById('final-total').innerText = total.toLocaleString() + '원';
+    }
+
+    function updateName(idx, v) { rows[idx].name = v; }
+    function updateQty(idx, v) { rows[idx].qty = parseInt(v) || 0; renderRows(); }
+    function updatePrice(idx, v) { rows[idx].price = parseInt(v) || 0; renderRows(); }
+    function removeRow(idx) { rows.splice(idx, 1); renderRows(); }
+    function addRow() { rows.push({ name: "추가 항목", qty: 1, price: 100000 }); renderRows(); }
+
+    renderRows();
   </script>
 </body>
 </html>

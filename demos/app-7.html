@@ -3,58 +3,133 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>심플 지출 기록기</title>
+  <title>기분별 맞춤 도서 추천기 | 율하도서관</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
-  <div class="max-w-md mx-auto px-5 py-10 w-full space-y-6">
-    <div class="text-center space-y-1">
-      <h1 class="text-2xl font-black text-slate-900">심플 지출 기록기</h1>
-      <p class="text-xs text-slate-500">오늘의 씀씀이를 부담 없이 한 줄씩 기록하세요.</p>
-    </div>
-    <!-- 합계 카드 -->
-    <div class="bg-slate-900 text-white p-5 rounded-2xl shadow-xs space-y-1 text-center">
-      <span class="text-xs font-bold text-slate-400">오늘 총 지출액</span>
-      <div id="total-amount" class="text-3xl font-black tracking-tight text-emerald-400">18,500원</div>
-    </div>
-    <!-- 입력 폼 -->
-    <form id="exp-form" class="flex gap-2">
-      <input type="text" id="item-title" placeholder="지출 내용 (예: 점심 식대)" class="flex-1 p-2.5 bg-white border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:border-blue-600" required>
-      <input type="number" id="item-price" placeholder="금액" class="w-24 p-2.5 bg-white border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:border-blue-600" required>
-      <button type="submit" class="px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition">추가</button>
-    </form>
-    <!-- 지출 내역 리스트 -->
-    <div class="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 shadow-xs" id="exp-list">
-      <div class="p-3.5 flex justify-between items-center text-xs">
-        <span class="font-medium text-slate-800">아이스 아메리카노</span>
-        <span class="font-bold text-red-500">-4,500원</span>
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-xs">
+    <div class="max-w-3xl mx-auto px-5 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs">
+          <i class="fa-solid fa-book-bookmark"></i>
+        </div>
+        <h1 class="text-base font-bold text-slate-900">오늘 내 마음에 꼭 맞는 책 추천</h1>
       </div>
-      <div class="p-3.5 flex justify-between items-center text-xs">
-        <span class="font-medium text-slate-800">점심 백반 정식</span>
-        <span class="font-bold text-red-500">-10,000원</span>
-      </div>
-      <div class="p-3.5 flex justify-between items-center text-xs">
-        <span class="font-medium text-slate-800">도서관 노트 구매</span>
-        <span class="font-bold text-red-500">-4,000원</span>
-      </div>
+      <span class="text-xs text-indigo-600 font-bold">감성 북 큐레이션</span>
     </div>
-  </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-5 py-8 w-full space-y-8">
+    <!-- 기분 선택 버튼 4종 -->
+    <section class="space-y-3 text-center">
+      <h2 class="text-base font-bold text-slate-900">지금 어떤 마음이 드시나요?</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="mood-tabs">
+        <!-- JS 생성 -->
+      </div>
+    </section>
+
+    <!-- 추천 도서 3권 카드 -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2" id="curation-title">
+          추천 도서 3선
+        </h3>
+        <span class="text-xs text-slate-500">도서관 대출 가능 여부 확인</span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4" id="book-cards">
+        <!-- JS 렌더링 -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
+    율하도서관 바이브 코딩 실습 예시 7번
+  </footer>
+
   <script>
-    let total = 18500;
-    document.getElementById('exp-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const title = document.getElementById('item-title').value;
-      const price = parseInt(document.getElementById('item-price').value);
-      total += price;
-      document.getElementById('total-amount').innerText = total.toLocaleString() + '원';
-      const div = document.createElement('div');
-      div.className = 'p-3.5 flex justify-between items-center text-xs';
-      div.innerHTML = `<span class="font-medium text-slate-800">${title}</span><span class="font-bold text-red-500">-${price.toLocaleString()}원</span>`;
-      document.getElementById('exp-list').prepend(div);
-      document.getElementById('exp-form').reset();
-    });
+    const moods = [
+      { id: "heal", label: "지치고 위로가 필요할 때", icon: "fa-mug-saucer", color: "from-amber-500 to-orange-500", desc: "마음을 따뜻하게 보듬어주는 힐링 소설과 에세이" },
+      { id: "inspire", label: "새로운 영감이 필요할 때", icon: "fa-lightbulb", color: "from-blue-600 to-indigo-600", desc: "새로운 시각과 동기부여를 심어주는 통찰서" },
+      { id: "laugh", label: "가볍게 웃고 싶을 때", icon: "fa-face-laugh-beam", color: "from-emerald-500 to-teal-500", desc: "유쾌한 일상과 위트 넘치는 유머 에세이" },
+      { id: "focus", label: "깊이 몰입하고 싶을 때", icon: "fa-compass", color: "from-purple-600 to-pink-600", desc: "손에서 놓을 수 없는 탄탄한 서사의 문학" }
+    ];
+
+    const data = {
+      heal: [
+        { title: "불편한 편의점", author: "김호연", quote: "결국 삶은 관계였고 관계는 소통이었다. 행복은 멀리 있지 않다.", reason: "외롭고 지친 도시인들이 골목 작은 편의점에서 서로를 다정하게 치유하는 온기 어린 소설입니다." },
+        { title: "보노보노처럼 살다니 다행이야", author: "김신회", quote: "다른 사람이 되는 건 불가능하지만, 나다운 건 얼마든지 할 수 있잖아.", reason: "완벽하지 않아도 서툴러도 괜찮다고 말해주는 만화 보노보노 속 인생 철학 에세이." },
+        { title: "내가 확실히 아는 것들", author: "오프라 윈프리", quote: "당신이 감사를 선택할 때 삶은 언제나 풍요로움으로 화답합니다.", reason: "힘든 고난을 이겨내고 스스로 삶의 주인이 된 오프라 윈프리의 단단한 위로." }
+      ],
+      inspire: [
+        { title: "아주 작은 습관의 힘", author: "제임스 클리어", quote: "습관은 복리로 작용한다. 매일 1퍼센트씩 달라지는 것은 엄청난 차이를 만든다.", reason: "목표를 이루기 위해 의지력 대신 시스템과 환경을 설계하는 실천적 지혜를 줍니다." },
+        { title: "역행자", author: "자청", quote: "돈과 시간의 자유를 얻기 위해서는 인간의 본성을 거스르는 7단계를 밟아야 한다.", reason: "무기력한 일상에서 벗어나 스스로 삶의 주도권을 되찾게 하는 강력한 동기부여." },
+        { title: "생각에 관한 생각", author: "대니얼 카너먼", quote: "우리는 우리가 아는 것에 대해 과신하고, 무지에 대해 무지하다.", reason: "노벨경제학상 수상자가 밝혀낸 인간 뇌의 직관과 합리적 판단의 놀라운 메커니즘." }
+      ],
+      laugh: [
+        { title: "여행의 이유", author: "김영하", quote: "풀리지 않는 삶의 난제들과 맞서느라 피로할 때 우리는 여행을 떠난다.", reason: "김영하 작가 특유의 유쾌하면서도 깊이 있는 여행담과 위트 넘치는 문장들." },
+        { title: "아무튼, 망원동", author: "김민섭", quote: "골목이 살아있는 동네에 살면서 이웃의 정과 작은 행복을 배운다.", reason: "소소한 동네 골목 산책과 따스한 에피소드로 읽는 내내 미소를 머금게 합니다." },
+        { title: "일하는 마음", author: "제현주", quote: "일이 주는 고통과 기쁨 사이에서 나만의 균형을 찾아가는 법.", reason: "직장인이라면 누구나 공감할 위트와 애환이 녹아있는 유쾌한 직업 에세이." }
+      ],
+      focus: [
+        { title: "지구 끝의 온실", author: "김초엽", quote: "어떤 기억들은 먼지를 뒤집어쓰고도 온전한 빛을 품고 있다.", reason: "폐허가 된 멸망 이후의 지구를 구원한 온실 속 정원사들의 경이로운 SF 서사." },
+        { title: "달러구트 꿈 백화점", author: "이미예", quote: "잠든 시간 동안 당신이 주문한 꿈이 도착했습니다.", reason: "잠들어야만 입장할 수 있는 환상적인 상점에서 펼쳐지는 몰입도 높은 판타지." },
+        { title: "프로젝트 헤일메리", author: "앤디 위어", quote: "인류 멸망을 막기 위해 12광년을 날아온 과학자의 목숨 건 분투.", reason: "마션 작가의 정점! 압도적인 과학적 상상력과 흥미진진한 우주 모험 소설." }
+      ]
+    };
+
+    let curMood = "heal";
+
+    function renderTabs() {
+      const container = document.getElementById('mood-tabs');
+      container.innerHTML = moods.map(m => {
+        const isSel = m.id === curMood;
+        return `
+          <button onclick="setMood('${m.id}')" class="p-3.5 rounded-2xl border text-xs font-bold transition flex flex-col items-center justify-center gap-1.5 ${isSel ? 'bg-indigo-600 text-white border-indigo-600 shadow-md' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">
+            <i class="fa-solid ${m.icon} text-sm"></i>
+            <span>${m.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setMood(id) {
+      curMood = id;
+      renderTabs();
+      renderBooks();
+    }
+
+    function renderBooks() {
+      const moodObj = moods.find(m => m.id === curMood);
+      document.getElementById('curation-title').innerHTML = `<i class="fa-solid ${moodObj.icon} text-indigo-600"></i> <span>'${moodObj.label}' 맞춤 도서</span>`;
+
+      const list = data[curMood];
+      const container = document.getElementById('book-cards');
+      container.innerHTML = list.map((b, idx) => `
+        <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-xs flex flex-col sm:flex-row gap-4 items-start hover:border-indigo-300 transition">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-700 font-black flex items-center justify-center text-lg shrink-0">
+            0${idx+1}
+          </div>
+          <div class="space-y-2 flex-1">
+            <div class="flex items-center gap-2">
+              <h4 class="font-bold text-base text-slate-900">${b.title}</h4>
+              <span class="text-xs text-slate-400 font-medium">저자: ${b.author}</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed font-medium bg-slate-50 p-3 rounded-xl border border-slate-100 italic">
+              “${b.quote}”
+            </p>
+            <p class="text-xs text-indigo-900 leading-relaxed">
+              <strong>추천 이유:</strong> ${b.reason}
+            </p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    renderTabs();
+    renderBooks();
   </script>
 </body>
 </html>

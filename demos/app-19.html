@@ -3,40 +3,268 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>하루 영양제 체크기</title>
+  <title>클래식 테트리스 웹 게임</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css'); body { font-family: 'Pretendard', sans-serif; }</style>
 </head>
-<body class="bg-teal-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
-  <div class="max-w-md mx-auto px-5 py-10 w-full space-y-6">
-    <div class="text-center space-y-1">
-      <h1 class="text-2xl font-black text-teal-950">오늘의 영양제 챙김</h1>
-      <p class="text-xs text-teal-700">잊기 쉬운 영양제 복용을 하나씩 챙겨보세요.</p>
+<body class="bg-slate-950 text-white antialiased min-h-screen flex flex-col justify-between select-none">
+  <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-20">
+    <div class="max-w-md mx-auto px-5 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">🕹️</span>
+        <h1 class="text-base font-black text-amber-400">클래식 테트리스</h1>
+      </div>
+      <div class="flex items-center gap-3 text-xs">
+        <span>점수: <strong id="score" class="text-emerald-400 font-mono text-base">0</strong></span>
+        <span>레벨: <strong id="level" class="text-blue-400 font-mono">1</strong></span>
+      </div>
     </div>
-    <div class="bg-white p-5 rounded-2xl border border-teal-200 shadow-xs space-y-3" id="vit-box">
-      <label class="flex items-center gap-3 p-3 bg-slate-50 hover:bg-teal-50/50 rounded-xl cursor-pointer">
-        <input type="checkbox" class="w-4 h-4 rounded text-teal-600">
-        <div>
-          <h4 class="font-bold text-xs text-slate-900">[아침] 공복 유산균</h4>
-          <p class="text-[11px] text-slate-500">기상 직후 미온수 1컵과 함께 섭취</p>
+  </header>
+
+  <main class="max-w-md mx-auto px-4 py-4 w-full flex flex-col items-center gap-4">
+    <div class="flex gap-4 items-start">
+      <!-- 캔버스 게임판 (10x20) -->
+      <div class="p-2 bg-slate-900 rounded-2xl border-2 border-slate-700 shadow-2xl">
+        <canvas id="tetris" width="200" height="400" class="bg-slate-950 rounded-lg border border-slate-800"></canvas>
+      </div>
+
+      <!-- 정보 패널 -->
+      <div class="space-y-4 text-xs">
+        <div class="p-3 bg-slate-900 rounded-xl border border-slate-800 space-y-1">
+          <span class="text-slate-400 font-bold block text-[10px]">NEXT</span>
+          <canvas id="next" width="60" height="60" class="bg-slate-950 rounded"></canvas>
         </div>
-      </label>
-      <label class="flex items-center gap-3 p-3 bg-slate-50 hover:bg-teal-50/50 rounded-xl cursor-pointer">
-        <input type="checkbox" class="w-4 h-4 rounded text-teal-600">
-        <div>
-          <h4 class="font-bold text-xs text-slate-900">[점심] 종합비타민 & 루테인</h4>
-          <p class="text-[11px] text-slate-500">식후 활력 충전을 위해 섭취</p>
+
+        <div class="p-3 bg-slate-900 rounded-xl border border-slate-800 space-y-1 text-[11px] text-slate-400">
+          <p><strong class="text-white">◀ ▶</strong> 이동</p>
+          <p><strong class="text-white">▲</strong> 회전</p>
+          <p><strong class="text-white">▼</strong> 빠른 낙하</p>
+          <p><strong class="text-white">Space</strong> 즉시 하강</p>
         </div>
-      </label>
-      <label class="flex items-center gap-3 p-3 bg-slate-50 hover:bg-teal-50/50 rounded-xl cursor-pointer">
-        <input type="checkbox" class="w-4 h-4 rounded text-teal-600">
-        <div>
-          <h4 class="font-bold text-xs text-slate-900">[저녁] 오메가3 & 마그네슘</h4>
-          <p class="text-[11px] text-slate-500">편안한 숙면과 혈행 건강을 위해 섭취</p>
-        </div>
-      </label>
+
+        <button onclick="togglePause()" id="pause-btn" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl font-bold text-xs">
+          일시정지
+        </button>
+      </div>
     </div>
-  </div>
+
+    <!-- 모바일 온스크린 컨트롤러 버튼 -->
+    <div class="w-full max-w-xs grid grid-cols-3 gap-2 text-center text-xs pt-1">
+      <div></div>
+      <button onclick="playerRotate()" class="p-3 bg-slate-800 active:bg-blue-600 rounded-xl font-bold text-lg"><i class="fa-solid fa-rotate-right"></i></button>
+      <div></div>
+      <button onclick="playerMove(-1)" class="p-3 bg-slate-800 active:bg-blue-600 rounded-xl font-bold text-lg"><i class="fa-solid fa-arrow-left"></i></button>
+      <button onclick="playerDrop()" class="p-3 bg-slate-800 active:bg-blue-600 rounded-xl font-bold text-lg"><i class="fa-solid fa-arrow-down"></i></button>
+      <button onclick="playerMove(1)" class="p-3 bg-slate-800 active:bg-blue-600 rounded-xl font-bold text-lg"><i class="fa-solid fa-arrow-right"></i></button>
+      <div class="col-span-3">
+        <button onclick="hardDrop()" class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl">즉시 낙하 (하드 드롭)</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-slate-900 border-t border-slate-800 py-3 text-center text-[11px] text-slate-500">
+    HTML5 캔버스 풀 기능 구현 • 율하도서관 19번 예시
+  </footer>
+
+  <script>
+    const cvs = document.getElementById('tetris');
+    const ctx = cvs.getContext('2d');
+    ctx.scale(20, 20);
+
+    const nextCvs = document.getElementById('next');
+    const nextCtx = nextCvs.getContext('2d');
+    nextCtx.scale(15, 15);
+
+    function createPiece(type) {
+      if (type === 'T') return [[0,0,0],[1,1,1],[0,1,0]];
+      else if (type === 'O') return [[2,2],[2,2]];
+      else if (type === 'L') return [[0,3,0],[0,3,0],[0,3,3]];
+      else if (type === 'J') return [[0,4,0],[0,4,0],[4,4,0]];
+      else if (type === 'I') return [[0,5,0,0],[0,5,0,0],[0,5,0,0],[0,5,0,0]];
+      else if (type === 'S') return [[0,6,6],[6,6,0],[0,0,0]];
+      else if (type === 'Z') return [[7,7,0],[0,7,7],[0,0,0]];
+    }
+
+    const colors = [null, '#a855f7', '#eab308', '#f97316', '#3b82f6', '#06b6d4', '#22c55e', '#ef4444'];
+
+    const arena = createMatrix(10, 20);
+    const player = { pos: {x: 0, y: 0}, matrix: null, score: 0, level: 1 };
+    let nextType = 'T';
+    let isPaused = false;
+
+    function createMatrix(w, h) {
+      const m = [];
+      while (h--) m.push(new Array(w).fill(0));
+      return m;
+    }
+
+    function collide(arena, player) {
+      const [m, o] = [player.matrix, player.pos];
+      for (let y = 0; y < m.length; ++y) {
+        for (let x = 0; x < m[y].length; ++x) {
+          if (m[y][x] !== 0 && (arena[y + o.y] && arena[y + o.y][x + o.x]) !== 0) return true;
+        }
+      }
+      return false;
+    }
+
+    function merge(arena, player) {
+      player.matrix.forEach((row, y) => {
+        row.forEach((value, x) => {
+          if (value !== 0) arena[y + player.pos.y][x + player.pos.x] = value;
+        });
+      });
+    }
+
+    function rotate(matrix) {
+      for (let y = 0; y < matrix.length; ++y) {
+        for (let x = 0; x < y; ++x) {
+          [matrix[x][y], matrix[y][x]] = [matrix[y][x], matrix[x][y]];
+        }
+      }
+      matrix.forEach(row => row.reverse());
+    }
+
+    function arenaSweep() {
+      let rowCount = 1;
+      outer: for (let y = arena.length - 1; y > 0; --y) {
+        for (let x = 0; x < arena[y].length; ++x) {
+          if (arena[y][x] === 0) continue outer;
+        }
+        const row = arena.splice(y, 1)[0].fill(0);
+        arena.unshift(row);
+        ++y;
+        player.score += rowCount * 100;
+        rowCount *= 2;
+      }
+      player.level = Math.floor(player.score / 500) + 1;
+      document.getElementById('score').innerText = player.score;
+      document.getElementById('level').innerText = player.level;
+    }
+
+    function playerReset() {
+      const pieces = 'ILJOTSZ';
+      player.matrix = createPiece(nextType);
+      nextType = pieces[pieces.length * Math.random() | 0];
+      player.pos.y = 0;
+      player.pos.x = (arena[0].length / 2 | 0) - (player.matrix[0].length / 2 | 0);
+      drawNext();
+      if (collide(arena, player)) {
+        arena.forEach(row => row.fill(0));
+        alert('게임 오버! 최종 점수: ' + player.score);
+        player.score = 0;
+        player.level = 1;
+        document.getElementById('score').innerText = 0;
+        document.getElementById('level').innerText = 1;
+      }
+    }
+
+    function drawNext() {
+      nextCtx.fillStyle = '#020617';
+      nextCtx.fillRect(0, 0, 4, 4);
+      const m = createPiece(nextType);
+      m.forEach((row, y) => {
+        row.forEach((value, x) => {
+          if (value !== 0) {
+            nextCtx.fillStyle = colors[value];
+            nextCtx.fillRect(x + 0.5, y + 0.5, 0.9, 0.9);
+          }
+        });
+      });
+    }
+
+    function playerDrop() {
+      player.pos.y++;
+      if (collide(arena, player)) {
+        player.pos.y--;
+        merge(arena, player);
+        playerReset();
+        arenaSweep();
+      }
+      dropCounter = 0;
+    }
+
+    function hardDrop() {
+      while (!collide(arena, player)) {
+        player.pos.y++;
+      }
+      player.pos.y--;
+      merge(arena, player);
+      playerReset();
+      arenaSweep();
+      dropCounter = 0;
+    }
+
+    function playerMove(dir) {
+      player.pos.x += dir;
+      if (collide(arena, player)) player.pos.x -= dir;
+    }
+
+    function playerRotate() {
+      const pos = player.pos.x;
+      let offset = 1;
+      rotate(player.matrix);
+      while (collide(arena, player)) {
+        player.pos.x += offset;
+        offset = -(offset + (offset > 0 ? 1 : -1));
+        if (offset > player.matrix[0].length) {
+          rotate(player.matrix);
+          player.pos.x = pos;
+          return;
+        }
+      }
+    }
+
+    function draw() {
+      ctx.fillStyle = '#020617';
+      ctx.fillRect(0, 0, cvs.width, cvs.height);
+      drawMatrix(arena, {x: 0, y: 0});
+      drawMatrix(player.matrix, player.pos);
+    }
+
+    function drawMatrix(matrix, offset) {
+      matrix.forEach((row, y) => {
+        row.forEach((value, x) => {
+          if (value !== 0) {
+            ctx.fillStyle = colors[value];
+            ctx.fillRect(x + offset.x, y + offset.y, 0.95, 0.95);
+          }
+        });
+      });
+    }
+
+    let dropCounter = 0;
+    let dropInterval = 800;
+    let lastTime = 0;
+
+    function update(time = 0) {
+      if (!isPaused) {
+        const deltaTime = time - lastTime;
+        lastTime = time;
+        dropCounter += deltaTime;
+        dropInterval = Math.max(200, 800 - (player.level - 1) * 80);
+        if (dropCounter > dropInterval) playerDrop();
+        draw();
+      }
+      requestAnimationFrame(update);
+    }
+
+    function togglePause() {
+      isPaused = !isPaused;
+      document.getElementById('pause-btn').innerText = isPaused ? '계속하기' : '일시정지';
+    }
+
+    document.addEventListener('keydown', event => {
+      if (event.keyCode === 37) playerMove(-1);
+      else if (event.keyCode === 39) playerMove(1);
+      else if (event.keyCode === 40) playerDrop();
+      else if (event.keyCode === 38) playerRotate();
+      else if (event.keyCode === 32) hardDrop();
+    });
+
+    playerReset();
+    update();
+  </script>
 </body>
 </html>
