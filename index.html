@@ -143,7 +143,6 @@
         <button id="nav-gallery" onclick="switchNav('gallery')" class="nav-pill-idle px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 shrink-0 cursor-pointer border border-blue-200/70 bg-white">
           <i class="fa-solid fa-layer-group text-[11px] text-blue-600"></i>
           <span>수강생 작품 갤러리</span>
-          <span id="badge-count" class="ml-0.5 px-2 py-0.5 bg-blue-50 text-blue-700 rounded-full text-[10px] font-extrabold">2</span>
         </button>
       </div>
     </nav>
@@ -1470,12 +1469,6 @@
             : 'nav-pill-idle px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 shrink-0 cursor-pointer border border-blue-200/70 bg-white';
           const icon = btn.querySelector('i');
           if (icon) icon.className = active ? 'fa-solid fa-layer-group text-[11px] text-sky-200' : 'fa-solid fa-layer-group text-[11px] text-blue-600';
-          const badge = document.getElementById('badge-count');
-          if (badge) {
-            badge.className = active
-              ? 'ml-0.5 px-2 py-0.5 bg-white/20 text-white rounded-full text-[10px] font-extrabold'
-              : 'ml-0.5 px-2 py-0.5 bg-blue-50 text-blue-700 rounded-full text-[10px] font-extrabold';
-          }
         } else {
           btn.className = active
             ? 'nav-pill-active px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 shrink-0 cursor-pointer'
@@ -1949,7 +1942,6 @@
 
     function renderGallery() {
       const grid = document.getElementById('gallery-grid');
-      const badgeCount = document.getElementById('badge-count');
       const liveStudentCount = document.getElementById('live-student-count');
       const countAll = document.getElementById('count-all');
       const countStudents = document.getElementById('count-students');
@@ -1958,7 +1950,6 @@
       const studentWorks = galleryData.filter(isStudentWork);
       const demoWorks = galleryData.filter(item => !isStudentWork(item));
 
-      if (badgeCount) badgeCount.innerText = `현장 ${studentWorks.length}명 / 총 ${galleryData.length}`;
       if (liveStudentCount) liveStudentCount.innerText = studentWorks.length;
       if (countAll) countAll.innerText = galleryData.length;
       if (countStudents) countStudents.innerText = studentWorks.length;
