@@ -2673,8 +2673,8 @@
 
       setPreviewViewport('desktop');
       renderPreviewQr(item);
-      // 넓은 화면에서는 미리보기 시 우측 하단 QR 카드를 바로 표시, 모바일에서는 버튼으로 토글
-      togglePreviewQr(window.innerWidth >= 768);
+      // 상단 [QR 코드] 버튼을 눌렀을 때만 QR 카드 표시
+      togglePreviewQr(false);
 
       const spinner = document.getElementById('preview-loading-spinner');
       const iframe = document.getElementById('preview-iframe');
