@@ -1590,10 +1590,11 @@
         const source = item.source || '';
         const safeUrl = String(item.url || '');
         const domainText = getShortDomain(safeUrl);
-        const canAutoEmbed = canAutoPreviewUrl(safeUrl);
+        const previewState = getPreviewState(safeUrl);
 
-        const previewBox = canAutoEmbed
-          ? `
+        let previewBox = '';
+        if (previewState === 'ok') {
+          previewBox = `
             <div onclick="openPreviewByIdx(${idx})" class="group/preview relative w-full aspect-[16/10] bg-slate-100 overflow-hidden cursor-pointer border-b border-slate-100" title="클릭하여 크게 미리보기">
               <!-- 미니 브라우저 상단 바 -->
               <div class="relative z-10 h-5 px-2.5 bg-slate-100/95 border-b border-slate-200/80 flex items-center justify-between text-[9px] text-slate-400">
@@ -1607,10 +1608,10 @@
               <!-- 축소 라이브 아이프레임 (지연 로딩) -->
               <div class="relative w-full h-[calc(100%-1.25rem)] bg-white overflow-hidden">
                 <div class="preview-placeholder absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-slate-50 text-slate-400">
-                  <i class="fa-solid fa-globe text-lg text-slate-300"></i>
-                  <span class="text-[10px] font-medium">미리보기 로딩 중...</span>
+                  <i class="fa-solid fa-circle-notch fa-spin text-base text-blue-400"></i>
+                  <span class="text-[10px] font-medium">미리보기 불러오는 중...</span>
                 </div>
-                <iframe data-preview-src="${escapeGalleryHtml(safeUrl)}" tabindex="-1" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin" class="lazy-preview-frame pointer-events-none w-[400%] h-[400%] origin-top-left scale-[0.25] border-0 bg-white opacity-0 transition-opacity duration-300"></iframe>
+                <iframe data-preview-src="${escapeGalleryHtml(safeUrl)}" tabindex="-1" scrolling="no" sandbox="allow-scripts allow-same-origin allow-forms" class="lazy-preview-frame pointer-events-none w-[400%] h-[400%] origin-top-left scale-[0.25] border-0 bg-white opacity-0 transition-opacity duration-300"></iframe>
               </div>
               <!-- 호버 오버레이 -->
               <div class="absolute inset-0 top-5 bg-slate-900/0 group-hover/preview:bg-slate-900/40 transition-all duration-200 flex items-center justify-center z-20">
@@ -1620,16 +1621,38 @@
                 </span>
               </div>
             </div>
-          `
-          : `
-            <div onclick="openPreviewByIdx(${idx})" class="group/preview relative w-full aspect-[16/10] bg-gradient-to-br from-slate-100 to-blue-50/70 overflow-hidden cursor-pointer border-b border-slate-100 flex flex-col items-center justify-center p-4 text-center">
-              <div class="w-10 h-10 rounded-xl bg-white shadow-xs border border-slate-200/80 flex items-center justify-center text-blue-600 mb-2 group-hover/preview:scale-110 transition-transform">
-                <i class="fa-solid ${safeUrl.includes('app-24') ? 'fa-hand-sparkles' : 'fa-window-maximize'} text-base"></i>
+          `;
+        } else if (previewState === 'private_netlify') {
+          previewBox = `
+            <div onclick="openPreviewByIdx(${idx})" class="group/preview relative w-full aspect-[16/10] bg-gradient-to-br from-amber-50 to-orange-50/70 overflow-hidden cursor-pointer border-b border-amber-100 flex flex-col items-center justify-center p-4 text-center" title="클릭하여 미리보기 다시 시도">
+              <div class="w-10 h-10 rounded-xl bg-white shadow-xs border border-amber-200 flex items-center justify-center text-amber-600 mb-2">
+                <i class="fa-solid fa-lock text-base"></i>
               </div>
-              <p class="text-xs font-bold text-slate-700">${safeUrl.includes('app-24') ? '웹캠 인터랙티브 웹앱' : '클릭하여 미리보기 / 실행'}</p>
-              <p class="text-[10px] font-mono text-slate-400 truncate max-w-full mt-0.5">${escapeGalleryHtml(domainText)}</p>
+              <p class="text-xs font-extrabold text-amber-900">Netlify 비공개 잠금 (401)</p>
+              <p class="text-[10px] text-amber-700 mt-0.5 leading-snug">소유자가 Public(공개) 설정 시<br>미리보기가 자동으로 표시됩니다</p>
             </div>
           `;
+        } else if (previewState === 'google_edit') {
+          previewBox = `
+            <div onclick="openPreviewByIdx(${idx})" class="group/preview relative w-full aspect-[16/10] bg-gradient-to-br from-slate-100 to-indigo-50/70 overflow-hidden cursor-pointer border-b border-slate-200/80 flex flex-col items-center justify-center p-4 text-center" title="구글 사이트 편집 링크">
+              <div class="w-10 h-10 rounded-xl bg-white shadow-xs border border-slate-200 flex items-center justify-center text-indigo-500 mb-2">
+                <i class="fa-solid fa-file-pen text-base"></i>
+              </div>
+              <p class="text-xs font-extrabold text-slate-800">구글 사이트 편집 링크</p>
+              <p class="text-[10px] text-slate-500 mt-0.5 leading-snug">보안 정책상 미리보기가 차단됩니다<br>새 창 또는 게시 주소로 확인하세요</p>
+            </div>
+          `;
+        } else {
+          previewBox = `
+            <div onclick="openPreviewByIdx(${idx})" class="group/preview relative w-full aspect-[16/10] bg-gradient-to-br from-indigo-50 to-purple-50/80 overflow-hidden cursor-pointer border-b border-slate-100 flex flex-col items-center justify-center p-4 text-center">
+              <div class="w-10 h-10 rounded-xl bg-white shadow-xs border border-indigo-200/80 flex items-center justify-center text-indigo-600 mb-2 group-hover/preview:scale-110 transition-transform">
+                <i class="fa-solid ${previewState === 'webcam' ? 'fa-hand-sparkles' : 'fa-window-maximize'} text-base"></i>
+              </div>
+              <p class="text-xs font-extrabold text-slate-800">${previewState === 'webcam' ? '웹캠 손인식 AI 화폭' : '클릭하여 미리보기 / 실행'}</p>
+              <p class="text-[10px] text-slate-500 mt-0.5">클릭하면 큰 화면에서 바로 실행됩니다</p>
+            </div>
+          `;
+        }
 
         return `
           <div class="${cardBorder} rounded-2xl overflow-hidden flex flex-col justify-between hover:border-blue-500 hover:shadow-md transition-all duration-200">
@@ -1890,12 +1913,19 @@
       }
     }
 
-    function canAutoPreviewUrl(url) {
-      if (!url) return false;
+    const PRIVATE_NETLIFY_HOSTS = [
+      'incomparable-pegasus-e4e152.netlify.app',
+      'cerulean-nougat-bd57fb.netlify.app',
+      'stunning-palmier-cbc24c.netlify.app'
+    ];
+
+    function getPreviewState(url) {
+      if (!url) return 'other';
       const lower = String(url).toLowerCase();
-      if (lower.includes('sites.google.com') && lower.includes('/edit')) return false;
-      if (lower.includes('demos/app-24.html')) return false;
-      return /^https?:\/\//i.test(lower);
+      if (lower.includes('sites.google.com') && lower.includes('/edit')) return 'google_edit';
+      if (PRIVATE_NETLIFY_HOSTS.some(host => lower.includes(host))) return 'private_netlify';
+      if (lower.includes('demos/app-24.html')) return 'webcam';
+      return /^https?:\/\//i.test(lower) ? 'ok' : 'other';
     }
 
     function initPreviewObserver() {
@@ -1906,15 +1936,18 @@
       const frames = document.querySelectorAll('iframe.lazy-preview-frame');
       if (!frames.length) return;
 
+      const revealFrame = (iframe) => {
+        iframe.classList.remove('opacity-0');
+        const placeholder = iframe.parentElement ? iframe.parentElement.querySelector('.preview-placeholder') : null;
+        if (placeholder) placeholder.classList.add('hidden');
+      };
+
       const loadFrame = (iframe) => {
         const src = iframe.getAttribute('data-preview-src');
         if (!src || iframe.getAttribute('src')) return;
-        iframe.onload = () => {
-          iframe.classList.remove('opacity-0');
-          const placeholder = iframe.parentElement ? iframe.parentElement.querySelector('.preview-placeholder') : null;
-          if (placeholder) placeholder.classList.add('hidden');
-        };
+        iframe.onload = () => revealFrame(iframe);
         iframe.src = src;
+        setTimeout(() => revealFrame(iframe), 3500);
       };
 
       if ('IntersectionObserver' in window) {
@@ -1925,7 +1958,7 @@
               obs.unobserve(entry.target);
             }
           });
-        }, { rootMargin: '180px 0px' });
+        }, { rootMargin: '240px 0px' });
         frames.forEach((f) => previewObserver.observe(f));
       } else {
         frames.forEach(loadFrame);
