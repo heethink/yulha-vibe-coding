@@ -1102,6 +1102,66 @@
     </div>
   </div>
 
+  <!-- 웹사이트 실시간 미리보기 모달 -->
+  <div id="preview-modal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 flex items-center justify-center p-2 sm:p-5">
+    <div class="bg-white rounded-2xl w-full max-w-6xl h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+      <!-- 상단 툴바 -->
+      <div class="px-4 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="hidden sm:flex items-center gap-1.5 mr-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          </div>
+          <span id="preview-author-badge" class="px-2 py-0.5 bg-blue-600 text-white rounded text-[11px] font-bold shrink-0"></span>
+          <h4 id="preview-modal-title" class="font-bold text-sm truncate">웹사이트 미리보기</h4>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- 데스크톱 / 모바일 화면 전환 -->
+          <div class="flex items-center bg-slate-800 p-0.5 rounded-lg border border-slate-700 text-xs">
+            <button id="preview-mode-desktop" onclick="setPreviewViewport('desktop')" class="px-2.5 py-1 rounded-md bg-blue-600 text-white font-bold transition flex items-center gap-1" title="PC 화면으로 보기">
+              <i class="fa-solid fa-desktop text-[11px]"></i>
+              <span class="hidden sm:inline">PC</span>
+            </button>
+            <button id="preview-mode-mobile" onclick="setPreviewViewport('mobile')" class="px-2.5 py-1 rounded-md text-slate-300 hover:text-white font-medium transition flex items-center gap-1" title="스마트폰 화면으로 보기">
+              <i class="fa-solid fa-mobile-screen text-[11px]"></i>
+              <span class="hidden sm:inline">모바일</span>
+            </button>
+          </div>
+
+          <button onclick="reloadPreviewIframe()" class="p-2 px-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs transition" title="새로고침">
+            <i class="fa-solid fa-rotate-right"></i>
+          </button>
+          <a id="preview-external-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg text-xs transition flex items-center gap-1.5">
+            <span>새 창 열기</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+          <button onclick="closePreviewModal()" class="p-2 px-2.5 bg-slate-800 hover:bg-rose-600 text-white rounded-lg text-xs font-bold transition" title="닫기 (ESC)">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- URL 표시 바 -->
+      <div class="px-4 py-1.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between gap-2 text-[11px] text-slate-500 shrink-0">
+        <span id="preview-url-text" class="font-mono truncate"></span>
+        <span class="hidden md:inline text-slate-400 shrink-0">화면이 보이지 않거나 로그인이 뜨면 우측 상단 [새 창 열기]를 이용하세요.</span>
+      </div>
+
+      <!-- 미리보기 아이프레임 영역 -->
+      <div class="relative flex-1 bg-slate-200/80 flex items-center justify-center overflow-auto p-0 sm:p-3">
+        <div id="preview-loading-spinner" class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-100/90 z-10 pointer-events-none">
+          <i class="fa-solid fa-circle-notch fa-spin text-2xl text-blue-600"></i>
+          <p class="text-xs font-bold text-slate-600">웹사이트 미리보기를 불러오는 중...</p>
+        </div>
+        <div id="preview-frame-shell" class="w-full h-full bg-white shadow-lg overflow-hidden transition-all duration-300">
+          <iframe id="preview-iframe" src="about:blank" class="w-full h-full border-0 bg-white" allow="camera; microphone; autoplay; fullscreen"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 푸터 -->
   <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-400 mt-auto">
     <p>© 2026 바이브 코딩으로 만드는 나만의 웹,앱 • 율하도서관 특강 클래스 허브</p>
@@ -1193,6 +1253,7 @@
       mainTabMaterials.className = "py-3 px-5 hover:text-slate-800 transition-all flex items-center gap-2";
       secGallery.classList.remove('hidden');
       secMaterials.classList.add('hidden');
+      initPreviewObserver();
     });
 
     // 차시별 서브 탭 전환 처리 (1차시, 2차시, 3차시, 활용사이트 4개 탭)
@@ -1445,6 +1506,9 @@
 
     let galleryData = [...initialApps];
     let currentFilter = 'all';
+    let currentFilteredList = [];
+    let previewObserver = null;
+    let currentPreviewUrl = '';
 
     function setGalleryFilter(filter) {
       currentFilter = filter;
@@ -1492,6 +1556,7 @@
       } else if (currentFilter === 'demos') {
         filteredList = demoWorks;
       }
+      currentFilteredList = filteredList;
 
       if (filteredList.length === 0) {
         grid.innerHTML = `
@@ -1511,15 +1576,11 @@
         const authorBadge = isStudent
           ? `<span class="px-2.5 py-1 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg text-xs font-black flex items-center gap-1 shadow-2xs">
                <i class="fa-solid fa-award text-[10px] text-yellow-300"></i>
-               ${item.author} (수강생)
+               ${escapeGalleryHtml(item.author)} (수강생)
              </span>`
           : `<span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-[11px] font-bold">
-               ${item.author}
+               ${escapeGalleryHtml(item.author)}
              </span>`;
-
-        const btnClass = isStudent
-          ? 'flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-black text-xs rounded-xl transition-all duration-200 hover:shadow-md transform hover:-translate-y-0.5 text-center flex items-center justify-center gap-1.5'
-          : 'flex-1 py-2 bg-slate-900 hover:bg-blue-600 text-white font-bold text-xs rounded-xl transition-all duration-200 hover:shadow-md transform hover:-translate-y-0.5 text-center flex items-center justify-center gap-1.5';
 
         const tagBadge = isStudent
           ? `<span class="px-2 py-0.5 bg-blue-50 text-blue-700 text-[10px] font-extrabold rounded-md border border-blue-100">현장 출품작</span>`
@@ -1527,36 +1588,87 @@
 
         const docId = item.id || '';
         const source = item.source || '';
+        const safeUrl = String(item.url || '');
+        const domainText = getShortDomain(safeUrl);
+        const canAutoEmbed = canAutoPreviewUrl(safeUrl);
+
+        const previewBox = canAutoEmbed
+          ? `
+            <div onclick="openPreviewByIdx(${idx})" class="group/preview relative w-full aspect-[16/10] bg-slate-100 overflow-hidden cursor-pointer border-b border-slate-100" title="클릭하여 크게 미리보기">
+              <!-- 미니 브라우저 상단 바 -->
+              <div class="relative z-10 h-5 px-2.5 bg-slate-100/95 border-b border-slate-200/80 flex items-center justify-between text-[9px] text-slate-400">
+                <div class="flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-rose-300"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+                </div>
+                <span class="font-mono truncate max-w-[75%]">${escapeGalleryHtml(domainText)}</span>
+              </div>
+              <!-- 축소 라이브 아이프레임 (지연 로딩) -->
+              <div class="relative w-full h-[calc(100%-1.25rem)] bg-white overflow-hidden">
+                <div class="preview-placeholder absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-slate-50 text-slate-400">
+                  <i class="fa-solid fa-globe text-lg text-slate-300"></i>
+                  <span class="text-[10px] font-medium">미리보기 로딩 중...</span>
+                </div>
+                <iframe data-preview-src="${escapeGalleryHtml(safeUrl)}" tabindex="-1" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin" class="lazy-preview-frame pointer-events-none w-[400%] h-[400%] origin-top-left scale-[0.25] border-0 bg-white opacity-0 transition-opacity duration-300"></iframe>
+              </div>
+              <!-- 호버 오버레이 -->
+              <div class="absolute inset-0 top-5 bg-slate-900/0 group-hover/preview:bg-slate-900/40 transition-all duration-200 flex items-center justify-center z-20">
+                <span class="opacity-0 group-hover/preview:opacity-100 transform translate-y-1 group-hover/preview:translate-y-0 transition-all duration-200 px-3.5 py-1.5 bg-white text-slate-900 rounded-full text-xs font-extrabold shadow-lg flex items-center gap-1.5">
+                  <i class="fa-solid fa-expand text-blue-600 text-[11px]"></i>
+                  <span>크게 미리보기</span>
+                </span>
+              </div>
+            </div>
+          `
+          : `
+            <div onclick="openPreviewByIdx(${idx})" class="group/preview relative w-full aspect-[16/10] bg-gradient-to-br from-slate-100 to-blue-50/70 overflow-hidden cursor-pointer border-b border-slate-100 flex flex-col items-center justify-center p-4 text-center">
+              <div class="w-10 h-10 rounded-xl bg-white shadow-xs border border-slate-200/80 flex items-center justify-center text-blue-600 mb-2 group-hover/preview:scale-110 transition-transform">
+                <i class="fa-solid ${safeUrl.includes('app-24') ? 'fa-hand-sparkles' : 'fa-window-maximize'} text-base"></i>
+              </div>
+              <p class="text-xs font-bold text-slate-700">${safeUrl.includes('app-24') ? '웹캠 인터랙티브 웹앱' : '클릭하여 미리보기 / 실행'}</p>
+              <p class="text-[10px] font-mono text-slate-400 truncate max-w-full mt-0.5">${escapeGalleryHtml(domainText)}</p>
+            </div>
+          `;
 
         return `
-          <div class="${cardBorder} p-5 rounded-2xl flex flex-col justify-between hover:border-blue-500 transition-all duration-200">
+          <div class="${cardBorder} rounded-2xl overflow-hidden flex flex-col justify-between hover:border-blue-500 hover:shadow-md transition-all duration-200">
             <div>
-              <div class="flex justify-between items-start gap-2 mb-2.5">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  ${authorBadge}
-                  ${tagBadge}
+              ${previewBox}
+              <div class="p-4 pb-2">
+                <div class="flex justify-between items-start gap-2 mb-2">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    ${authorBadge}
+                    ${tagBadge}
+                  </div>
+                  <button onclick="likeApp(${idx}, '${docId}', '${source}')" class="text-slate-400 hover:text-red-500 transition text-xs flex items-center gap-1 shrink-0 p-1">
+                    <i class="fa-solid fa-heart ${item.likes > 0 ? 'text-red-500' : ''}"></i>
+                    <span class="font-bold text-slate-700">${item.likes || 0}</span>
+                  </button>
                 </div>
-                <button onclick="likeApp(${idx}, '${docId}', '${source}')" class="text-slate-400 hover:text-red-500 transition text-xs flex items-center gap-1 shrink-0 p-1">
-                  <i class="fa-solid fa-heart ${item.likes > 0 ? 'text-red-500' : ''}"></i>
-                  <span class="font-bold text-slate-700">${item.likes || 0}</span>
-                </button>
+                <h4 class="font-bold text-slate-900 text-sm leading-snug line-clamp-1 mt-1">${escapeGalleryHtml(item.title)}</h4>
+                <p class="text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed">${escapeGalleryHtml(item.desc)}</p>
               </div>
-              <h4 class="font-bold text-slate-900 text-sm leading-snug line-clamp-1 mt-1">${item.title}</h4>
-              <p class="text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed">${item.desc}</p>
             </div>
 
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2">
-              <a href="${item.url}" target="_blank" class="${btnClass}">
-                <span>웹앱 실행</span>
+            <div class="px-4 pb-4 pt-3 mt-2 border-t border-slate-100 flex items-center gap-1.5">
+              <button onclick="openPreviewByIdx(${idx})" class="flex-1 py-2 ${isStudent ? 'bg-blue-600 hover:bg-blue-700 text-white font-black' : 'bg-slate-900 hover:bg-blue-600 text-white font-bold'} text-xs rounded-xl transition-all duration-200 hover:shadow-md flex items-center justify-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-eye text-[11px]"></i>
+                <span>미리보기</span>
+              </button>
+              <a href="${escapeGalleryHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="py-2 px-3 bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 font-bold text-xs rounded-xl transition flex items-center justify-center gap-1" title="새 탭에서 전체 화면 열기">
+                <span>새 창</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
-              <button onclick="openQrModal('${item.title}', '${item.url}')" class="p-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs transition" title="스마트폰 QR 보기">
+              <button onclick="openQrByIdx(${idx})" class="p-2 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs transition cursor-pointer" title="스마트폰 QR 보기">
                 <i class="fa-solid fa-qrcode"></i>
               </button>
             </div>
           </div>
         `;
       }).join('');
+
+      initPreviewObserver();
     }
 
     // 실시간 리스너 구독 (Realtime Database & Firestore 양방향 지원)
@@ -1757,6 +1869,149 @@
 
     document.getElementById('qr-modal').addEventListener('click', (e) => {
       if (e.target.id === 'qr-modal') closeQrModal();
+    });
+
+    // 웹사이트 실시간 미리보기 유틸 및 모달 제어
+    function escapeGalleryHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getShortDomain(url) {
+      try {
+        const u = new URL(url);
+        return u.hostname + (u.pathname && u.pathname !== '/' ? u.pathname : '');
+      } catch (e) {
+        return url || '';
+      }
+    }
+
+    function canAutoPreviewUrl(url) {
+      if (!url) return false;
+      const lower = String(url).toLowerCase();
+      if (lower.includes('sites.google.com') && lower.includes('/edit')) return false;
+      if (lower.includes('demos/app-24.html')) return false;
+      return /^https?:\/\//i.test(lower);
+    }
+
+    function initPreviewObserver() {
+      if (previewObserver) {
+        previewObserver.disconnect();
+      }
+      if (secGallery && secGallery.classList.contains('hidden')) return;
+      const frames = document.querySelectorAll('iframe.lazy-preview-frame');
+      if (!frames.length) return;
+
+      const loadFrame = (iframe) => {
+        const src = iframe.getAttribute('data-preview-src');
+        if (!src || iframe.getAttribute('src')) return;
+        iframe.onload = () => {
+          iframe.classList.remove('opacity-0');
+          const placeholder = iframe.parentElement ? iframe.parentElement.querySelector('.preview-placeholder') : null;
+          if (placeholder) placeholder.classList.add('hidden');
+        };
+        iframe.src = src;
+      };
+
+      if ('IntersectionObserver' in window) {
+        previewObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              loadFrame(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '180px 0px' });
+        frames.forEach((f) => previewObserver.observe(f));
+      } else {
+        frames.forEach(loadFrame);
+      }
+    }
+
+    function openPreviewByIdx(idx) {
+      const item = currentFilteredList[idx];
+      if (!item) return;
+      openPreviewModal(item);
+    }
+
+    function openQrByIdx(idx) {
+      const item = currentFilteredList[idx];
+      if (!item) return;
+      openQrModal(item.title, item.url);
+    }
+
+    function openPreviewModal(item) {
+      currentPreviewUrl = item.url || '';
+      document.getElementById('preview-author-badge').innerText = item.author || '작품';
+      document.getElementById('preview-modal-title').innerText = item.title || '웹사이트 미리보기';
+      document.getElementById('preview-url-text').innerText = currentPreviewUrl;
+      document.getElementById('preview-external-link').href = currentPreviewUrl;
+
+      setPreviewViewport('desktop');
+
+      const spinner = document.getElementById('preview-loading-spinner');
+      const iframe = document.getElementById('preview-iframe');
+      spinner.classList.remove('hidden');
+      iframe.onload = () => {
+        spinner.classList.add('hidden');
+      };
+      iframe.src = currentPreviewUrl;
+
+      document.getElementById('preview-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function setPreviewViewport(mode) {
+      const shell = document.getElementById('preview-frame-shell');
+      const btnDesktop = document.getElementById('preview-mode-desktop');
+      const btnMobile = document.getElementById('preview-mode-mobile');
+      if (mode === 'mobile') {
+        shell.className = 'w-[390px] max-w-full h-full max-h-[780px] bg-white rounded-3xl border-[6px] border-slate-800 shadow-2xl overflow-hidden transition-all duration-300';
+        btnMobile.className = 'px-2.5 py-1 rounded-md bg-blue-600 text-white font-bold transition flex items-center gap-1';
+        btnDesktop.className = 'px-2.5 py-1 rounded-md text-slate-300 hover:text-white font-medium transition flex items-center gap-1';
+      } else {
+        shell.className = 'w-full h-full bg-white sm:rounded-xl shadow-lg overflow-hidden transition-all duration-300';
+        btnDesktop.className = 'px-2.5 py-1 rounded-md bg-blue-600 text-white font-bold transition flex items-center gap-1';
+        btnMobile.className = 'px-2.5 py-1 rounded-md text-slate-300 hover:text-white font-medium transition flex items-center gap-1';
+      }
+    }
+
+    function reloadPreviewIframe() {
+      if (!currentPreviewUrl) return;
+      const spinner = document.getElementById('preview-loading-spinner');
+      const iframe = document.getElementById('preview-iframe');
+      spinner.classList.remove('hidden');
+      iframe.src = 'about:blank';
+      setTimeout(() => {
+        iframe.src = currentPreviewUrl;
+      }, 60);
+    }
+
+    function closePreviewModal() {
+      const modal = document.getElementById('preview-modal');
+      const iframe = document.getElementById('preview-iframe');
+      modal.classList.add('hidden');
+      iframe.src = 'about:blank';
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.getElementById('preview-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'preview-modal') closePreviewModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!document.getElementById('preview-modal').classList.contains('hidden')) {
+          closePreviewModal();
+        }
+        if (!document.getElementById('qr-modal').classList.contains('hidden')) {
+          closeQrModal();
+        }
+      }
     });
 
     // 초기 실행
