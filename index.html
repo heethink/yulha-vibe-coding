@@ -1110,13 +1110,13 @@
     <!-- ================= [TAB 2: 수강생 작품 갤러리] ================= -->
     <section id="section-gallery" class="hidden space-y-6">
 
-      <!-- 작품 등록 폼 (접기/펼치기 지원) -->
+      <!-- 작품 등록 폼 (접기/펼치기 지원 · URL & HTML 파일 첨부 · 빈칸 허용) -->
       <div class="section-card rounded-3xl p-6 sm:p-7">
         <div class="flex items-center justify-between gap-3">
           <div>
             <span class="text-[11px] font-extrabold text-blue-600 uppercase tracking-wider">Submit Your App</span>
             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">내 작품 등록하기</h2>
-            <p class="text-[13px] text-slate-500 mt-0.5">배포한 웹앱 주소를 등록하면 실시간 갤러리에 즉시 공개되어 모두가 미리보고 체험할 수 있습니다.</p>
+            <p class="text-[13px] text-slate-500 mt-0.5">배포한 URL 주소 또는 HTML 파일을 첨부해 등록할 수 있습니다. (일부 항목이 비어 있어도 등록 가능합니다)</p>
           </div>
           <button type="button" onclick="toggleSubmitForm()" id="toggle-submit-form-btn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1.5 shrink-0 cursor-pointer">
             <i class="fa-solid fa-chevron-up text-[10px]" id="toggle-submit-icon"></i>
@@ -1124,29 +1124,43 @@
           </button>
         </div>
 
-        <form id="submission-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5 pt-5 border-t border-slate-100">
+        <form id="submission-form" novalidate class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5 pt-5 border-t border-slate-100">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">제작자 성명 (또는 닉네임)</label>
-            <input type="text" id="author-name" required placeholder="예: 홍길동" class="w-full px-4 py-2.5 bg-slate-50 focus:bg-white text-[13px] rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition">
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">제작자 성명 (또는 닉네임) <span class="font-normal text-slate-400">선택</span></label>
+            <input type="text" id="author-name" placeholder="예: 홍길동 (비워두면 '익명')" class="w-full px-4 py-2.5 bg-slate-50 focus:bg-white text-[13px] rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition">
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">웹앱 명칭</label>
-            <input type="text" id="app-title" required placeholder="예: 나의 맞춤 포켓몬 테스트" class="w-full px-4 py-2.5 bg-slate-50 focus:bg-white text-[13px] rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition">
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">웹앱 명칭 <span class="font-normal text-slate-400">선택</span></label>
+            <input type="text" id="app-title" placeholder="예: 나의 맞춤 포켓몬 테스트" class="w-full px-4 py-2.5 bg-slate-50 focus:bg-white text-[13px] rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition">
           </div>
 
           <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">배포된 URL 링크 주소</label>
-            <input type="url" id="app-url" required placeholder="https://..." class="w-full px-4 py-2.5 bg-slate-50 focus:bg-white text-[13px] rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition">
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">배포된 URL 링크 주소 <span class="font-normal text-slate-400">선택 · URL 또는 아래 HTML 파일 중 편한 방식 사용</span></label>
+            <input type="text" id="app-url" placeholder="https://... (비워두어도 됩니다)" class="w-full px-4 py-2.5 bg-slate-50 focus:bg-white text-[13px] rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition">
           </div>
 
           <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">작품 한 줄 소개</label>
-            <input type="text" id="app-desc" required placeholder="앱의 주요 기능 및 소개를 간단히 입력하세요." class="w-full px-4 py-2.5 bg-slate-50 focus:bg-white text-[13px] rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition">
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">HTML 파일 직접 첨부 <span class="font-normal text-slate-400">선택 · .html 파일 업로드 시 별도 배포 없이 바로 미리보기 가능 (4MB 이하)</span></label>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 p-3 bg-slate-50 rounded-xl border border-dashed border-slate-300 hover:border-blue-400 transition">
+              <input type="file" id="app-html-file" accept=".html,.htm,text/html" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer">
+              <div id="html-file-badge" class="hidden items-center gap-2 px-3 py-1.5 bg-blue-50 border border-blue-200 text-blue-800 rounded-lg text-xs font-bold shrink-0">
+                <i class="fa-solid fa-file-code text-blue-600"></i>
+                <span id="html-file-name" class="max-w-[160px] truncate"></span>
+                <button type="button" onclick="clearSubmitHtmlFile()" class="text-rose-500 hover:text-rose-700 ml-1 cursor-pointer" title="첨부 제거">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">작품 한 줄 소개 <span class="font-normal text-slate-400">선택</span></label>
+            <input type="text" id="app-desc" placeholder="앱의 주요 기능 및 소개를 간단히 입력하세요. (비워두어도 됩니다)" class="w-full px-4 py-2.5 bg-slate-50 focus:bg-white text-[13px] rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition">
           </div>
 
           <div class="sm:col-span-2 pt-1">
-            <button type="submit" class="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold rounded-xl text-sm shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <button id="submit-app-btn" type="submit" class="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 disabled:opacity-60 text-white font-bold rounded-xl text-sm shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
               <i class="fa-solid fa-paper-plane text-xs"></i>
               <span>실시간 갤러리에 작품 등록하기</span>
             </button>
@@ -1159,7 +1173,7 @@
         <!-- 갤러리 헤더 & 실시간 카운터 & 필터 바 -->
         <div class="bg-white border border-slate-200/90 p-5 sm:p-6 rounded-3xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
           <div>
-            <div class="flex items-center gap-2.5">
+            <div class="flex items-center gap-2.5 flex-wrap">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/10 text-emerald-700 border border-emerald-200">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                 LIVE SHOWCASE
@@ -1168,19 +1182,25 @@
                 현장 출품작 <span id="live-student-count" class="text-blue-600">0</span>작품 등록
               </h3>
             </div>
-            <p class="text-[13px] text-slate-500 mt-1">수강생이 직접 제작·배포한 웹사이트입니다. 카드를 눌러 PC·모바일 화면으로 바로 미리보기할 수 있습니다.</p>
+            <p class="text-[13px] text-slate-500 mt-1">수강생이 직접 제작한 URL 또는 HTML 첨부 작품입니다. 카드를 눌러 PC·모바일 화면으로 바로 미리보기할 수 있습니다.</p>
           </div>
 
-          <!-- 필터 버튼군 -->
-          <div class="flex items-center gap-1 bg-slate-100 p-1.5 rounded-2xl text-xs font-bold shrink-0 self-start lg:self-auto">
-            <button onclick="setGalleryFilter('all')" id="filter-btn-all" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white transition-all shadow-xs cursor-pointer">
-              전체 (<span id="count-all">0</span>)
-            </button>
-            <button onclick="setGalleryFilter('students')" id="filter-btn-students" class="px-3.5 py-2 rounded-xl text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
-              현장 출품작 (<span id="count-students">0</span>)
-            </button>
-            <button onclick="setGalleryFilter('demos')" id="filter-btn-demos" class="px-3.5 py-2 rounded-xl text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
-              강의 예제 (<span id="count-demos">0</span>)
+          <!-- 필터 버튼군 & 관리자 버튼 -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0 self-start lg:self-auto">
+            <div class="flex items-center gap-1 bg-slate-100 p-1.5 rounded-2xl text-xs font-bold">
+              <button onclick="setGalleryFilter('all')" id="filter-btn-all" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white transition-all shadow-xs cursor-pointer">
+                전체 (<span id="count-all">0</span>)
+              </button>
+              <button onclick="setGalleryFilter('students')" id="filter-btn-students" class="px-3.5 py-2 rounded-xl text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+                현장 출품작 (<span id="count-students">0</span>)
+              </button>
+              <button onclick="setGalleryFilter('demos')" id="filter-btn-demos" class="px-3.5 py-2 rounded-xl text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+                강의 예제 (<span id="count-demos">0</span>)
+              </button>
+            </div>
+            <button id="admin-toggle-btn" onclick="handleAdminToggle()" class="px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer" title="관리자 비밀번호 입력 시 수정·삭제 가능">
+              <i id="admin-toggle-icon" class="fa-solid fa-lock text-[11px] text-slate-500"></i>
+              <span id="admin-toggle-text">관리자</span>
             </button>
           </div>
         </div>
@@ -1200,9 +1220,78 @@
       <h4 id="qr-title" class="font-bold text-slate-900 text-sm">스마트폰 카메라로 스캔하세요</h4>
       <div id="qrcode-container" class="flex justify-center p-3 bg-slate-50 rounded-xl border border-slate-100"></div>
       <p id="qr-desc" class="text-xs text-slate-500 break-all"></p>
-      <button onclick="closeQrModal()" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition">
+      <button onclick="closeQrModal()" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition cursor-pointer">
         창 닫기
       </button>
+    </div>
+  </div>
+
+  <!-- 관리자 비밀번호 인증 모달 -->
+  <div id="admin-pw-modal" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-6 max-w-xs w-full shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-shield-halved"></i></span>
+          <h4 class="font-extrabold text-slate-900 text-sm">관리자 인증</h4>
+        </div>
+        <button onclick="closeAdminPwModal()" class="text-slate-400 hover:text-slate-700 text-sm cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="text-xs text-slate-500 leading-relaxed">작품을 수정하거나 삭제하려면 관리자 비밀번호를 입력하세요.</p>
+      <form id="admin-pw-form" class="space-y-3">
+        <input id="admin-pw-input" type="password" inputmode="numeric" autocomplete="off" placeholder="비밀번호 입력" class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-sm rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none">
+        <p id="admin-pw-error" class="hidden text-xs font-bold text-rose-600">비밀번호가 일치하지 않습니다.</p>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeAdminPwModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition cursor-pointer">취소</button>
+          <button type="submit" class="flex-1 py-2.5 bg-slate-900 hover:bg-blue-600 text-white font-bold rounded-xl text-xs transition cursor-pointer">확인</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 작품 수정 모달 (관리자 전용) -->
+  <div id="edit-modal" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 max-w-lg w-full shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[10px] font-extrabold text-blue-600 uppercase tracking-wider">Admin Edit</span>
+          <h4 class="font-extrabold text-slate-900 text-base">작품 정보 수정</h4>
+        </div>
+        <button onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="edit-form" novalidate class="space-y-3.5">
+        <input type="hidden" id="edit-doc-id">
+        <input type="hidden" id="edit-source">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">제작자 성명</label>
+            <input type="text" id="edit-author" placeholder="제작자" class="w-full px-3.5 py-2 bg-slate-50 focus:bg-white text-xs rounded-xl border border-slate-200 focus:border-blue-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">웹앱 명칭</label>
+            <input type="text" id="edit-title" placeholder="작품 제목" class="w-full px-3.5 py-2 bg-slate-50 focus:bg-white text-xs rounded-xl border border-slate-200 focus:border-blue-500 focus:outline-none">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">배포 URL 주소</label>
+          <input type="text" id="edit-url" placeholder="https://... (선택)" class="w-full px-3.5 py-2 bg-slate-50 focus:bg-white text-xs rounded-xl border border-slate-200 focus:border-blue-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">HTML 파일 첨부 / 교체 <span class="font-normal text-slate-400">(선택 · 4MB 이하)</span></label>
+          <input type="file" id="edit-html-file" accept=".html,.htm,text/html" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
+          <div id="edit-html-status" class="hidden mt-1.5 flex items-center justify-between px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-[11px] text-slate-600">
+            <span id="edit-html-status-text" class="truncate"></span>
+            <button type="button" onclick="removeEditHtmlFile()" class="text-rose-600 hover:underline font-bold ml-2 shrink-0 cursor-pointer">HTML 첨부 제거</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">작품 한 줄 소개</label>
+          <textarea id="edit-desc" rows="2" placeholder="작품 설명" class="w-full px-3.5 py-2 bg-slate-50 focus:bg-white text-xs rounded-xl border border-slate-200 focus:border-blue-500 focus:outline-none"></textarea>
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeEditModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition cursor-pointer">취소</button>
+          <button type="submit" id="edit-save-btn" class="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs transition cursor-pointer">수정 내용 저장</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1654,6 +1743,154 @@
     let currentFilteredList = [];
     let previewObserver = null;
     let currentPreviewUrl = '';
+    let currentPreviewItem = null;
+    let handledPreviewHash = false;
+
+    // HTML 파일 업로드 및 관리자 모드 상태
+    const ADMIN_PASSWORD = '2026';
+    let isAdminUnlocked = false;
+    let pendingAdminCallback = null;
+    let pendingHtmlContent = '';
+    let pendingHtmlFileName = '';
+    let editHtmlContent = '';
+    let editHtmlFileName = '';
+    let editHtmlChanged = false;
+    const blobUrlCache = new Map();
+
+    function getBlobUrlForItem(item) {
+      if (!item || !item.htmlContent) return '';
+      const cacheKey = (item.id || item.timestamp || item.title || '') + '::' + item.htmlContent.length;
+      if (blobUrlCache.has(cacheKey)) return blobUrlCache.get(cacheKey);
+      const blob = new Blob([item.htmlContent], { type: 'text/html;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
+      blobUrlCache.set(cacheKey, blobUrl);
+      return blobUrl;
+    }
+
+    function normalizeUrlInput(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      if (/^https?:\/\//i.test(s)) return s;
+      if (s.includes('.') && !/\s/.test(s)) return 'https://' + s;
+      return s;
+    }
+
+    function readHtmlFile(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return reject(new Error('파일이 없습니다.'));
+        if (file.size > 4 * 1024 * 1024) {
+          return reject(new Error('HTML 파일은 4MB 이하로 첨부해 주세요.'));
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('HTML 파일을 읽을 수 없습니다.'));
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.readAsText(file, 'UTF-8');
+      });
+    }
+
+    function clearSubmitHtmlFile() {
+      pendingHtmlContent = '';
+      pendingHtmlFileName = '';
+      const input = document.getElementById('app-html-file');
+      const badge = document.getElementById('html-file-badge');
+      if (input) input.value = '';
+      if (badge) {
+        badge.classList.add('hidden');
+        badge.classList.remove('inline-flex');
+      }
+    }
+
+    document.getElementById('app-html-file').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) { clearSubmitHtmlFile(); return; }
+      try {
+        const text = await readHtmlFile(file);
+        pendingHtmlContent = text;
+        pendingHtmlFileName = file.name;
+        const badge = document.getElementById('html-file-badge');
+        const nameEl = document.getElementById('html-file-name');
+        const kb = (file.size / 1024).toFixed(1);
+        if (nameEl) nameEl.textContent = `${file.name} (${kb}KB)`;
+        if (badge) {
+          badge.classList.remove('hidden');
+          badge.classList.add('inline-flex');
+        }
+        showToast(`HTML 파일(${file.name})이 첨부되었습니다.`);
+      } catch (err) {
+        showToast(err.message || 'HTML 파일 첨부 오류');
+        clearSubmitHtmlFile();
+      }
+    });
+
+    function updateAdminButtonUi() {
+      const btn = document.getElementById('admin-toggle-btn');
+      const icon = document.getElementById('admin-toggle-icon');
+      const text = document.getElementById('admin-toggle-text');
+      if (!btn || !icon || !text) return;
+      if (isAdminUnlocked) {
+        btn.className = 'px-3.5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs';
+        icon.className = 'fa-solid fa-lock-open text-[11px] text-emerald-100';
+        text.textContent = '관리자 ON';
+      } else {
+        btn.className = 'px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer';
+        icon.className = 'fa-solid fa-lock text-[11px] text-slate-500';
+        text.textContent = '관리자';
+      }
+    }
+
+    function requireAdmin(callback) {
+      if (isAdminUnlocked) {
+        callback();
+        return;
+      }
+      pendingAdminCallback = callback;
+      const modal = document.getElementById('admin-pw-modal');
+      const input = document.getElementById('admin-pw-input');
+      const err = document.getElementById('admin-pw-error');
+      err.classList.add('hidden');
+      input.value = '';
+      modal.classList.remove('hidden');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function handleAdminToggle() {
+      if (isAdminUnlocked) {
+        isAdminUnlocked = false;
+        updateAdminButtonUi();
+        renderGallery();
+        showToast('관리자 모드가 잠겼습니다.');
+      } else {
+        requireAdmin(() => {
+          showToast('관리자 모드가 활성화되었습니다. (수정·삭제 가능)');
+        });
+      }
+    }
+
+    function closeAdminPwModal() {
+      pendingAdminCallback = null;
+      document.getElementById('admin-pw-modal').classList.add('hidden');
+    }
+
+    document.getElementById('admin-pw-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('admin-pw-input');
+      const err = document.getElementById('admin-pw-error');
+      if (input.value.trim() === ADMIN_PASSWORD) {
+        isAdminUnlocked = true;
+        updateAdminButtonUi();
+        const cb = pendingAdminCallback;
+        closeAdminPwModal();
+        renderGallery();
+        if (cb) cb();
+      } else {
+        err.classList.remove('hidden');
+        input.select();
+      }
+    });
+
+    document.getElementById('admin-pw-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'admin-pw-modal') closeAdminPwModal();
+    });
 
     function setGalleryFilter(filter) {
       currentFilter = filter;
@@ -1734,11 +1971,17 @@
         const docId = item.id || '';
         const source = item.source || '';
         const safeUrl = String(item.url || '');
-        const domainText = getShortDomain(safeUrl);
-        const previewState = getPreviewState(safeUrl);
+        const hasHtml = Boolean(item.htmlContent);
+        const domainText = hasHtml
+          ? (item.fileName || '첨부 HTML 파일')
+          : (safeUrl ? getShortDomain(safeUrl) : '링크 없음');
+        const previewState = hasHtml ? 'html' : getPreviewState(safeUrl);
+        const htmlBadge = hasHtml
+          ? `<span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-extrabold rounded-md border border-emerald-200"><i class="fa-solid fa-file-code mr-0.5"></i>HTML</span>`
+          : '';
 
         let previewBox = '';
-        if (previewState === 'ok') {
+        if (previewState === 'ok' || previewState === 'html') {
           previewBox = `
             <div onclick="openPreviewByIdx(${idx})" class="group/preview relative w-full aspect-[16/10] bg-slate-100 overflow-hidden cursor-pointer border-b border-slate-100" title="클릭하여 크게 미리보기">
               <!-- 미니 브라우저 상단 바 -->
@@ -1756,7 +1999,7 @@
                   <i class="fa-solid fa-circle-notch fa-spin text-base text-blue-400"></i>
                   <span class="text-[10px] font-medium">미리보기 불러오는 중...</span>
                 </div>
-                <iframe data-preview-src="${escapeGalleryHtml(safeUrl)}" tabindex="-1" scrolling="no" sandbox="allow-scripts allow-same-origin allow-forms" class="lazy-preview-frame pointer-events-none w-[400%] h-[400%] origin-top-left scale-[0.25] border-0 bg-white opacity-0 transition-opacity duration-300"></iframe>
+                <iframe data-preview-idx="${idx}" tabindex="-1" scrolling="no" sandbox="allow-scripts allow-same-origin allow-forms" class="lazy-preview-frame pointer-events-none w-[400%] h-[400%] origin-top-left scale-[0.25] border-0 bg-white opacity-0 transition-opacity duration-300"></iframe>
               </div>
               <!-- 호버 오버레이 -->
               <div class="absolute inset-0 top-5 bg-slate-900/0 group-hover/preview:bg-slate-900/40 transition-all duration-200 flex items-center justify-center z-20">
@@ -1789,15 +2032,17 @@
           `;
         } else {
           previewBox = `
-            <div onclick="openPreviewByIdx(${idx})" class="group/preview relative w-full aspect-[16/10] bg-gradient-to-br from-indigo-50 to-purple-50/80 overflow-hidden cursor-pointer border-b border-slate-100 flex flex-col items-center justify-center p-4 text-center">
-              <div class="w-10 h-10 rounded-xl bg-white shadow-xs border border-indigo-200/80 flex items-center justify-center text-indigo-600 mb-2 group-hover/preview:scale-110 transition-transform">
-                <i class="fa-solid ${previewState === 'webcam' ? 'fa-hand-sparkles' : 'fa-window-maximize'} text-base"></i>
+            <div class="relative w-full aspect-[16/10] bg-gradient-to-br from-slate-50 to-blue-50/60 overflow-hidden border-b border-slate-100 flex flex-col items-center justify-center p-4 text-center">
+              <div class="w-10 h-10 rounded-xl bg-white shadow-xs border border-slate-200/80 flex items-center justify-center text-slate-400 mb-2">
+                <i class="fa-solid fa-note-sticky text-base"></i>
               </div>
-              <p class="text-xs font-extrabold text-slate-800">${previewState === 'webcam' ? '웹캠 손인식 AI 화폭' : '클릭하여 미리보기 / 실행'}</p>
-              <p class="text-[10px] text-slate-500 mt-0.5">클릭하면 큰 화면에서 바로 실행됩니다</p>
+              <p class="text-xs font-bold text-slate-700">등록된 링크·HTML 없음</p>
+              <p class="text-[10px] text-slate-400 mt-0.5">관리자 수정에서 URL 또는 HTML을 추가할 수 있습니다</p>
             </div>
           `;
         }
+
+        const hasTarget = hasHtml || Boolean(safeUrl);
 
         return `
           <div class="${cardBorder} rounded-2xl overflow-hidden flex flex-col justify-between hover:border-blue-500 hover:shadow-md transition-all duration-200">
@@ -1808,35 +2053,52 @@
                   <div class="flex items-center gap-1.5 flex-wrap">
                     ${authorBadge}
                     ${tagBadge}
+                    ${htmlBadge}
                   </div>
-                  <button onclick="likeApp(${idx}, '${docId}', '${source}')" class="text-slate-400 hover:text-red-500 transition text-xs flex items-center gap-1 shrink-0 p-1">
-                    <i class="fa-solid fa-heart ${item.likes > 0 ? 'text-red-500' : ''}"></i>
-                    <span class="font-bold text-slate-700">${item.likes || 0}</span>
-                  </button>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="likeApp(${idx}, '${docId}', '${source}')" class="text-slate-400 hover:text-red-500 transition text-xs flex items-center gap-1 p-1 cursor-pointer" title="좋아요">
+                      <i class="fa-solid fa-heart ${item.likes > 0 ? 'text-red-500' : ''}"></i>
+                      <span class="font-bold text-slate-700">${item.likes || 0}</span>
+                    </button>
+                    <button onclick="requestEditByIdx(${idx})" class="p-1 text-slate-400 hover:text-blue-600 transition text-xs cursor-pointer" title="수정 (관리자 비밀번호 필요)">
+                      <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
+                    <button onclick="requestDeleteByIdx(${idx})" class="p-1 text-slate-400 hover:text-rose-600 transition text-xs cursor-pointer" title="삭제 (관리자 비밀번호 필요)">
+                      <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                  </div>
                 </div>
-                <h4 class="font-bold text-slate-900 text-sm leading-snug line-clamp-1 mt-1">${escapeGalleryHtml(item.title)}</h4>
-                <p class="text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed">${escapeGalleryHtml(item.desc)}</p>
+                <h4 class="font-bold text-slate-900 text-sm leading-snug line-clamp-1 mt-1">${escapeGalleryHtml(item.title || '제목 없음')}</h4>
+                <p class="text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed min-h-[2.25rem]">${escapeGalleryHtml(item.desc || '')}</p>
               </div>
             </div>
 
             <div class="px-4 pb-4 pt-3 mt-2 border-t border-slate-100 flex items-center gap-1.5">
-              <button onclick="openPreviewByIdx(${idx})" class="flex-1 py-2 ${isStudent ? 'bg-blue-600 hover:bg-blue-700 text-white font-black' : 'bg-slate-900 hover:bg-blue-600 text-white font-bold'} text-xs rounded-xl transition-all duration-200 hover:shadow-md flex items-center justify-center gap-1.5 cursor-pointer">
-                <i class="fa-solid fa-eye text-[11px]"></i>
-                <span>미리보기</span>
-              </button>
-              <a href="${escapeGalleryHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="py-2 px-3 bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 font-bold text-xs rounded-xl transition flex items-center justify-center gap-1" title="새 탭에서 전체 화면 열기">
-                <span>새 창</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-              <button onclick="openQrByIdx(${idx})" class="p-2 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs transition cursor-pointer" title="스마트폰 QR 보기">
-                <i class="fa-solid fa-qrcode"></i>
-              </button>
+              ${hasTarget ? `
+                <button onclick="openPreviewByIdx(${idx})" class="flex-1 py-2 ${isStudent ? 'bg-blue-600 hover:bg-blue-700 text-white font-black' : 'bg-slate-900 hover:bg-blue-600 text-white font-bold'} text-xs rounded-xl transition-all duration-200 hover:shadow-md flex items-center justify-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-eye text-[11px]"></i>
+                  <span>미리보기</span>
+                </button>
+                <button onclick="openItemInNewTab(${idx})" class="py-2 px-3 bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 font-bold text-xs rounded-xl transition flex items-center justify-center gap-1 cursor-pointer" title="새 탭에서 전체 화면 열기">
+                  <span>새 창</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </button>
+                <button onclick="openQrByIdx(${idx})" class="p-2 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs transition cursor-pointer" title="스마트폰 QR 보기">
+                  <i class="fa-solid fa-qrcode"></i>
+                </button>
+              ` : `
+                <button onclick="requestEditByIdx(${idx})" class="flex-1 py-2 bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-600 font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-pen-to-square text-[11px]"></i>
+                  <span>URL · HTML 추가하기 (관리자)</span>
+                </button>
+              `}
             </div>
           </div>
         `;
       }).join('');
 
       initPreviewObserver();
+      checkPendingPreviewHash();
     }
 
     // 실시간 리스너 구독 (Realtime Database & Firestore 양방향 지원)
@@ -1913,14 +2175,27 @@
       renderGallery();
     }
 
-    // 작품 등록 제출 (RTDB 및 Firestore에 실시간 동시 전송)
+    // 작품 등록 제출 (URL / HTML 첨부 파일 / 빈칸 허용 · 실시간 공유)
     document.getElementById('submission-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const author = document.getElementById('author-name').value.trim();
-      const title = document.getElementById('app-title').value.trim();
-      const url = document.getElementById('app-url').value.trim();
-      const desc = document.getElementById('app-desc').value.trim();
+      const rawAuthor = document.getElementById('author-name').value.trim();
+      const rawTitle = document.getElementById('app-title').value.trim();
+      const rawUrl = document.getElementById('app-url').value.trim();
+      const rawDesc = document.getElementById('app-desc').value.trim();
+      const url = normalizeUrlInput(rawUrl);
+      const author = rawAuthor || '익명';
+      const fallbackTitle = pendingHtmlFileName
+        ? pendingHtmlFileName.replace(/\.html?$/i, '')
+        : (url ? getShortDomain(url) : '나의 웹앱 작품');
+      const title = rawTitle || fallbackTitle;
+      const desc = rawDesc;
       const now = Date.now();
+
+      const submitBtn = document.getElementById('submit-app-btn');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-xs"></i><span>업로드 중...</span>';
+      }
 
       const newApp = {
         author,
@@ -1928,7 +2203,8 @@
         url,
         desc,
         likes: 1,
-        timestamp: now
+        timestamp: now,
+        ...(pendingHtmlContent ? { htmlContent: pendingHtmlContent, fileName: pendingHtmlFileName || 'index.html' } : {})
       };
 
       let saved = false;
@@ -1943,8 +2219,8 @@
         }
       }
 
-      // 2. Firestore 저장 시도
-      if (firestoreDb) {
+      // 2. Firestore 저장 시도 (HTML 본문이 큰 경우 제외)
+      if (firestoreDb && (!pendingHtmlContent || pendingHtmlContent.length < 700000)) {
         try {
           await firestoreDb.collection("showcase").add({
             ...newApp,
@@ -1956,17 +2232,176 @@
         }
       }
 
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane text-xs"></i><span>실시간 갤러리에 작품 등록하기</span>';
+      }
+
       if (saved) {
-        alert("축하합니다! 작품이 실시간 갤러리에 등록되어 모든 수강생과 강사님 화면에 즉시 공유되었습니다.");
+        showToast("작품이 실시간 갤러리에 등록되어 모두에게 즉시 공유되었습니다!");
       } else {
-        galleryData.unshift({ author, title, url, desc, likes: 1 });
-        localStorage.setItem('yulha_vibe_gallery', JSON.stringify(galleryData));
+        galleryData.unshift({ id: 'local_' + now, source: 'local', ...newApp });
+        try { localStorage.setItem('yulha_vibe_gallery', JSON.stringify(galleryData)); } catch (err) {}
         renderGallery();
-        alert("작품이 갤러리에 등록되었습니다.");
+        showToast("작품이 갤러리에 등록되었습니다.");
       }
 
       document.getElementById('submission-form').reset();
+      clearSubmitHtmlFile();
     });
+
+    // 관리자: 작품 수정 / 삭제 기능
+    function requestEditByIdx(idx) {
+      const item = currentFilteredList[idx];
+      if (!item) return;
+      requireAdmin(() => openEditModal(item));
+    }
+
+    function requestDeleteByIdx(idx) {
+      const item = currentFilteredList[idx];
+      if (!item) return;
+      requireAdmin(() => deleteGalleryItem(item));
+    }
+
+    function openEditModal(item) {
+      document.getElementById('edit-doc-id').value = item.id || '';
+      document.getElementById('edit-source').value = item.source || 'rtdb';
+      document.getElementById('edit-author').value = item.author || '';
+      document.getElementById('edit-title').value = item.title || '';
+      document.getElementById('edit-url').value = item.url || '';
+      document.getElementById('edit-desc').value = item.desc || '';
+      document.getElementById('edit-html-file').value = '';
+
+      editHtmlContent = item.htmlContent || '';
+      editHtmlFileName = item.fileName || '';
+      editHtmlChanged = false;
+      updateEditHtmlStatusUi();
+
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    function updateEditHtmlStatusUi() {
+      const statusEl = document.getElementById('edit-html-status');
+      const textEl = document.getElementById('edit-html-status-text');
+      if (editHtmlContent) {
+        const kb = (new Blob([editHtmlContent]).size / 1024).toFixed(1);
+        textEl.textContent = `첨부됨: ${editHtmlFileName || 'index.html'} (${kb}KB)`;
+        statusEl.classList.remove('hidden');
+      } else {
+        statusEl.classList.add('hidden');
+      }
+    }
+
+    function removeEditHtmlFile() {
+      editHtmlContent = '';
+      editHtmlFileName = '';
+      editHtmlChanged = true;
+      document.getElementById('edit-html-file').value = '';
+      updateEditHtmlStatusUi();
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-modal').classList.add('hidden');
+    }
+
+    document.getElementById('edit-html-file').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        editHtmlContent = await readHtmlFile(file);
+        editHtmlFileName = file.name;
+        editHtmlChanged = true;
+        updateEditHtmlStatusUi();
+        showToast(`HTML 파일(${file.name}) 교체 준비 완료`);
+      } catch (err) {
+        showToast(err.message || 'HTML 파일 읽기 오류');
+      }
+    });
+
+    document.getElementById('edit-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'edit-modal') closeEditModal();
+    });
+
+    document.getElementById('edit-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const docId = document.getElementById('edit-doc-id').value;
+      const source = document.getElementById('edit-source').value;
+      const author = document.getElementById('edit-author').value.trim() || '익명';
+      const title = document.getElementById('edit-title').value.trim() || '제목 없음';
+      const url = normalizeUrlInput(document.getElementById('edit-url').value.trim());
+      const desc = document.getElementById('edit-desc').value.trim();
+
+      const patch = { author, title, url, desc };
+      if (editHtmlChanged) {
+        patch.htmlContent = editHtmlContent || null;
+        patch.fileName = editHtmlContent ? (editHtmlFileName || 'index.html') : null;
+      }
+
+      const saveBtn = document.getElementById('edit-save-btn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = '저장 중...';
+
+      let updated = false;
+      if (docId && source === 'rtdb' && rtdb) {
+        try {
+          await rtdb.ref('showcase/' + docId).update(patch);
+          updated = true;
+        } catch (err) {
+          console.warn('RTDB 수정 오류:', err);
+        }
+      } else if (docId && source === 'firestore' && firestoreDb) {
+        try {
+          await firestoreDb.collection('showcase').doc(docId).update(patch);
+          updated = true;
+        } catch (err) {
+          console.warn('Firestore 수정 오류:', err);
+        }
+      }
+
+      if (!updated) {
+        const target = galleryData.find(g => g.id === docId);
+        if (target) {
+          Object.assign(target, patch);
+          if (!patch.htmlContent) { delete target.htmlContent; delete target.fileName; }
+        }
+        try { localStorage.setItem('yulha_vibe_gallery', JSON.stringify(galleryData)); } catch (err) {}
+        renderGallery();
+      }
+
+      saveBtn.disabled = false;
+      saveBtn.textContent = '수정 내용 저장';
+      closeEditModal();
+      showToast('작품 정보가 수정되었습니다.');
+    });
+
+    async function deleteGalleryItem(item) {
+      const ok = confirm(`"${item.title || '이 작품'}"을(를) 정말 삭제하시겠습니까?`);
+      if (!ok) return;
+
+      let deleted = false;
+      if (item.id && item.source === 'rtdb' && rtdb) {
+        try {
+          await rtdb.ref('showcase/' + item.id).remove();
+          deleted = true;
+        } catch (err) {
+          console.warn('RTDB 삭제 오류:', err);
+        }
+      } else if (item.id && item.source === 'firestore' && firestoreDb) {
+        try {
+          await firestoreDb.collection('showcase').doc(item.id).delete();
+          deleted = true;
+        } catch (err) {
+          console.warn('Firestore 삭제 오류:', err);
+        }
+      }
+
+      if (!deleted) {
+        galleryData = galleryData.filter(g => g !== item);
+        try { localStorage.setItem('yulha_vibe_gallery', JSON.stringify(galleryData)); } catch (err) {}
+        renderGallery();
+      }
+      showToast('작품이 삭제되었습니다.');
+    }
 
     // 홈으로 이동 (로고 및 타이틀 클릭 시)
     function goHome(e) {
@@ -2086,8 +2521,12 @@
       };
 
       const loadFrame = (iframe) => {
-        const src = iframe.getAttribute('data-preview-src');
-        if (!src || iframe.getAttribute('src')) return;
+        if (iframe.getAttribute('src')) return;
+        const idxAttr = iframe.getAttribute('data-preview-idx');
+        const item = idxAttr !== null ? currentFilteredList[Number(idxAttr)] : null;
+        if (!item) return;
+        const src = item.htmlContent ? getBlobUrlForItem(item) : item.url;
+        if (!src) return;
         iframe.onload = () => revealFrame(iframe);
         iframe.src = src;
         setTimeout(() => revealFrame(iframe), 3500);
@@ -2114,17 +2553,38 @@
       openPreviewModal(item);
     }
 
+    function openItemInNewTab(idx) {
+      const item = currentFilteredList[idx];
+      if (!item) return;
+      const targetUrl = item.htmlContent ? getBlobUrlForItem(item) : item.url;
+      if (!targetUrl) {
+        showToast('열 수 있는 주소나 HTML 파일이 없습니다.');
+        return;
+      }
+      window.open(targetUrl, '_blank', 'noopener');
+    }
+
     function openQrByIdx(idx) {
       const item = currentFilteredList[idx];
       if (!item) return;
-      openQrModal(item.title, item.url);
+      const qrUrl = item.url || (item.id ? `${window.location.href.split('#')[0]}#preview=${encodeURIComponent(item.id)}` : window.location.href);
+      openQrModal(item.title || '작품 QR', qrUrl);
     }
 
     function openPreviewModal(item) {
-      currentPreviewUrl = item.url || '';
+      currentPreviewItem = item;
+      const isHtml = Boolean(item.htmlContent);
+      currentPreviewUrl = isHtml ? getBlobUrlForItem(item) : (item.url || '');
+      if (!currentPreviewUrl) {
+        showToast('미리보기할 URL 또는 HTML 파일이 없습니다.');
+        return;
+      }
+
       document.getElementById('preview-author-badge').innerText = item.author || '작품';
       document.getElementById('preview-modal-title').innerText = item.title || '웹사이트 미리보기';
-      document.getElementById('preview-url-text').innerText = currentPreviewUrl;
+      document.getElementById('preview-url-text').innerText = isHtml
+        ? `HTML 첨부 파일 · ${item.fileName || 'index.html'}${item.url ? ' (' + item.url + ')' : ''}`
+        : currentPreviewUrl;
       document.getElementById('preview-external-link').href = currentPreviewUrl;
 
       setPreviewViewport('desktop');
@@ -2139,6 +2599,20 @@
 
       document.getElementById('preview-modal').classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
+    }
+
+    function checkPendingPreviewHash() {
+      if (handledPreviewHash) return;
+      const hash = window.location.hash || '';
+      if (hash.startsWith('#preview=')) {
+        const targetId = decodeURIComponent(hash.replace('#preview=', '').trim());
+        const found = galleryData.find(g => g.id === targetId);
+        if (found) {
+          handledPreviewHash = true;
+          mainTabGallery.click();
+          openPreviewModal(found);
+        }
+      }
     }
 
     function setPreviewViewport(mode) {
@@ -2186,6 +2660,12 @@
         }
         if (!document.getElementById('qr-modal').classList.contains('hidden')) {
           closeQrModal();
+        }
+        if (!document.getElementById('admin-pw-modal').classList.contains('hidden')) {
+          closeAdminPwModal();
+        }
+        if (!document.getElementById('edit-modal').classList.contains('hidden')) {
+          closeEditModal();
         }
       }
     });
