@@ -107,13 +107,13 @@
 
       <!-- 우측: 빠른 작품 등록 + QR 단축 주소 -->
       <div class="flex items-center gap-2 shrink-0">
-        <button onclick="openQuickSubmit()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-200/80 hover:border-blue-600 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer">
+        <button onclick="openSubmitModal()" class="inline-flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer">
           <i class="fa-solid fa-plus text-[10px]"></i>
           <span>작품 등록</span>
         </button>
         <button onclick="openHomeQrModal()" class="flex items-center gap-2 px-3 py-2 bg-slate-900 hover:bg-blue-600 text-white rounded-xl text-xs font-bold transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer group" title="스마트폰 접속 QR 코드 및 주소 보기">
           <i class="fa-solid fa-qrcode text-sm text-sky-400 group-hover:text-white transition-colors"></i>
-          <span class="font-mono text-white font-extrabold tracking-wide">is.gd/yulha</span>
+          <span class="hidden sm:inline font-mono text-white font-extrabold tracking-wide">is.gd/yulha</span>
         </button>
       </div>
     </div>
@@ -1105,69 +1105,11 @@
 
 
     <!-- ================= [TAB 2: 수강생 작품 갤러리] ================= -->
-    <section id="section-gallery" class="hidden space-y-6">
-
-      <!-- 작품 등록 폼 (접기/펼치기 지원 · URL & HTML 파일 첨부 · 빈칸 허용) -->
-      <div class="section-card rounded-3xl p-6 sm:p-7">
-        <div class="flex items-center justify-between gap-3">
-          <div>
-            <span class="text-[11px] font-extrabold text-blue-600 uppercase tracking-wider">Submit Your App</span>
-            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">내 작품 등록하기</h2>
-            <p class="text-[13px] text-slate-500 mt-0.5">배포한 URL 주소 또는 HTML 파일을 첨부해 등록할 수 있습니다. (일부 항목이 비어 있어도 등록 가능합니다)</p>
-          </div>
-          <button type="button" onclick="toggleSubmitForm()" id="toggle-submit-form-btn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1.5 shrink-0 cursor-pointer">
-            <i class="fa-solid fa-chevron-up text-[10px]" id="toggle-submit-icon"></i>
-            <span id="toggle-submit-label">접기</span>
-          </button>
-        </div>
-
-        <form id="submission-form" novalidate class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5 pt-5 border-t border-slate-100">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">제작자 성명 (또는 닉네임) <span class="font-normal text-slate-400">선택</span></label>
-            <input type="text" id="author-name" placeholder="예: 홍길동 (비워두면 '익명')" class="w-full px-4 py-2.5 bg-slate-50 focus:bg-white text-[13px] rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition">
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">웹앱 명칭 <span class="font-normal text-slate-400">선택</span></label>
-            <input type="text" id="app-title" placeholder="예: 나의 맞춤 포켓몬 테스트" class="w-full px-4 py-2.5 bg-slate-50 focus:bg-white text-[13px] rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition">
-          </div>
-
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">배포된 URL 링크 주소 <span class="font-normal text-slate-400">선택 · URL 또는 아래 HTML 파일 중 편한 방식 사용</span></label>
-            <input type="text" id="app-url" placeholder="https://... (비워두어도 됩니다)" class="w-full px-4 py-2.5 bg-slate-50 focus:bg-white text-[13px] rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition">
-          </div>
-
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">HTML 파일 직접 첨부 <span class="font-normal text-slate-400">선택 · .html 파일 업로드 시 별도 배포 없이 바로 미리보기 가능 (4MB 이하)</span></label>
-            <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 p-3 bg-slate-50 rounded-xl border border-dashed border-slate-300 hover:border-blue-400 transition">
-              <input type="file" id="app-html-file" accept=".html,.htm,text/html" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer">
-              <div id="html-file-badge" class="hidden items-center gap-2 px-3 py-1.5 bg-blue-50 border border-blue-200 text-blue-800 rounded-lg text-xs font-bold shrink-0">
-                <i class="fa-solid fa-file-code text-blue-600"></i>
-                <span id="html-file-name" class="max-w-[160px] truncate"></span>
-                <button type="button" onclick="clearSubmitHtmlFile()" class="text-rose-500 hover:text-rose-700 ml-1 cursor-pointer" title="첨부 제거">
-                  <i class="fa-solid fa-xmark"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">작품 한 줄 소개 <span class="font-normal text-slate-400">선택</span></label>
-            <input type="text" id="app-desc" placeholder="앱의 주요 기능 및 소개를 간단히 입력하세요. (비워두어도 됩니다)" class="w-full px-4 py-2.5 bg-slate-50 focus:bg-white text-[13px] rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition">
-          </div>
-
-          <div class="sm:col-span-2 pt-1">
-            <button id="submit-app-btn" type="submit" class="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 disabled:opacity-60 text-white font-bold rounded-xl text-sm shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
-              <i class="fa-solid fa-paper-plane text-xs"></i>
-              <span>실시간 갤러리에 작품 등록하기</span>
-            </button>
-          </div>
-        </form>
-      </div>
+    <section id="section-gallery" class="hidden space-y-5">
 
       <!-- 수강생 작품 카드 리스트 -->
       <div class="space-y-5">
-        <!-- 갤러리 헤더 & 실시간 카운터 & 필터 바 -->
+        <!-- 갤러리 헤더 & 실시간 카운터 & 필터 바 & 작품 등록 버튼 -->
         <div class="bg-white border border-slate-200/90 p-5 sm:p-6 rounded-3xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
           <div>
             <div class="flex items-center gap-2.5 flex-wrap">
@@ -1182,7 +1124,7 @@
             <p class="text-[13px] text-slate-500 mt-1">수강생이 직접 제작한 URL 또는 HTML 첨부 작품입니다. 카드를 눌러 PC·모바일 화면으로 바로 미리보기할 수 있습니다.</p>
           </div>
 
-          <!-- 필터 버튼군 & 관리자 버튼 -->
+          <!-- 필터 버튼군 & 작품 등록 & 관리자 버튼 -->
           <div class="flex flex-wrap items-center gap-2 shrink-0 self-start lg:self-auto">
             <div class="flex items-center gap-1 bg-slate-100 p-1.5 rounded-2xl text-xs font-bold">
               <button onclick="setGalleryFilter('all')" id="filter-btn-all" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white transition-all shadow-xs cursor-pointer">
@@ -1195,6 +1137,10 @@
                 강의 예제 (<span id="count-demos">0</span>)
               </button>
             </div>
+            <button onclick="openSubmitModal()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-extrabold shadow-sm hover:shadow-md transition flex items-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-plus text-[11px]"></i>
+              <span>작품 등록하기</span>
+            </button>
             <button id="admin-toggle-btn" onclick="handleAdminToggle()" class="px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer" title="관리자 비밀번호 입력 시 수정·삭제 가능">
               <i id="admin-toggle-icon" class="fa-solid fa-lock text-[11px] text-slate-500"></i>
               <span id="admin-toggle-text">관리자</span>
@@ -1210,6 +1156,66 @@
     </section>
 
   </main>
+
+  <!-- 작품 등록 팝업 모달 (URL & HTML 첨부 · 빈칸 허용) -->
+  <div id="submit-modal" class="hidden fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 sm:p-7 max-w-lg w-full shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-[11px] font-extrabold text-blue-600 uppercase tracking-wider">Submit Your App</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">내 작품 등록하기</h2>
+          <p class="text-xs text-slate-500 mt-1">URL 주소 또는 HTML 파일을 첨부해 올릴 수 있습니다. (빈칸이 있어도 등록 가능)</p>
+        </div>
+        <button type="button" onclick="closeSubmitModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs shrink-0 cursor-pointer" title="닫기">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="submission-form" novalidate class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">제작자 성명 (또는 닉네임) <span class="font-normal text-slate-400">선택</span></label>
+          <input type="text" id="author-name" placeholder="예: 홍길동 (비워두면 '익명')" class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-[13px] rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">웹앱 명칭 <span class="font-normal text-slate-400">선택</span></label>
+          <input type="text" id="app-title" placeholder="예: 나의 맞춤 포켓몬 테스트" class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-[13px] rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition">
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">배포된 URL 링크 주소 <span class="font-normal text-slate-400">선택</span></label>
+          <input type="text" id="app-url" placeholder="https://... (비워두어도 됩니다)" class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-[13px] rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition">
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">HTML 파일 직접 첨부 <span class="font-normal text-slate-400">선택 · .html 업로드 시 바로 미리보기 가능 (4MB 이하)</span></label>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 p-3 bg-slate-50 rounded-xl border border-dashed border-slate-300 hover:border-blue-400 transition">
+            <input type="file" id="app-html-file" accept=".html,.htm,text/html" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer">
+            <div id="html-file-badge" class="hidden items-center gap-2 px-3 py-1.5 bg-blue-50 border border-blue-200 text-blue-800 rounded-lg text-xs font-bold shrink-0">
+              <i class="fa-solid fa-file-code text-blue-600"></i>
+              <span id="html-file-name" class="max-w-[150px] truncate"></span>
+              <button type="button" onclick="clearSubmitHtmlFile()" class="text-rose-500 hover:text-rose-700 ml-1 cursor-pointer" title="첨부 제거">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">작품 한 줄 소개 <span class="font-normal text-slate-400">선택</span></label>
+          <input type="text" id="app-desc" placeholder="앱의 주요 기능 및 소개를 간단히 입력하세요." class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-[13px] rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition">
+        </div>
+
+        <div class="sm:col-span-2 flex gap-2 pt-2">
+          <button type="button" onclick="closeSubmitModal()" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs sm:text-sm transition cursor-pointer">취소</button>
+          <button id="submit-app-btn" type="submit" class="flex-1 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 disabled:opacity-60 text-white font-bold rounded-xl text-xs sm:text-sm shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-paper-plane text-xs"></i>
+            <span>실시간 갤러리에 작품 등록하기</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- QR 코드 모달 -->
   <div id="qr-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
@@ -1506,19 +1512,24 @@
       }
     }
 
-    // 상단 [+ 작품 등록] 빠른 버튼
-    function openQuickSubmit() {
-      switchNav('gallery', { scroll: false });
-      const form = document.getElementById('submission-form');
-      if (form && form.classList.contains('hidden')) {
-        toggleSubmitForm();
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    // 작품 등록 팝업 모달 열기/닫기
+    function openSubmitModal() {
+      document.getElementById('submit-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
       setTimeout(() => {
         const input = document.getElementById('author-name');
         if (input) input.focus();
-      }, 250);
+      }, 60);
     }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.getElementById('submit-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'submit-modal') closeSubmitModal();
+    });
 
     // 2차시 프롬프트 실시간 검색 필터
     function filterPrompts(query) {
@@ -1528,17 +1539,6 @@
         const text = card.innerText.toLowerCase();
         card.classList.toggle('hidden', q !== '' && !text.includes(q));
       });
-    }
-
-    // 갤러리 작품 등록 폼 접기/펼치기
-    function toggleSubmitForm() {
-      const form = document.getElementById('submission-form');
-      const icon = document.getElementById('toggle-submit-icon');
-      const label = document.getElementById('toggle-submit-label');
-      if (!form) return;
-      const isHidden = form.classList.toggle('hidden');
-      if (icon) icon.className = isHidden ? 'fa-solid fa-chevron-down text-[10px]' : 'fa-solid fa-chevron-up text-[10px]';
-      if (label) label.textContent = isHidden ? '작품 등록 펼치기' : '접기';
     }
 
     // Firebase 설정 및 초기화
@@ -2280,6 +2280,8 @@
 
       document.getElementById('submission-form').reset();
       clearSubmitHtmlFile();
+      closeSubmitModal();
+      switchNav('gallery');
     });
 
     // 관리자: 작품 수정 / 삭제 기능
@@ -2691,6 +2693,9 @@
         }
         if (!document.getElementById('admin-pw-modal').classList.contains('hidden')) {
           closeAdminPwModal();
+        }
+        if (!document.getElementById('submit-modal').classList.contains('hidden')) {
+          closeSubmitModal();
         }
         if (!document.getElementById('edit-modal').classList.contains('hidden')) {
           closeEditModal();
