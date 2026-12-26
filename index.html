@@ -280,8 +280,12 @@
       color: #ffffff !important;
       border-color: #059669 !important;
     }
-    /* 갤러리 썸네일: 모바일은 모바일 비율(0.6x), PC는 데스크톱 비율(0.35x)로 또렷하게 표시 */
+    /* 갤러리 썸네일: 절대 배치로 컨테이너 크기에 100% 꽉 차게 (모바일 0.6x / PC 0.35x) */
     .gallery-preview-frame {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: block;
       width: 166.67%;
       height: 166.67%;
       transform: scale(0.6);
@@ -2126,13 +2130,13 @@
       </div>
 
       <!-- 미리보기 아이프레임 영역 -->
-      <div class="relative flex-1 bg-slate-200/80 flex items-center justify-center overflow-auto p-0 sm:p-3">
+      <div id="preview-stage" class="relative flex-1 bg-slate-200/80 flex items-center justify-center overflow-auto p-0">
         <div id="preview-loading-spinner" class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-100/90 z-10 pointer-events-none">
           <i class="fa-solid fa-circle-notch fa-spin text-2xl text-blue-600"></i>
           <p class="text-xs font-bold text-slate-600">웹사이트 미리보기를 불러오는 중...</p>
         </div>
-        <div id="preview-frame-shell" class="w-full h-full bg-white shadow-lg overflow-hidden transition-all duration-300">
-          <iframe id="preview-iframe" src="about:blank" class="w-full h-full border-0 bg-white" allow="camera; microphone; autoplay; fullscreen"></iframe>
+        <div id="preview-frame-shell" class="w-full h-full bg-white overflow-hidden transition-all duration-300">
+          <iframe id="preview-iframe" src="about:blank" class="w-full h-full border-0 bg-white block" allow="camera; microphone; autoplay; fullscreen"></iframe>
         </div>
 
         <!-- 플로팅 웹사이트 QR 코드 카드 -->
@@ -2808,8 +2812,8 @@
         if (previewState === 'ok' || previewState === 'html') {
           previewBox = `
             <div onclick="openPreviewByIdx(${idx})" class="group/preview relative w-full aspect-[4/3] sm:aspect-[16/10] bg-slate-100 overflow-hidden cursor-pointer border-b border-slate-100" title="클릭하여 크게 미리보기">
-              <!-- 반응형 라이브 아이프레임 (모바일/PC 비율 자동 맞춤) -->
-              <div class="relative w-full h-full bg-white overflow-hidden">
+              <!-- 반응형 라이브 아이프레임 (카드 상단 영역에 여백 없이 꽉 채움) -->
+              <div class="absolute inset-0 bg-white overflow-hidden">
                 <div class="preview-placeholder absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-slate-50 text-slate-400">
                   <i class="fa-solid fa-circle-notch fa-spin text-base text-blue-400"></i>
                   <span class="text-[11px] font-medium">미리보기 불러오는 중...</span>
@@ -3487,18 +3491,23 @@
     }
 
     function setPreviewViewport(mode) {
+      const stage = document.getElementById('preview-stage');
       const shell = document.getElementById('preview-frame-shell');
       const btnDesktop = document.getElementById('preview-mode-desktop');
       const btnMobile = document.getElementById('preview-mode-mobile');
       if (mode === 'mobile') {
         const isSmallScreen = window.innerWidth < 640;
+        if (stage) stage.className = isSmallScreen
+          ? 'relative flex-1 bg-slate-200/80 flex items-center justify-center overflow-auto p-0'
+          : 'relative flex-1 bg-slate-200/80 flex items-center justify-center overflow-auto p-3';
         shell.className = isSmallScreen
           ? 'w-full h-full bg-white overflow-hidden transition-all duration-300'
           : 'w-[390px] max-w-full h-full max-h-[780px] bg-white rounded-3xl border-[6px] border-slate-800 shadow-2xl overflow-hidden transition-all duration-300';
         btnMobile.className = 'px-2.5 py-1 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-bold transition flex items-center gap-1 cursor-pointer';
         btnDesktop.className = 'px-2.5 py-1 rounded-md text-slate-300 hover:bg-slate-700 hover:text-white font-medium transition flex items-center gap-1 cursor-pointer';
       } else {
-        shell.className = 'w-full h-full bg-white sm:rounded-xl shadow-lg overflow-hidden transition-all duration-300';
+        if (stage) stage.className = 'relative flex-1 bg-white flex items-center justify-center overflow-auto p-0';
+        shell.className = 'w-full h-full bg-white overflow-hidden transition-all duration-300';
         btnDesktop.className = 'px-2.5 py-1 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-bold transition flex items-center gap-1 cursor-pointer';
         btnMobile.className = 'px-2.5 py-1 rounded-md text-slate-300 hover:bg-slate-700 hover:text-white font-medium transition flex items-center gap-1 cursor-pointer';
       }
