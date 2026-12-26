@@ -877,21 +877,29 @@
               </div>
             </div>
 
-            <!-- 대표 예시 박스 (상단 우측 복사 버튼 + 본문 100% 꽉 차게 정렬) -->
-            <div class="prompt-surface-dark p-4 sm:p-5 space-y-3">
-              <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-white/10">
-                <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs text-slate-300">
-                  <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-400"></span>목적</span>
-                  <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>핵심 기능</span>
-                  <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-violet-400"></span>디자인 분위기</span>
-                  <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>파일 형식</span>
+            <!-- 공식 조합 결과 연결 표시 -->
+            <div class="flex justify-center -my-1" aria-hidden="true">
+              <span class="flow-connector-pill">=</span>
+            </div>
+
+            <!-- 완성된 예시 문장 (라이트 에디토리얼 카드 · 컬러 밑줄 구분 · 상단 우측 복사 버튼) -->
+            <div class="bg-white rounded-2xl border border-blue-200/85 shadow-xs overflow-hidden">
+              <div class="px-5 py-3 bg-gradient-to-r from-blue-50/85 via-slate-50/80 to-indigo-50/60 border-b border-slate-200/75 flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs font-semibold text-slate-600">
+                  <span class="px-2.5 py-0.5 rounded-md bg-blue-600 text-white text-[11.5px] font-extrabold">완성 예시</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-1 rounded-full bg-sky-400"></span>목적</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-1 rounded-full bg-emerald-400"></span>핵심 기능</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-1 rounded-full bg-violet-400"></span>디자인 분위기</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-1 rounded-full bg-amber-400"></span>파일 형식</span>
                 </div>
-                <button type="button" onclick="copyRawText('prompt-formula-ex', this)" class="inline-copy-btn-dark">
+                <button type="button" onclick="copyRawText('prompt-formula-ex', this)" class="inline-copy-btn">
                   <i class="fa-regular fa-clone text-[10px]"></i>
                   <span>복사</span>
                 </button>
               </div>
-              <div id="prompt-formula-ex" class="prompt-body text-[14.5px] sm:text-[15.5px] leading-[1.9] text-slate-100 select-all w-full"><span class="px-1.5 py-0.5 rounded bg-sky-500/20 border-b-2 border-sky-400 text-sky-100">스마트폰 화면에 최적화된 모바일 반응형 포트폴리오 웹사이트를 만들어줘.</span> <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 border-b-2 border-emerald-400 text-emerald-100">상단 프로필, 대표 경력 3가지 카드, 연락처 버튼을 꼭 포함하고,</span> <span class="px-1.5 py-0.5 rounded bg-violet-500/20 border-b-2 border-violet-400 text-violet-100">깔끔하고 세련된 네이비 톤의</span> <span class="px-1.5 py-0.5 rounded bg-amber-500/20 border-b-2 border-amber-400 text-amber-100">단일 HTML 파일(index.html)로 작성해줘.</span></div>
+              <div class="px-5 sm:px-6 py-5 bg-white">
+                <div id="prompt-formula-ex" class="prompt-body text-[15.5px] sm:text-[16.5px] font-medium leading-[2.1] text-slate-800 select-all w-full"><span class="underline decoration-sky-400 decoration-[2.5px] underline-offset-[7px]">스마트폰 화면에 최적화된 모바일 반응형 포트폴리오 웹사이트를 만들어줘.</span> <span class="underline decoration-emerald-400 decoration-[2.5px] underline-offset-[7px]">상단 프로필, 대표 경력 3가지 카드, 연락처 버튼을 꼭 포함하고,</span> <span class="underline decoration-violet-400 decoration-[2.5px] underline-offset-[7px]">깔끔하고 세련된 네이비 톤의</span> <span class="underline decoration-amber-400 decoration-[2.5px] underline-offset-[7px]">단일 HTML 파일(index.html)로 작성해줘.</span></div>
+              </div>
             </div>
           </div>
 
