@@ -344,18 +344,67 @@
       <!-- [바이브 코딩 패널: 바이브 코딩 원리, 웹·앱 차이, 5단계 과정, HTML 3대 요소] -->
       <div id="content-concepts" class="hidden panel-animate space-y-6 sm:space-y-7">
 
-        <!-- 01. 바이브 코딩이란? -->
-        <div class="section-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-5">
+        <!-- 01. 바이브 코딩이란? (인포그래픽 + 그림 읽기 + 역할 구분) -->
+        <div class="section-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-5 sm:space-y-6">
           <div class="border-b border-slate-100 pb-4">
             <h2 class="section-heading text-lg sm:text-[22px]">바이브 코딩(Vibe Coding)이란?</h2>
+            <p class="text-[13.5px] sm:text-sm text-slate-500 mt-1.5 leading-relaxed">복잡한 코드 문법을 외우는 대신, AI와 대화하며 아이디어를 실제 웹·앱으로 완성하는 새로운 제작 방식입니다.</p>
           </div>
-          <div class="text-[14px] sm:text-[15px] text-slate-600 space-y-3.5 leading-[1.85]">
+
+          <!-- 인포그래픽 1: 바이브 코딩 동작 원리 -->
+          <figure class="rounded-2xl border border-slate-200/80 bg-[#f8faff] overflow-hidden shadow-2xs">
+            <div class="p-3 sm:p-5 flex justify-center bg-[#f8faff]">
+              <img src="assets/vibe-coding-visual.jpg" alt="사람이 아이디어와 화면 구성을 설명하면 AI가 실시간으로 코드를 생성해 PC와 스마트폰 웹·앱을 완성하는 흐름" loading="lazy" class="w-full max-w-3xl h-auto rounded-xl object-contain">
+            </div>
+            <div class="grid grid-cols-3 border-t border-slate-200/70 bg-white text-center divide-x divide-slate-200/70 text-[11.5px] sm:text-xs">
+              <div class="p-2.5 sm:p-3">
+                <span class="font-mono font-extrabold text-blue-600 block">01 · 아이디어 설명</span>
+                <span class="text-slate-600 mt-0.5 block">한국어로 목적·분위기 요청</span>
+              </div>
+              <div class="p-2.5 sm:p-3">
+                <span class="font-mono font-extrabold text-indigo-600 block">02 · AI 코드 생성</span>
+                <span class="text-slate-600 mt-0.5 block">실시간 구현 및 대화 수정</span>
+              </div>
+              <div class="p-2.5 sm:p-3">
+                <span class="font-mono font-extrabold text-emerald-600 block">03 · 웹·앱 완성</span>
+                <span class="text-slate-600 mt-0.5 block">PC·스마트폰 즉시 실행</span>
+              </div>
+            </div>
+            <figcaption class="px-4 sm:px-5 py-3 bg-slate-50/90 border-t border-slate-200/70 text-[12.5px] sm:text-[13px] text-slate-600 leading-relaxed">
+              <strong class="text-slate-900">그림 읽기 ·</strong> 사람은 만들고 싶은 목적과 화면 분위기를 설명하고, AI가 이를 실제 동작하는 코드로 변환합니다. 완성된 결과는 별도 앱 설치 없이 PC와 스마트폰 브라우저에서 바로 열립니다.
+            </figcaption>
+          </figure>
+
+          <div class="text-[14px] sm:text-[15px] text-slate-600 space-y-3 leading-[1.85]">
             <p>
-              <strong class="text-slate-900 font-bold">바이브 코딩(Vibe Coding)</strong>은 복잡한 프로그래밍 문법을 직접 외워 입력하는 대신, <strong class="text-slate-900 font-bold">일상적인 한국어로 원하는 분위기와 기능을 설명하면 AI가 실시간으로 코드를 작성하고 수정해 주는 새로운 개발 방식</strong>입니다.
+              <strong class="text-slate-900 font-bold">바이브 코딩(Vibe Coding)</strong>은 프로그래밍 언어를 직접 입력하는 대신, <strong class="text-slate-900 font-bold">일상적인 한국어로 원하는 구조와 기능을 설명하고 결과를 보며 대화로 다듬어 나가는 개발 방식</strong>입니다.
             </p>
             <p>
-              개발자가 아니더라도 아이디어를 명확하게 정리하고 AI와 차근차근 대화를 이어갈 수 있다면, 누구나 단 몇 시간 만에 실제로 동작하는 나만의 디지털 도구를 완성할 수 있습니다.
+              중요한 것은 코딩 암기가 아니라 <strong>무엇을 만들지 명확히 정리하는 기획력</strong>과 <strong>화면 결과를 직접 확인하며 수정 요청을 이어가는 검수 역량</strong>입니다.
             </p>
+          </div>
+
+          <!-- 역할 구분표 (사람 vs AI vs 브라우저 vs 배포) -->
+          <div class="space-y-2.5 pt-1">
+            <h3 class="font-extrabold text-slate-900 text-[15px] tracking-tight">한눈에 보는 역할 구분</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-[13px]">
+              <div class="step-card p-4 bg-slate-50/70 space-y-1">
+                <span class="inline-block px-2 py-0.5 rounded-md bg-slate-900 text-white text-[11px] font-extrabold">사람 (나)</span>
+                <p class="text-slate-600 leading-relaxed pt-1">주제 선정, 원하는 기능·분위기 설명, 실행 결과 직접 확인 및 최종 결정</p>
+              </div>
+              <div class="step-card p-4 bg-blue-50/50 border-blue-200/70 space-y-1">
+                <span class="inline-block px-2 py-0.5 rounded-md bg-blue-600 text-white text-[11px] font-extrabold">생성형 AI</span>
+                <p class="text-slate-600 leading-relaxed pt-1">요청에 맞춘 HTML·CSS·JS 코드 작성, 디자인 다듬기, 오류 분석 및 수정</p>
+              </div>
+              <div class="step-card p-4 bg-slate-50/70 space-y-1">
+                <span class="inline-block px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[11px] font-extrabold">웹 브라우저</span>
+                <p class="text-slate-600 leading-relaxed pt-1">저장한 <code class="font-mono text-slate-800 font-semibold">index.html</code>을 실제 화면으로 그려주고 버튼·기능을 실행</p>
+              </div>
+              <div class="step-card p-4 bg-emerald-50/50 border-emerald-200/70 space-y-1">
+                <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-extrabold">배포 서비스</span>
+                <p class="text-slate-600 leading-relaxed pt-1">내 컴퓨터 파일을 누구나 접속할 수 있는 HTTPS 인터넷 주소로 공개</p>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -491,12 +540,40 @@
           </div>
         </div>
 
-        <!-- 04. 웹 화면을 구성하는 3대 요소 -->
+        <!-- 04. 웹 화면을 구성하는 3대 요소 (집 짓기 인포그래픽 포함) -->
         <div class="section-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-5 sm:space-y-6">
           <div class="border-b border-slate-100 pb-4">
             <h2 class="section-heading text-lg sm:text-[22px]"><span>단일 HTML 파일(<code class="font-mono text-blue-600 text-base sm:text-lg">index.html</code>)의 3대 요소</span></h2>
             <p class="text-[13.5px] sm:text-sm text-slate-500 mt-1.5 leading-relaxed">웹페이지를 집 짓기에 비유하면 아래 3가지 요소가 하나의 파일 안에 유기적으로 결합되어 동작합니다.</p>
           </div>
+
+          <!-- 인포그래픽 2: HTML + CSS + JS 집 짓기 도식 -->
+          <figure class="rounded-2xl border border-slate-200/80 bg-[#f8faff] overflow-hidden shadow-2xs">
+            <div class="p-3 sm:p-5 flex justify-center bg-[#f8faff]">
+              <img src="assets/html-css-js-visual.jpg" alt="집의 뼈대(HTML), 인테리어 색감(CSS), 전기와 스위치(JavaScript)가 합쳐져 하나의 웹 화면이 완성되는 인포그래픽" loading="lazy" class="w-full max-w-3xl h-auto rounded-xl object-contain">
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 border-t border-slate-200/70 bg-white text-center divide-y sm:divide-y-0 sm:divide-x divide-slate-200/70 text-[11.5px] sm:text-xs">
+              <div class="p-2.5 sm:p-3">
+                <span class="font-mono font-extrabold text-slate-800 block">HTML</span>
+                <span class="text-slate-500 mt-0.5 block">뼈대 · 화면 구조</span>
+              </div>
+              <div class="p-2.5 sm:p-3">
+                <span class="font-mono font-extrabold text-blue-600 block">CSS</span>
+                <span class="text-slate-500 mt-0.5 block">인테리어 · 색감</span>
+              </div>
+              <div class="p-2.5 sm:p-3">
+                <span class="font-mono font-extrabold text-amber-600 block">JavaScript</span>
+                <span class="text-slate-500 mt-0.5 block">전기 · 버튼 동작</span>
+              </div>
+              <div class="p-2.5 sm:p-3 bg-blue-50/40">
+                <span class="font-mono font-extrabold text-indigo-700 block">index.html</span>
+                <span class="text-slate-600 mt-0.5 block">하나의 완성 웹페이지</span>
+              </div>
+            </div>
+            <figcaption class="px-4 sm:px-5 py-3 bg-slate-50/90 border-t border-slate-200/70 text-[12.5px] sm:text-[13px] text-slate-600 leading-relaxed">
+              <strong class="text-slate-900">그림 읽기 ·</strong> 수정할 때 “제목 문구를 바꿔줘”는 <strong>HTML</strong>, “글자를 키우고 따뜻한 색으로 바꿔줘”는 <strong>CSS</strong>, “버튼을 누르면 계산되게 해줘”는 <strong>JavaScript</strong> 영역을 AI가 고쳐줍니다.
+            </figcaption>
+          </figure>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="step-card bg-slate-50/60 p-5 sm:p-6 space-y-2.5">
@@ -556,35 +633,46 @@
             <p class="text-[13.5px] sm:text-sm text-slate-500 mt-1.5 leading-relaxed">AI에게 원하는 결과물을 정확히 요청하는 대화 문장을 프롬프트라고 합니다. 아래 4가지 요소를 담아 구체적으로 말할수록 완성도가 높아집니다.</p>
           </div>
 
-          <!-- 프롬프트 4대 요소 조합 공식 카드 -->
+          <!-- 프롬프트 4대 요소 조합 공식 인포그래픽 카드 -->
           <div class="bg-blue-50/55 border border-blue-200/80 rounded-2xl p-4 sm:p-5 space-y-4">
-            <h3 class="font-extrabold text-blue-950 text-[14.5px] tracking-tight">프롬프트 4단계 작성 공식</h3>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <h3 class="font-extrabold text-blue-950 text-[14.5px] tracking-tight">프롬프트 4단계 작성 공식</h3>
+              <span class="text-[11.5px] text-blue-700/80 font-medium">아래 4가지 색상이 실제 문장에서 어떻게 조합되는지 확인해 보세요</span>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-[13px]">
-              <div class="bg-white p-4 rounded-xl border border-blue-100/90 shadow-2xs space-y-1">
-                <span class="font-mono text-xs font-extrabold text-blue-600 block">01 · 목적</span>
+              <div class="bg-white p-4 rounded-xl border border-sky-200/90 shadow-2xs space-y-1">
+                <span class="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold text-sky-700"><span class="w-2 h-2 rounded-full bg-sky-500"></span>01 · 목적</span>
                 <span class="text-slate-600 leading-relaxed block">만들고 싶은 웹·앱의 주제와 용도 정의</span>
               </div>
-              <div class="bg-white p-4 rounded-xl border border-blue-100/90 shadow-2xs space-y-1">
-                <span class="font-mono text-xs font-extrabold text-blue-600 block">02 · 핵심 기능</span>
+              <div class="bg-white p-4 rounded-xl border border-emerald-200/90 shadow-2xs space-y-1">
+                <span class="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold text-emerald-700"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>02 · 핵심 기능</span>
                 <span class="text-slate-600 leading-relaxed block">화면에 꼭 들어갈 주요 기능 2–3가지 명시</span>
               </div>
-              <div class="bg-white p-4 rounded-xl border border-blue-100/90 shadow-2xs space-y-1">
-                <span class="font-mono text-xs font-extrabold text-blue-600 block">03 · 디자인 분위기</span>
+              <div class="bg-white p-4 rounded-xl border border-violet-200/90 shadow-2xs space-y-1">
+                <span class="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold text-violet-700"><span class="w-2 h-2 rounded-full bg-violet-500"></span>03 · 디자인 분위기</span>
                 <span class="text-slate-600 leading-relaxed block">색상 톤, 카드 레이아웃, 모바일 반응형 지정</span>
               </div>
-              <div class="bg-white p-4 rounded-xl border border-blue-100/90 shadow-2xs space-y-1">
-                <span class="font-mono text-xs font-extrabold text-blue-600 block">04 · 파일 형식</span>
-                <span class="text-slate-600 leading-relaxed block">실행이 쉬운 단일 <code class="font-mono text-blue-700 font-bold">index.html</code> 파일 요청</span>
+              <div class="bg-white p-4 rounded-xl border border-amber-200/90 shadow-2xs space-y-1">
+                <span class="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold text-amber-700"><span class="w-2 h-2 rounded-full bg-amber-500"></span>04 · 파일 형식</span>
+                <span class="text-slate-600 leading-relaxed block">실행이 쉬운 단일 <code class="font-mono text-amber-800 font-bold">index.html</code> 파일 요청</span>
               </div>
             </div>
 
-            <!-- 대표 예시 박스 (다크 네이비 시그니처 프롬프트 박스) -->
-            <div class="prompt-surface-dark p-4 sm:p-5 flex items-start justify-between gap-3">
-              <div id="prompt-formula-ex" class="text-[13.5px] sm:text-[14px] leading-[1.75] text-slate-100 select-all">스마트폰 화면에 최적화된 모바일 반응형 포트폴리오 웹사이트를 만들어줘. 상단 프로필, 대표 경력 3가지 카드, 연락처 버튼을 꼭 포함하고, 깔끔하고 세련된 네이비 톤의 단일 HTML 파일(index.html)로 작성해줘.</div>
-              <button type="button" onclick="copyRawText('prompt-formula-ex', this)" class="inline-copy-btn-dark mt-0.5">
-                <i class="fa-regular fa-clone text-[10px]"></i>
-                <span>복사</span>
-              </button>
+            <!-- 대표 예시 박스 (색상별 구조 해부 하이라이트 + 순수 텍스트 복사) -->
+            <div class="prompt-surface-dark p-4 sm:p-5 space-y-3.5">
+              <div class="flex items-start justify-between gap-3">
+                <div id="prompt-formula-ex" class="text-[13.5px] sm:text-[14px] leading-[1.9] text-slate-100 select-all"><span class="px-1.5 py-0.5 rounded bg-sky-500/20 border-b-2 border-sky-400 text-sky-100">스마트폰 화면에 최적화된 모바일 반응형 포트폴리오 웹사이트를 만들어줘.</span> <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 border-b-2 border-emerald-400 text-emerald-100">상단 프로필, 대표 경력 3가지 카드, 연락처 버튼을 꼭 포함하고,</span> <span class="px-1.5 py-0.5 rounded bg-violet-500/20 border-b-2 border-violet-400 text-violet-100">깔끔하고 세련된 네이비 톤의</span> <span class="px-1.5 py-0.5 rounded bg-amber-500/20 border-b-2 border-amber-400 text-amber-100">단일 HTML 파일(index.html)로 작성해줘.</span></div>
+                <button type="button" onclick="copyRawText('prompt-formula-ex', this)" class="inline-copy-btn-dark mt-0.5">
+                  <i class="fa-regular fa-clone text-[10px]"></i>
+                  <span>복사</span>
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2.5 border-t border-white/10 text-[11px] text-slate-300">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-400"></span>목적</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>핵심 기능</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-violet-400"></span>디자인 분위기</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>파일 형식</span>
+              </div>
             </div>
           </div>
 
@@ -1139,12 +1227,36 @@
           </div>
         </div>
 
-        <!-- 2단계: 배포 및 오류 해결 -->
+        <!-- 2단계: 배포 및 오류 해결 (배포 인포그래픽 + 체크리스트 + 도구 + 진단표) -->
         <div class="section-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-5 sm:space-y-6">
           <div class="border-b border-slate-100 pb-4">
             <h2 class="section-heading text-lg sm:text-[22px]">2단계 · 배포 및 오류 해결</h2>
             <p class="text-[13.5px] sm:text-sm text-slate-500 mt-1.5 leading-relaxed">저장한 HTML 파일을 인터넷 주소(URL)로 공개하고, 실행 중 문제가 생기면 AI에게 바로 수정을 요청합니다.</p>
           </div>
+
+          <!-- 인포그래픽 3: 로컬 폴더 → 클라우드 배포 → QR · 스마트폰 설치 흐름 -->
+          <figure class="rounded-2xl border border-slate-200/80 bg-[#f8faff] overflow-hidden shadow-2xs">
+            <div class="p-3 sm:p-5 flex justify-center bg-[#f8faff]">
+              <img src="assets/web-deploy-visual.jpg" alt="내 컴퓨터의 index.html 폴더를 클라우드에 드래그해 배포하면 QR 코드와 스마트폰 홈 화면 앱으로 바로 실행되는 과정" loading="lazy" class="w-full max-w-3xl h-auto rounded-xl object-contain">
+            </div>
+            <div class="grid grid-cols-3 border-t border-slate-200/70 bg-white text-center divide-x divide-slate-200/70 text-[11.5px] sm:text-xs">
+              <div class="p-2.5 sm:p-3">
+                <span class="font-mono font-extrabold text-slate-800 block">01 · 폴더 준비</span>
+                <span class="text-slate-500 mt-0.5 block">index.html + 사진 파일</span>
+              </div>
+              <div class="p-2.5 sm:p-3">
+                <span class="font-mono font-extrabold text-blue-600 block">02 · 드래그 배포</span>
+                <span class="text-slate-500 mt-0.5 block">HTTPS 인터넷 주소 생성</span>
+              </div>
+              <div class="p-2.5 sm:p-3">
+                <span class="font-mono font-extrabold text-emerald-600 block">03 · 모바일 공유</span>
+                <span class="text-slate-500 mt-0.5 block">QR 스캔 · 홈 화면 추가</span>
+              </div>
+            </div>
+            <figcaption class="px-4 sm:px-5 py-3 bg-slate-50/90 border-t border-slate-200/70 text-[12.5px] sm:text-[13px] text-slate-600 leading-relaxed">
+              <strong class="text-slate-900">그림 읽기 ·</strong> 내 컴퓨터에 저장한 <code class="font-mono text-slate-800 font-semibold">index.html</code>과 이미지가 든 폴더 전체를 Netlify에 올리면 원본은 내 컴퓨터에 그대로 유지되면서 누구나 접속할 수 있는 공개 웹 주소가 발급됩니다.
+            </figcaption>
+          </figure>
 
           <!-- 배포 전 3단계 체크리스트 -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
@@ -1232,6 +1344,109 @@
                 <strong class="text-slate-900 block mb-1">갤럭시 · 안드로이드 (Chrome)</strong>
                 배포 주소로 접속 → 우측 상단 <strong>메뉴(⋮)</strong> → <strong>[홈 화면에 추가]</strong> 선택
               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 실전 문제 해결 진단표 & 공개 전 통과 기준 체크리스트 (Notion 9·10회차 전문 검수 체계 반영) -->
+        <div class="section-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-5 sm:space-y-6">
+          <div class="border-b border-slate-100 pb-4">
+            <h2 class="section-heading text-lg sm:text-[22px]">문제가 생기면 어디부터 볼까요?</h2>
+            <p class="text-[13.5px] sm:text-sm text-slate-500 mt-1.5 leading-relaxed">실습 중 자주 마주치는 상황별 점검 순서입니다. 당황하지 말고 원인을 짚어 AI에게 한 가지씩 수정을 요청하세요.</p>
+          </div>
+
+          <!-- PC용 문제 해결 진단표 -->
+          <div class="hidden md:block overflow-hidden rounded-2xl border border-slate-200/90">
+            <table class="w-full text-[13.5px] text-left border-collapse">
+              <thead class="bg-slate-50 text-slate-800 font-extrabold border-b border-slate-200">
+                <tr>
+                  <th class="p-3.5 border-r border-slate-200/80 w-48">현상</th>
+                  <th class="p-3.5 border-r border-slate-200/80 w-60">먼저 확인할 점</th>
+                  <th class="p-3.5">다음 행동</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200/80 text-slate-600 leading-relaxed">
+                <tr>
+                  <td class="p-3.5 font-bold text-slate-900 bg-slate-50/50 border-r border-slate-200/80">화면이 흰 백지로 멈춤</td>
+                  <td class="p-3.5 border-r border-slate-200/80">코드 끝부분이 잘렸거나 괄호·따옴표 오류</td>
+                  <td class="p-3.5">AI에게 “생략 없이 전체 <code class="font-mono text-blue-700 font-semibold">index.html</code> 코드를 다시 작성해줘” 요청</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold text-slate-900 bg-slate-50/50 border-r border-slate-200/80">버튼을 눌러도 무반응</td>
+                  <td class="p-3.5 border-r border-slate-200/80">버튼과 자바스크립트 동작 연결 누락</td>
+                  <td class="p-3.5">어느 버튼이 안 눌리는지 구체적으로 적고 이벤트 연결 수정 요청</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold text-slate-900 bg-slate-50/50 border-r border-slate-200/80">사진·이미지가 깨짐</td>
+                  <td class="p-3.5 border-r border-slate-200/80">사진 파일을 빼고 HTML만 업로드했거나 경로 불일치</td>
+                  <td class="p-3.5"><code class="font-mono text-slate-800 font-semibold">index.html</code>과 이미지가 든 <strong>폴더 전체</strong>를 Netlify에 다시 드래그</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold text-slate-900 bg-slate-50/50 border-r border-slate-200/80">스마트폰에서 글자·버튼 잘림</td>
+                  <td class="p-3.5 border-r border-slate-200/80">고정 가로 폭 설정으로 모바일 반응형 미적용</td>
+                  <td class="p-3.5">“스마트폰 세로 화면에 맞춰 자동 줄바꿈·반응형으로 고쳐줘” 요청</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold text-slate-900 bg-slate-50/50 border-r border-slate-200/80">배포 주소에 로그인 창 뜸</td>
+                  <td class="p-3.5 border-r border-slate-200/80">Netlify 이메일 미인증 또는 비공개(Private) 설정</td>
+                  <td class="p-3.5">가입 이메일 인증 완료 또는 사이트 설정에서 <strong>Public</strong>으로 변경</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold text-slate-900 bg-slate-50/50 border-r border-slate-200/80">404 페이지 없음 표시</td>
+                  <td class="p-3.5 border-r border-slate-200/80">메인 파일 이름이 <code class="font-mono text-slate-800 font-semibold">index.html</code>이 아님</td>
+                  <td class="p-3.5">파일명을 소문자 <code class="font-mono text-blue-700 font-semibold">index.html</code>로 바꾼 뒤 폴더째 재업로드</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 모바일용 문제 해결 카드 -->
+          <div class="md:hidden space-y-2.5 text-[13px]">
+            <div class="rounded-2xl border border-slate-200/90 bg-slate-50/60 p-4 space-y-1.5">
+              <p class="font-extrabold text-slate-900">화면이 흰 백지로 멈춤</p>
+              <p class="text-slate-500 text-xs">확인: 코드 잘림 · 문법 오류</p>
+              <p class="text-slate-700 leading-relaxed">AI에게 “생략 없이 전체 index.html 코드를 다시 작성해줘”라고 요청하세요.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200/90 bg-slate-50/60 p-4 space-y-1.5">
+              <p class="font-extrabold text-slate-900">버튼을 눌러도 무반응</p>
+              <p class="text-slate-500 text-xs">확인: 자바스크립트 이벤트 연결 누락</p>
+              <p class="text-slate-700 leading-relaxed">안 눌리는 버튼 이름을 알려주고 동작 연결을 고쳐달라고 요청하세요.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200/90 bg-slate-50/60 p-4 space-y-1.5">
+              <p class="font-extrabold text-slate-900">사진·이미지가 깨져서 안 보임</p>
+              <p class="text-slate-500 text-xs">확인: 이미지 파일 미포함 · 파일명 불일치</p>
+              <p class="text-slate-700 leading-relaxed">index.html과 이미지가 함께 들어 있는 <strong>폴더 전체</strong>를 Netlify에 다시 올려주세요.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200/90 bg-slate-50/60 p-4 space-y-1.5">
+              <p class="font-extrabold text-slate-900">배포 주소에 로그인 창이 뜸</p>
+              <p class="text-slate-500 text-xs">확인: Netlify 이메일 미인증 · 비공개 설정</p>
+              <p class="text-slate-700 leading-relaxed">가입 이메일 인증을 완료하거나 사이트 접근 설정을 <strong>Public</strong>으로 변경하세요.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200/90 bg-slate-50/60 p-4 space-y-1.5">
+              <p class="font-extrabold text-slate-900">404 페이지 없음 표시</p>
+              <p class="text-slate-500 text-xs">확인: 메인 파일명 오류</p>
+              <p class="text-slate-700 leading-relaxed">메인 파일 이름을 반드시 소문자 <code class="font-mono font-bold text-blue-700">index.html</code>로 맞춰주세요.</p>
+            </div>
+          </div>
+
+          <!-- 공개 전 확인 체크리스트 (통과 기준 & 자료 권리) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+            <div class="rounded-2xl border border-blue-200/80 bg-blue-50/40 p-5 space-y-2.5">
+              <h3 class="font-extrabold text-blue-950 text-[15px] tracking-tight">완성 확인 · 통과 기준</h3>
+              <ul class="text-[13px] text-slate-700 space-y-1.5 leading-relaxed">
+                <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span>코드가 만들어졌다는 안내만 믿지 말고, 실제 브라우저에서 버튼과 입력을 직접 눌러 확인합니다.</span></li>
+                <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span>PC 화면뿐 아니라 스마트폰에서도 글자 크기와 여백이 편안한지 함께 점검합니다.</span></li>
+                <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span>배포 후 QR 코드를 직접 스캔해 다른 기기에서도 정상적으로 열리는지 확인합니다.</span></li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-amber-200/80 bg-amber-50/45 p-5 space-y-2.5">
+              <h3 class="font-extrabold text-amber-950 text-[15px] tracking-tight">공개 전 주의사항 · 개인정보와 저작권</h3>
+              <ul class="text-[13px] text-slate-700 space-y-1.5 leading-relaxed">
+                <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0"></span><span>배포 주소는 누구나 접속할 수 있으므로 실제 집 주소·주민번호·계좌번호 등 민감한 정보는 넣지 않습니다.</span></li>
+                <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0"></span><span>타인의 사진·그림·음성을 사용할 때는 반드시 본인이 직접 제작했거나 사용 권리가 허용된 자료만 활용합니다.</span></li>
+                <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0"></span><span>공개된 도구·템플릿이라도 용도와 조건을 확인한 뒤 사용하는 습관이 중요합니다.</span></li>
+              </ul>
             </div>
           </div>
         </div>
@@ -1332,6 +1547,21 @@
                 </a>
               </div>
               <p class="text-[13.5px] text-slate-600 leading-[1.7]">Windows·Mac 운영체제별 Git 설치 방법과 버전 관리 기초를 한국어로 익힐 수 있는 공식 안내서입니다.</p>
+            </div>
+          </div>
+
+          <!-- 웹·앱 이후 AI 창작 확장 로드맵 -->
+          <div class="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-blue-50/40 p-5 space-y-3">
+            <h3 class="font-extrabold text-slate-900 text-[15px] tracking-tight">웹·앱 완성 이후, AI로 더 넓혀볼 수 있는 영역</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px] text-slate-600">
+              <div class="bg-white rounded-xl p-4 border border-slate-200/80 space-y-1">
+                <span class="inline-block text-[11px] font-extrabold text-blue-700">AI 멀티미디어 생성</span>
+                <p class="leading-relaxed">오픈소스 AI 모델과 원격 GPU(Modal 등)를 활용해 내 웹사이트에 넣을 <strong>안내 음성(TTS) · 자막 받아쓰기(STT) · 홍보 이미지 · 짧은 영상</strong>까지 직접 생성할 수 있습니다.</p>
+              </div>
+              <div class="bg-white rounded-xl p-4 border border-slate-200/80 space-y-1">
+                <span class="inline-block text-[11px] font-extrabold text-indigo-700">AI 기반 자동 영상 편집</span>
+                <p class="leading-relaxed">생성한 영상·음성·한글 자막 트랙을 AI에게 요청해 <strong>FFmpeg · HyperFrames · Remotion</strong> 같은 도구로 세로 숏폼 홍보 영상까지 자동 편집할 수 있습니다.</p>
+              </div>
             </div>
           </div>
         </div>
