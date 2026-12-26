@@ -2085,11 +2085,6 @@
       <!-- 상단 툴바 -->
       <div class="px-4 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="hidden sm:flex items-center gap-1.5 mr-1">
-            <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-          </div>
           <span id="preview-author-badge" class="px-2 py-0.5 bg-blue-600 text-white rounded text-[11px] font-bold shrink-0"></span>
           <h4 id="preview-modal-title" class="font-bold text-sm truncate">웹사이트 미리보기</h4>
         </div>
@@ -2813,17 +2808,8 @@
         if (previewState === 'ok' || previewState === 'html') {
           previewBox = `
             <div onclick="openPreviewByIdx(${idx})" class="group/preview relative w-full aspect-[4/3] sm:aspect-[16/10] bg-slate-100 overflow-hidden cursor-pointer border-b border-slate-100" title="클릭하여 크게 미리보기">
-              <!-- 미니 브라우저 상단 바 -->
-              <div class="relative z-10 h-5 px-2.5 bg-slate-100/95 border-b border-slate-200/80 flex items-center justify-between text-[9px] text-slate-400">
-                <div class="flex items-center gap-1">
-                  <span class="w-1.5 h-1.5 rounded-full bg-rose-300"></span>
-                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
-                </div>
-                <span class="font-mono truncate max-w-[75%]">${escapeGalleryHtml(domainText)}</span>
-              </div>
               <!-- 반응형 라이브 아이프레임 (모바일/PC 비율 자동 맞춤) -->
-              <div class="relative w-full h-[calc(100%-1.25rem)] bg-white overflow-hidden">
+              <div class="relative w-full h-full bg-white overflow-hidden">
                 <div class="preview-placeholder absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-slate-50 text-slate-400">
                   <i class="fa-solid fa-circle-notch fa-spin text-base text-blue-400"></i>
                   <span class="text-[11px] font-medium">미리보기 불러오는 중...</span>
@@ -2831,7 +2817,7 @@
                 <iframe data-preview-idx="${idx}" tabindex="-1" scrolling="no" sandbox="allow-scripts allow-same-origin allow-forms" class="lazy-preview-frame gallery-preview-frame pointer-events-none border-0 bg-white opacity-0 transition-opacity duration-300"></iframe>
               </div>
               <!-- 호버 오버레이 -->
-              <div class="absolute inset-0 top-5 bg-slate-900/0 group-hover/preview:bg-slate-900/40 transition-all duration-200 flex items-center justify-center z-20">
+              <div class="absolute inset-0 bg-slate-900/0 group-hover/preview:bg-slate-900/40 transition-all duration-200 flex items-center justify-center z-20">
                 <span class="opacity-0 group-hover/preview:opacity-100 transform translate-y-1 group-hover/preview:translate-y-0 transition-all duration-200 px-3.5 py-1.5 bg-white text-slate-900 rounded-full text-xs font-extrabold shadow-lg flex items-center gap-1.5">
                   <i class="fa-solid fa-expand text-blue-600 text-[11px]"></i>
                   <span>크게 미리보기</span>
