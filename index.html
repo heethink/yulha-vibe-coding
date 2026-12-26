@@ -129,7 +129,7 @@
           <span>수업 안내</span>
         </button>
         <button id="nav-session2" onclick="switchNav('session2')" class="nav-pill-idle px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 shrink-0 cursor-pointer">
-          <span>프롬프트 예</span>
+          <span>프롬프트</span>
         </button>
         <button id="nav-tools" onclick="switchNav('tools')" class="nav-pill-idle px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 shrink-0 cursor-pointer">
           <span>활용 사이트</span>
@@ -175,7 +175,7 @@
                 <div class="flex flex-wrap items-center gap-2 pt-1">
                   <button onclick="switchNav('session2')" class="px-4 py-2 rounded-xl bg-white text-slate-900 hover:bg-blue-50 text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer shadow-sm">
                     <i class="fa-solid fa-wand-magic-sparkles text-blue-600"></i>
-                    <span>프롬프트 예 바로가기</span>
+                    <span>프롬프트 바로가기</span>
                   </button>
                   <button onclick="switchNav('gallery')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-layer-group text-sky-300"></i>
@@ -385,14 +385,19 @@
           </div>
         </div>
 
-        <!-- 5. 프롬프트란? & 작성 공식 -->
+      </div>
+
+      <!-- [2차시 콘텐츠 패널: 프롬프트 가이드 + 1번부터 20번까지 추천 프롬프트] -->
+      <div id="content-session-2" class="hidden space-y-6">
+
+        <!-- 프롬프트란? & 작성 공식 -->
         <div class="section-card rounded-3xl p-6 sm:p-8 space-y-6">
           <div class="border-b border-slate-100 pb-3">
             <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">Prompt Engineering</span>
             <h2 class="text-xl font-bold text-slate-900 mt-0.5">프롬프트(Prompt)란? 효과적인 작성 공식</h2>
           </div>
 
-          <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
+          <div class="text-xs sm:text-[13px] text-slate-600 space-y-2 leading-relaxed">
             <p><strong>프롬프트란?</strong> 인공지능(AI)에게 우리가 원하는 정확한 결과를 얻기 위해 건네는 지시문이나 대화를 뜻합니다. 명령어가 아닌 일상적인 말로 지시하되, 조건이 구체적일수록 완성도 높은 결과가 나옵니다.</p>
           </div>
 
@@ -425,10 +430,6 @@
           </div>
         </div>
 
-      </div>
-
-      <!-- [2차시 콘텐츠 패널: 1번부터 20번까지 순서대로 정렬된 추천 프롬프트] -->
-      <div id="content-session-2" class="hidden space-y-6">
         <div class="section-card rounded-3xl p-6 sm:p-8 space-y-6">
           
           <!-- 헤더 안내 & 빠른 검색 -->
