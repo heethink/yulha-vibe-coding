@@ -143,28 +143,24 @@
       </div>
     </div>
 
-    <!-- 통합 1단 흐름형 메뉴 바 (왼쪽에서 오른쪽으로 수업 진행 순서) -->
+    <!-- 통합 1단 흐름형 메뉴 바: 수업 안내 › 프롬프트 › 제작 · 배포 › 갤러리 -->
     <nav class="border-t border-slate-100/90 bg-slate-50/70">
-      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap text-xs sm:text-[13px]">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar whitespace-nowrap text-xs sm:text-[13px]">
         <button id="nav-session1" onclick="switchNav('session1')" class="nav-pill-active px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 shrink-0 cursor-pointer">
           <span>수업 안내</span>
         </button>
-        <i class="fa-solid fa-chevron-right text-[9px] text-slate-300 shrink-0 px-0.5" aria-hidden="true"></i>
+        <i class="fa-solid fa-chevron-right text-[9px] text-slate-300 shrink-0" aria-hidden="true"></i>
         <button id="nav-session2" onclick="switchNav('session2')" class="nav-pill-idle px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 shrink-0 cursor-pointer">
           <span>프롬프트</span>
         </button>
-        <i class="fa-solid fa-chevron-right text-[9px] text-slate-300 shrink-0 px-0.5" aria-hidden="true"></i>
-        <button id="nav-tools" onclick="switchNav('tools')" class="nav-pill-idle px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 shrink-0 cursor-pointer">
-          <span>활용 사이트</span>
-        </button>
-        <i class="fa-solid fa-chevron-right text-[9px] text-slate-300 shrink-0 px-0.5" aria-hidden="true"></i>
+        <i class="fa-solid fa-chevron-right text-[9px] text-slate-300 shrink-0" aria-hidden="true"></i>
         <button id="nav-session3" onclick="switchNav('session3')" class="nav-pill-idle px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 shrink-0 cursor-pointer">
-          <span>배포</span>
+          <span>제작 · 배포</span>
         </button>
-        <i class="fa-solid fa-chevron-right text-[9px] text-slate-300 shrink-0 px-0.5" aria-hidden="true"></i>
+        <i class="fa-solid fa-chevron-right text-[9px] text-slate-300 shrink-0" aria-hidden="true"></i>
         <button id="nav-gallery" onclick="switchNav('gallery')" class="nav-pill-idle px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 shrink-0 cursor-pointer border border-blue-200/70 bg-white">
           <i class="fa-solid fa-layer-group text-[11px] text-blue-600"></i>
-          <span>작품 갤러리</span>
+          <span>갤러리</span>
         </button>
       </div>
     </nav>
@@ -200,7 +196,7 @@
                   </button>
                   <button onclick="switchNav('gallery')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-layer-group text-sky-300"></i>
-                    <span>작품 갤러리 보기 →</span>
+                    <span>갤러리 보기 →</span>
                   </button>
                 </div>
               </div>
@@ -438,6 +434,14 @@
           </div>
         </div>
 
+        <!-- 다음 단계 이동 -->
+        <div class="flex justify-end">
+          <button onclick="switchNav('session2')" class="px-5 py-3 rounded-2xl bg-slate-900 hover:bg-blue-600 text-white text-xs sm:text-sm font-bold shadow-sm hover:shadow-md transition flex items-center gap-2 cursor-pointer">
+            <span>다음 단계 · 프롬프트 작성하기</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
       </div>
 
       <!-- [2차시 콘텐츠 패널: 프롬프트 가이드 + 1번부터 20번까지 추천 프롬프트] -->
@@ -475,7 +479,7 @@
             <!-- 공식 예시 박스 (상단 우측 복사 버튼) -->
             <div class="rounded-xl border border-blue-200/90 overflow-hidden bg-white shadow-2xs">
               <div class="px-3.5 py-2 bg-blue-50/70 border-b border-blue-100 flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold text-blue-800">프롬프트 예시</span>
+                <span class="text-[11px] font-bold text-blue-800">작성 예시</span>
                 <button type="button" onclick="copyRawText('prompt-formula-ex', this)" class="inline-copy-btn">
                   <i class="fa-regular fa-clone text-[10px]"></i>
                   <span>복사</span>
@@ -561,17 +565,14 @@
             <!-- 1. 포트폴리오 웹사이트 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">01</span><span>포트폴리오 웹사이트</span></h4>
-                  <span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded text-[11px] font-bold">개인 브랜딩</span>
-                </div>
-                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
-                    <button type="button" onclick="copyRawText('prompt-1', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">01</span><span>포트폴리오 웹사이트</span></h4>
+                    <span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded text-[11px] font-bold">개인 브랜딩</span>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-1">나를 소개하는 깔끔한 1페이지 포트폴리오 웹사이트를 만들어줘. 상단에 이름과 한 줄 소개, 중간에 대표 경력·작품 3가지 카드, 하단에 이메일·인스타그램 연락처 버튼을 넣고 모바일에서도 깨지지 않는 반응형 HTML 단일 파일로 작성해줘.</div>
+                  <button type="button" onclick="copyRawText('prompt-1', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
+                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-1">나를 소개하는 깔끔한 1페이지 포트폴리오 웹사이트를 만들어줘. 상단에 이름과 한 줄 소개, 중간에 대표 경력·작품 3가지 카드, 하단에 이메일·인스타그램 연락처 버튼을 넣고 모바일에서도 깨지지 않는 반응형 HTML 단일 파일로 작성해줘.</div>
                 <p class="text-[11px] text-slate-500 bg-blue-50/60 p-2 rounded border border-blue-100">
                   <strong>팁:</strong> 캔바에서 만든 프로필 사진을 같은 폴더에 넣고 파일명만 바꾸면 바로 적용됩니다.
                 </p>
@@ -581,326 +582,266 @@
             <!-- 2. 카페·헬스장·피부과 매장 홍보 웹사이트 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">02</span><span>카페·헬스장·피부과 매장 홍보 웹사이트</span></h4>
-                  <span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded text-[11px] font-bold">매장 홍보</span>
-                </div>
-                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
-                    <button type="button" onclick="copyRawText('prompt-2', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">02</span><span>카페·헬스장·피부과 매장 홍보 웹사이트</span></h4>
+                    <span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded text-[11px] font-bold">매장 홍보</span>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-2">동네 스페셜티 카페(또는 헬스장·피부과) 홍보 웹사이트를 만들어줘. 매장 분위기 소개, 대표 메뉴·프로그램 4가지 가격표, 영업시간, 오시는 길 안내, 네이버 지도 링크 버튼을 포함해 따뜻한 베이지 톤의 HTML로 짜줘.</div>
+                  <button type="button" onclick="copyRawText('prompt-2', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
+                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-2">동네 스페셜티 카페(또는 헬스장·피부과) 홍보 웹사이트를 만들어줘. 매장 분위기 소개, 대표 메뉴·프로그램 4가지 가격표, 영업시간, 오시는 길 안내, 네이버 지도 링크 버튼을 포함해 따뜻한 베이지 톤의 HTML로 짜줘.</div>
               </div>
             </div>
 
             <!-- 3. 냉장고 재료 기반 레시피 추천 앱 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">03</span><span>냉장고 재료 기반 레시피 추천 앱</span></h4>
-                  <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-[11px] font-bold">요리 레시피</span>
-                </div>
-                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
-                    <button type="button" onclick="copyRawText('prompt-3', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">03</span><span>냉장고 재료 기반 레시피 추천 앱</span></h4>
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-[11px] font-bold">요리 레시피</span>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-3">계란, 두부, 양파, 김치, 대파 등 냉장고 속 자주 쓰는 재료 태그를 여러 개 선택하면 지금 바로 만들 수 있는 한식·간편식 레시피 10가지 데이터 중에서 일치율이 높은 요리와 조리 순서를 추천해주는 웹앱을 만들어줘.</div>
+                  <button type="button" onclick="copyRawText('prompt-3', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
+                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-3">계란, 두부, 양파, 김치, 대파 등 냉장고 속 자주 쓰는 재료 태그를 여러 개 선택하면 지금 바로 만들 수 있는 한식·간편식 레시피 10가지 데이터 중에서 일치율이 높은 요리와 조리 순서를 추천해주는 웹앱을 만들어줘.</div>
               </div>
             </div>
 
             <!-- 4. 동창회·모임 모바일 초대장 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">04</span><span>동창회·모임 모바일 초대장</span></h4>
-                  <span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded text-[11px] font-bold">모임 초대</span>
-                </div>
-                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
-                    <button type="button" onclick="copyRawText('prompt-4', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">04</span><span>동창회·모임 모바일 초대장</span></h4>
+                    <span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded text-[11px] font-bold">모임 초대</span>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-4">카카오톡으로 공유하기 좋은 세로형 모바일 동창회 초대장을 만들어줘. 모임 제목, 날짜와 시간, 장소 안내, 드레스코드, 그리고 아래에 ‘참석 여부 체크(참석/불참/미정)’와 한마디 남기기 입력창을 넣은 깔끔한 웹페이지로 만들어줘.</div>
+                  <button type="button" onclick="copyRawText('prompt-4', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
+                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-4">카카오톡으로 공유하기 좋은 세로형 모바일 동창회 초대장을 만들어줘. 모임 제목, 날짜와 시간, 장소 안내, 드레스코드, 그리고 아래에 ‘참석 여부 체크(참석/불참/미정)’와 한마디 남기기 입력창을 넣은 깔끔한 웹페이지로 만들어줘.</div>
               </div>
             </div>
 
             <!-- 5. 외국어(영어·스페인어 등) 공부 앱 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">05</span><span>외국어(영어·스페인어 등) 공부 앱</span></h4>
-                  <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-[11px] font-bold">학습 도우미</span>
-                </div>
-                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
-                    <button type="button" onclick="copyRawText('prompt-5', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">05</span><span>외국어(영어·스페인어 등) 공부 앱</span></h4>
+                    <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-[11px] font-bold">학습 도우미</span>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-5">여행 영어(또는 스페인어) 핵심 표현 15개를 플래시카드로 외우는 웹앱을 만들어줘. 카드를 클릭하면 뜻이 뒤집히고, ‘발음 듣기’ 버튼을 누르면 브라우저 음성 합성(SpeechSynthesis)으로 원어민 발음을 읽어주게 해줘.</div>
+                  <button type="button" onclick="copyRawText('prompt-5', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
+                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-5">여행 영어(또는 스페인어) 핵심 표현 15개를 플래시카드로 외우는 웹앱을 만들어줘. 카드를 클릭하면 뜻이 뒤집히고, ‘발음 듣기’ 버튼을 누르면 브라우저 음성 합성(SpeechSynthesis)으로 원어민 발음을 읽어주게 해줘.</div>
               </div>
             </div>
 
             <!-- 6. 나만의 독서 기록장 완독 게이지 앱 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">06</span><span>나만의 독서 기록장 완독 게이지 앱</span></h4>
-                  <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-[11px] font-bold">독서 관리</span>
-                </div>
-                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
-                    <button type="button" onclick="copyRawText('prompt-6', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">06</span><span>나만의 독서 기록장 완독 게이지 앱</span></h4>
+                    <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-[11px] font-bold">독서 관리</span>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-6">책 제목, 전체 페이지, 현재 읽은 페이지를 입력하면 완독률(%)을 계산해 초록색 진행 게이지 바로 보여주는 독서 기록장 웹앱을 만들어줘. 짧은 한 줄 감상평도 함께 저장할 수 있게 해줘.</div>
+                  <button type="button" onclick="copyRawText('prompt-6', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
+                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-6">책 제목, 전체 페이지, 현재 읽은 페이지를 입력하면 완독률(%)을 계산해 초록색 진행 게이지 바로 보여주는 독서 기록장 웹앱을 만들어줘. 짧은 한 줄 감상평도 함께 저장할 수 있게 해줘.</div>
               </div>
             </div>
 
             <!-- 7. 오늘의 기분별 책 추천기 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">07</span><span>오늘의 기분별 책 추천기</span></h4>
-                  <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-[11px] font-bold">도서 추천</span>
-                </div>
-                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
-                    <button type="button" onclick="copyRawText('prompt-7', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">07</span><span>오늘의 기분별 책 추천기</span></h4>
+                    <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-[11px] font-bold">도서 추천</span>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-7">‘지치고 위로가 필요할 때’, ‘새로운 영감이 필요할 때’, ‘가볍게 웃고 싶을 때’, ‘깊이 몰입하고 싶을 때’ 4가지 기분 버튼을 누르면 각각 어울리는 추천 도서 3권과 추천 이유, 인상 깊은 한 문장을 카드 형태로 보여주는 웹앱을 만들어줘.</div>
+                  <button type="button" onclick="copyRawText('prompt-7', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
+                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-7">‘지치고 위로가 필요할 때’, ‘새로운 영감이 필요할 때’, ‘가볍게 웃고 싶을 때’, ‘깊이 몰입하고 싶을 때’ 4가지 기분 버튼을 누르면 각각 어울리는 추천 도서 3권과 추천 이유, 인상 깊은 한 문장을 카드 형태로 보여주는 웹앱을 만들어줘.</div>
               </div>
             </div>
 
             <!-- 8. 아침 3줄 감사 일기 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">08</span><span>아침 3줄 감사 일기</span></h4>
-                  <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded text-[11px] font-bold">일상 관리</span>
-                </div>
-                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
-                    <button type="button" onclick="copyRawText('prompt-8', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">08</span><span>아침 3줄 감사 일기</span></h4>
+                    <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded text-[11px] font-bold">일상 관리</span>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-8">매일 아침 감사한 일 3가지를 적고 저장할 수 있는 감성 웹 일기장을 만들어줘. 오늘 날짜가 자동 표시되고, 3칸 입력 후 ‘오늘의 감사 저장’을 누르면 브라우저(localStorage)에 기록되어 날짜별로 다시 볼 수 있게 해줘.</div>
+                  <button type="button" onclick="copyRawText('prompt-8', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
+                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-8">매일 아침 감사한 일 3가지를 적고 저장할 수 있는 감성 웹 일기장을 만들어줘. 오늘 날짜가 자동 표시되고, 3칸 입력 후 ‘오늘의 감사 저장’을 누르면 브라우저(localStorage)에 기록되어 날짜별로 다시 볼 수 있게 해줘.</div>
               </div>
             </div>
 
             <!-- 9. 냉장고 파먹기 레시피 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">09</span><span>냉장고 파먹기 레시피</span></h4>
-                  <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-[11px] font-bold">요리 레시피</span>
-                </div>
-                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
-                    <button type="button" onclick="copyRawText('prompt-9', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">09</span><span>냉장고 파먹기 레시피</span></h4>
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-[11px] font-bold">요리 레시피</span>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-9">남은 자투리 식재료를 10분 안에 비우는 ‘냉장고 파먹기’ 전용 웹앱을 만들어줘. 조리 시간(5분/10분/15분)과 조리 도구(전자레인지/프라이팬/에어프라이어)로 필터링해 초간단 레시피를 보여주는 방식으로 짜줘.</div>
+                  <button type="button" onclick="copyRawText('prompt-9', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
-                <p class="text-[11px] text-slate-500 bg-amber-50/60 p-2 rounded border border-amber-100">
-                  <strong>팁:</strong> 3번은 ‘보유 재료 선택형’, 9번은 ‘조리 시간·도구 필터형’으로 차별화해 실습하면 비교 학습이 됩니다.
-                </p>
+                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-9">남은 자투리 식재료를 10분 안에 비우는 ‘냉장고 파먹기’ 전용 웹앱을 만들어줘. 조리 시간(5분/10분/15분)과 조리 도구(전자레인지/프라이팬/에어프라이어)로 필터링해 초간단 레시피를 보여주는 방식으로 짜줘.</div>
               </div>
             </div>
 
             <!-- 10. 구독 서비스 월 지출 계산기 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">10</span><span>구독 서비스 월 지출 계산기</span></h4>
-                  <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded text-[11px] font-bold">생활 계산기</span>
-                </div>
-                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
-                    <button type="button" onclick="copyRawText('prompt-10', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">10</span><span>구독 서비스 월 지출 계산기</span></h4>
+                    <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded text-[11px] font-bold">생활 계산기</span>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-10">넷플릭스, 유튜브 프리미엄, 쿠팡 와우, 음악 앱 등 내가 쓰는 구독 서비스를 추가하면 월간·연간 총 지출 금액을 자동으로 계산해주는 웹 계산기를 만들어줘. 서비스별 삭제 버튼과 카테고리별 비율 막대그래프도 넣어줘.</div>
+                  <button type="button" onclick="copyRawText('prompt-10', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
+                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-10">넷플릭스, 유튜브 프리미엄, 쿠팡 와우, 음악 앱 등 내가 쓰는 구독 서비스를 추가하면 월간·연간 총 지출 금액을 자동으로 계산해주는 웹 계산기를 만들어줘. 서비스별 삭제 버튼과 카테고리별 비율 막대그래프도 넣어줘.</div>
               </div>
             </div>
 
             <!-- 11. 장보기 체크리스트 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">11</span><span>장보기 체크리스트</span></h4>
-                  <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded text-[11px] font-bold">생활 도구</span>
-                </div>
-                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
-                    <button type="button" onclick="copyRawText('prompt-11', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">11</span><span>장보기 체크리스트</span></h4>
+                    <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded text-[11px] font-bold">생활 도구</span>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-11">마트에서 한 손으로 터치하기 쉬운 장보기 체크리스트 웹앱을 만들어줘. 채소·정육·유제품·생활용품 카테고리로 나뉘고, 품목과 예상 금액을 추가하면 체크한 항목에 취소선이 그어지며 남은 장바구니 개수를 알려줘.</div>
+                  <button type="button" onclick="copyRawText('prompt-11', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
+                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-11">마트에서 한 손으로 터치하기 쉬운 장보기 체크리스트 웹앱을 만들어줘. 채소·정육·유제품·생활용품 카테고리로 나뉘고, 품목과 예상 금액을 추가하면 체크한 항목에 취소선이 그어지며 남은 장바구니 개수를 알려줘.</div>
               </div>
             </div>
 
             <!-- 12. 단위·환율·빠른 계산기 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">12</span><span>단위·환율·빠른 계산기</span></h4>
-                  <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded text-[11px] font-bold">생활 계산기</span>
-                </div>
-                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
-                    <button type="button" onclick="copyRawText('prompt-12', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">12</span><span>단위·환율·빠른 계산기</span></h4>
+                    <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded text-[11px] font-bold">생활 계산기</span>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-12">평수↔제곱미터(㎡), 인치↔센티미터, 섭씨↔화씨, 그리고 기준 환율(달러·엔화)을 입력해 즉시 원화로 계산해주는 올인원 변환기 웹앱을 만들어줘. 탭으로 기능을 전환하고 큰 숫자로 결과를 보여줘.</div>
+                  <button type="button" onclick="copyRawText('prompt-12', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
+                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-12">평수↔제곱미터(㎡), 인치↔센티미터, 섭씨↔화씨, 그리고 기준 환율(달러·엔화)을 입력해 즉시 원화로 계산해주는 올인원 변환기 웹앱을 만들어줘. 탭으로 기능을 전환하고 큰 숫자로 결과를 보여줘.</div>
               </div>
             </div>
 
             <!-- 13. 큰 글씨 복용약 알림 체크 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">13</span><span>큰 글씨 복용약 알림 체크</span></h4>
-                  <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-[11px] font-bold">건강 관리</span>
-                </div>
-                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
-                    <button type="button" onclick="copyRawText('prompt-13', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">13</span><span>큰 글씨 복용약 알림 체크</span></h4>
+                    <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-[11px] font-bold">건강 관리</span>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-13">부모님도 쉽게 보실 수 있도록 아주 큰 글씨와 고대비 버튼으로 만든 ‘아침·점심·저녁·취침 전 복용약 체크표’ 웹앱을 만들어줘. 약 이름을 등록하고 큰 체크 버튼을 누르면 오늘 복용 완료 표시가 크게 뜨도록 해줘.</div>
+                  <button type="button" onclick="copyRawText('prompt-13', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
+                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-13">부모님도 쉽게 보실 수 있도록 아주 큰 글씨와 고대비 버튼으로 만든 ‘아침·점심·저녁·취침 전 복용약 체크표’ 웹앱을 만들어줘. 약 이름을 등록하고 큰 체크 버튼을 누르면 오늘 복용 완료 표시가 크게 뜨도록 해줘.</div>
               </div>
             </div>
 
             <!-- 14. 뽀모도로 집중 타이머 + 할 일 목록 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">14</span><span>뽀모도로 집중 타이머 + 할 일 목록</span></h4>
-                  <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-[11px] font-bold">생산성 도구</span>
-                </div>
-                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
-                    <button type="button" onclick="copyRawText('prompt-14', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">14</span><span>뽀모도로 집중 타이머 + 할 일 목록</span></h4>
+                    <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-[11px] font-bold">생산성 도구</span>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-14">25분 집중과 5분 휴식을 번갈아 알려주는 뽀모도로 타이머와 오른쪽에 오늘의 할 일(To-Do) 체크리스트를 함께 둔 생산성 웹앱을 만들어줘. 타이머가 끝나면 부드러운 알림음이 울리고 집중 완료 횟수가 올라가게 해줘.</div>
+                  <button type="button" onclick="copyRawText('prompt-14', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
+                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-14">25분 집중과 5분 휴식을 번갈아 알려주는 뽀모도로 타이머와 오른쪽에 오늘의 할 일(To-Do) 체크리스트를 함께 둔 생산성 웹앱을 만들어줘. 타이머가 끝나면 부드러운 알림음이 울리고 집중 완료 횟수가 올라가게 해줘.</div>
               </div>
             </div>
 
             <!-- 15. 아이·손주 맞춤 퀴즈 앱 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">15</span><span>아이·손주 맞춤 퀴즈 앱</span></h4>
-                  <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-[11px] font-bold">가족 퀴즈</span>
-                </div>
-                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
-                    <button type="button" onclick="copyRawText('prompt-15', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">15</span><span>아이·손주 맞춤 퀴즈 앱</span></h4>
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-[11px] font-bold">가족 퀴즈</span>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-15">초등학교 저학년 아이(또는 손주)와 함께 푸는 재미있는 동물·공룡 상식 OX 및 4지선다 퀴즈 10문제 웹앱을 만들어줘. 정답을 맞히면 칭찬 메시지와 별 스티커가 쌓이고, 마지막에 총점과 귀여운 응원 문구를 보여줘.</div>
+                  <button type="button" onclick="copyRawText('prompt-15', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
+                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-15">초등학교 저학년 아이(또는 손주)와 함께 푸는 재미있는 동물·공룡 상식 OX 및 4지선다 퀴즈 10문제 웹앱을 만들어줘. 정답을 맞히면 칭찬 메시지와 별 스티커가 쌓이고, 마지막에 총점과 귀여운 응원 문구를 보여줘.</div>
               </div>
             </div>
 
             <!-- 16. 물 마시기 & 스트레칭 트래커 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">16</span><span>물 마시기 & 스트레칭 트래커</span></h4>
-                  <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-[11px] font-bold">건강 관리</span>
-                </div>
-                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
-                    <button type="button" onclick="copyRawText('prompt-16', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">16</span><span>물 마시기 & 스트레칭 트래커</span></h4>
+                    <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-[11px] font-bold">건강 관리</span>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-16">하루 목표 물 섭취량 8잔(2L)을 물컵 아이콘 8개로 표시해 클릭할 때마다 물이 채워지는 트래커와, ‘목 돌리기·어깨 펴기·손목 털기’ 3가지 스트레칭 완료 체크 버튼을 한 화면에 담은 건강 웹앱을 만들어줘.</div>
+                  <button type="button" onclick="copyRawText('prompt-16', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
+                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-16">하루 목표 물 섭취량 8잔(2L)을 물컵 아이콘 8개로 표시해 클릭할 때마다 물이 채워지는 트래커와, ‘목 돌리기·어깨 펴기·손목 털기’ 3가지 스트레칭 완료 체크 버튼을 한 화면에 담은 건강 웹앱을 만들어줘.</div>
               </div>
             </div>
 
             <!-- 17. 나만의 디지털 명함 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">17</span><span>나만의 디지털 명함</span></h4>
-                  <span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded text-[11px] font-bold">개인 브랜딩</span>
-                </div>
-                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
-                    <button type="button" onclick="copyRawText('prompt-17', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">17</span><span>나만의 디지털 명함</span></h4>
+                    <span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded text-[11px] font-bold">개인 브랜딩</span>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-17">스마트폰 화면에 꽉 차는 디지털 명함 웹페이지를 만들어줘. 프로필 사진 자리, 이름, 직함, 주요 활동 3줄, 전화 걸기·문자·이메일·블로그 바로가기 큰 버튼을 배치하고 다크 네이비와 골드 포인트로 세련되게 디자인해줘.</div>
+                  <button type="button" onclick="copyRawText('prompt-17', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
+                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-17">스마트폰 화면에 꽉 차는 디지털 명함 웹페이지를 만들어줘. 프로필 사진 자리, 이름, 직함, 주요 활동 3줄, 전화 걸기·문자·이메일·블로그 바로가기 큰 버튼을 배치하고 다크 네이비와 골드 포인트로 세련되게 디자인해줘.</div>
               </div>
             </div>
 
             <!-- 18. 간단 견적서·영수증 PDF 생성기 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">18</span><span>간단 견적서·영수증 PDF 생성기</span></h4>
-                  <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded text-[11px] font-bold">업무 도구</span>
-                </div>
-                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
-                    <button type="button" onclick="copyRawText('prompt-18', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">18</span><span>간단 견적서·영수증 PDF 생성기</span></h4>
+                    <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded text-[11px] font-bold">업무 도구</span>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-18">공급자 정보, 수신자, 품목명·수량·단가를 입력하면 합계와 부가세(10%)를 자동 계산해 깔끔한 A4 견적서 양식으로 보여주고, ‘PDF로 인쇄/저장’ 버튼을 누르면 인쇄용 레이아웃(window.print)으로 출력되는 웹 도구를 만들어줘.</div>
+                  <button type="button" onclick="copyRawText('prompt-18', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
+                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-18">공급자 정보, 수신자, 품목명·수량·단가를 입력하면 합계와 부가세(10%)를 자동 계산해 깔끔한 A4 견적서 양식으로 보여주고, ‘PDF로 인쇄/저장’ 버튼을 누르면 인쇄용 레이아웃(window.print)으로 출력되는 웹 도구를 만들어줘.</div>
               </div>
             </div>
 
             <!-- 19. 테트리스 게임 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">19</span><span>테트리스 게임</span></h4>
-                  <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-[11px] font-bold">미니 게임</span>
-                </div>
-                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
-                    <button type="button" onclick="copyRawText('prompt-19', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">19</span><span>테트리스 게임</span></h4>
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-[11px] font-bold">미니 게임</span>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-19">키보드 방향키와 스페이스바(모바일은 화면 하단 터치 버튼)로 조작할 수 있는 클래식 테트리스 웹 게임을 단일 HTML 파일로 만들어줘. 다음 블록 미리보기, 점수판, 레벨별 속도 증가, 일시정지 기능을 포함해줘.</div>
+                  <button type="button" onclick="copyRawText('prompt-19', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
+                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-19">키보드 방향키와 스페이스바(모바일은 화면 하단 터치 버튼)로 조작할 수 있는 클래식 테트리스 웹 게임을 단일 HTML 파일로 만들어줘. 다음 블록 미리보기, 점수판, 레벨별 속도 증가, 일시정지 기능을 포함해줘.</div>
               </div>
             </div>
 
             <!-- 20. 레트로 게임 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">20</span><span>레트로 게임</span></h4>
-                  <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-[11px] font-bold">미니 게임</span>
-                </div>
-                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
-                    <button type="button" onclick="copyRawText('prompt-20', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">20</span><span>레트로 게임</span></h4>
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-[11px] font-bold">미니 게임</span>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-20">80~90년대 오락실 감성의 픽셀 아트 스타일 ‘벽돌 깨기(또는 스네이크 게임)’ 레트로 웹 게임을 만들어줘. 네온 그린/오렌지 컬러와 최고 점수 기록 기능, 게임 오버 후 바로 다시 시작 버튼을 넣어줘.</div>
+                  <button type="button" onclick="copyRawText('prompt-20', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
+                <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-20">80~90년대 오락실 감성의 픽셀 아트 스타일 ‘벽돌 깨기(또는 스네이크 게임)’ 레트로 웹 게임을 만들어줘. 네온 그린/오렌지 컬러와 최고 점수 기록 기능, 게임 오버 후 바로 다시 시작 버튼을 넣어줘.</div>
               </div>
             </div>
 
@@ -921,17 +862,15 @@
               <!-- 추가 실습 1 -->
               <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
                 <div class="space-y-2">
-                  <div class="flex items-center justify-between">
-                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-[11px] font-extrabold px-1.5 py-0.5 rounded bg-slate-900 text-white">심화 01</span><span>동네 베이커리 랜딩페이지</span></h4>
-                    <span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded text-[11px] font-bold">단일 HTML</span>
-                  </div>
-                  <p class="text-xs text-slate-600 leading-relaxed font-medium">내 컴퓨터에서 열리는 동네 베이커리 랜딩페이지 (단일 HTML 완성)<br><span class="text-slate-500 font-normal">따뜻한 베이지 톤의 베이커리 '달콤한 오후' 홍보 웹페이지를 단 하나의 파일(index.html)로 만듭니다.</span></p>
-                  <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 flex-wrap min-w-0">
+                      <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-[11px] font-extrabold px-1.5 py-0.5 rounded bg-slate-900 text-white">심화 01</span><span>동네 베이커리 랜딩페이지</span></h4>
+                      <span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded text-[11px] font-bold">단일 HTML</span>
+                    </div>
                     <button type="button" onclick="copyRawText('prompt-adv-1', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-adv-1">당신은 감성적인 웹 디자이너입니다.
+                  <p class="text-xs text-slate-600 leading-relaxed font-medium">내 컴퓨터에서 열리는 동네 베이커리 랜딩페이지 (단일 HTML 완성)<br><span class="text-slate-500 font-normal">따뜻한 베이지 톤의 베이커리 '달콤한 오후' 홍보 웹페이지를 단 하나의 파일(index.html)로 만듭니다.</span></p>
+                  <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-adv-1">당신은 감성적인 웹 디자이너입니다.
 단 하나의 파일(index.html)로 실행되는 따뜻한 동네 베이커리 '달콤한 오후'의 홍보 웹페이지를 만들어주세요.
 
 - 베이지와 브라운 톤의 부드럽고 따뜻한 색감
@@ -939,23 +878,20 @@
 - 외부 라이브러리 설치 없이 파일 더블클릭만으로 브라우저에서 바로 열리도록 완성된 HTML 코드를 클로드 아티팩트로 보여주세요.
 - 초보자가 읽기 편하도록 중요한 부분마다 친절한 한글 주석을 달아주세요.</div>
                 </div>
-                </div>
               </div>
 
               <!-- 추가 실습 2 -->
               <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
                 <div class="space-y-2">
-                  <div class="flex items-center justify-between">
-                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-[11px] font-extrabold px-1.5 py-0.5 rounded bg-slate-900 text-white">심화 02</span><span>규칙을 바꾸는 벽돌깨기 게임</span></h4>
-                    <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-[11px] font-bold">룰 커스텀</span>
-                  </div>
-                  <p class="text-xs text-slate-600 leading-relaxed font-medium">주석으로 규칙을 바꾸는 나만의 벽돌깨기 미니 게임<br><span class="text-slate-500 font-normal">초보자가 코드를 열어서 속도, 막대기 크기, 목숨 개수를 쉽게 바꿀 수 있습니다.</span></p>
-                  <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 flex-wrap min-w-0">
+                      <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-[11px] font-extrabold px-1.5 py-0.5 rounded bg-slate-900 text-white">심화 02</span><span>규칙을 바꾸는 벽돌깨기 게임</span></h4>
+                      <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-[11px] font-bold">룰 커스텀</span>
+                    </div>
                     <button type="button" onclick="copyRawText('prompt-adv-2', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-adv-2">브라우저에서 마우스나 키보드 좌우 방향키로 즐길 수 있는 미니 게임(벽돌깨기 게임)을 index.html 단일 파일로 만들어주세요.
+                  <p class="text-xs text-slate-600 leading-relaxed font-medium">주석으로 규칙을 바꾸는 나만의 벽돌깨기 미니 게임<br><span class="text-slate-500 font-normal">초보자가 코드를 열어서 속도, 막대기 크기, 목숨 개수를 쉽게 바꿀 수 있습니다.</span></p>
+                  <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-adv-2">브라우저에서 마우스나 키보드 좌우 방향키로 즐길 수 있는 미니 게임(벽돌깨기 게임)을 index.html 단일 파일로 만들어주세요.
 
 초보자가 코드를 열어서 쉽게 룰을 바꿀 수 있도록, 코드 상단에 아래와 같이 명확한 한글 주석과 설정 변수를 배치해주세요:
 // [초보자 수정 가이드]
@@ -965,52 +901,45 @@
 
 바로 화면 우측에서 플레이해볼 수 있게 해주세요.</div>
                 </div>
-                </div>
               </div>
 
               <!-- 추가 실습 3 -->
               <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
                 <div class="space-y-2">
-                  <div class="flex items-center justify-between">
-                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-[11px] font-extrabold px-1.5 py-0.5 rounded bg-slate-900 text-white">심화 03</span><span>3D 태양계 시뮬레이션</span></h4>
-                    <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-[11px] font-bold">3D 그래픽</span>
-                  </div>
-                  <p class="text-xs text-slate-600 leading-relaxed font-medium">마우스로 360도 돌려보는 3D 태양계 시뮬레이션<br><span class="text-slate-500 font-normal">CDN 라이브러리(Three.js)를 사용하여 마우스 드래그로 회전하고 휠로 줌인/줌아웃하는 우주 그래픽을 만듭니다.</span></p>
-                  <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 flex-wrap min-w-0">
+                      <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-[11px] font-extrabold px-1.5 py-0.5 rounded bg-slate-900 text-white">심화 03</span><span>3D 태양계 시뮬레이션</span></h4>
+                      <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-[11px] font-bold">3D 그래픽</span>
+                    </div>
                     <button type="button" onclick="copyRawText('prompt-adv-3', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-adv-3">Three.js CDN 라이브러리를 사용해서, 브라우저 화면 가득 마우스 좌클릭 드래그로 360도 자유롭게 돌려보고(OrbitControls) 휠로 줌인/아웃할 수 있는 '3D 태양계 시뮬레이션'을 index.html 단일 파일로 만들어주세요.
+                  <p class="text-xs text-slate-600 leading-relaxed font-medium">마우스로 360도 돌려보는 3D 태양계 시뮬레이션<br><span class="text-slate-500 font-normal">CDN 라이브러리(Three.js)를 사용하여 마우스 드래그로 회전하고 휠로 줌인/줌아웃하는 우주 그래픽을 만듭니다.</span></p>
+                  <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-adv-3">Three.js CDN 라이브러리를 사용해서, 브라우저 화면 가득 마우스 좌클릭 드래그로 360도 자유롭게 돌려보고(OrbitControls) 휠로 줌인/아웃할 수 있는 '3D 태양계 시뮬레이션'을 index.html 단일 파일로 만들어주세요.
 
 - 중앙의 빛나는 태양과 그 주위를 공전하는 행성들(수성, 금성, 지구, 화성, 목성, 토성)
 - 행성마다 고유한 색상과 자전 및 공전 애니메이션 적용
 - 우주 배경에 반짝이는 별빛 파티클 효과 추가
 - 클로드 아티팩트로 작성하여 우측 창에서 바로 마우스로 회전해볼 수 있도록 해주세요.</div>
                 </div>
-                </div>
               </div>
 
               <!-- 추가 실습 4 -->
               <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
                 <div class="space-y-2">
-                  <div class="flex items-center justify-between">
-                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-[11px] font-extrabold px-1.5 py-0.5 rounded bg-slate-900 text-white">심화 04</span><span>손가락으로 허공에 그림 그리기</span></h4>
-                    <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded text-[11px] font-bold">AI 비전</span>
-                  </div>
-                  <p class="text-xs text-slate-600 leading-relaxed font-medium">웹캠 손가락 인식 허공 핑거 페인팅 화폭<br><span class="text-slate-500 font-normal">구글 MediaPipe 손인식 기술로 웹캠 앞에서 검지손가락을 움직여 허공에 그림을 그리고 이미지로 다운로드합니다.</span></p>
-                  <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 overflow-hidden bg-slate-50/80">
-                  <div class="px-3.5 py-1.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-slate-500">프롬프트</span>
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 flex-wrap min-w-0">
+                      <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-[11px] font-extrabold px-1.5 py-0.5 rounded bg-slate-900 text-white">심화 04</span><span>손가락으로 허공에 그림 그리기</span></h4>
+                      <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded text-[11px] font-bold">AI 비전</span>
+                    </div>
                     <button type="button" onclick="copyRawText('prompt-adv-4', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                   </div>
-                  <div class="p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-adv-4">웹캠을 통해 사용자의 손동작을 인식해서 허공에 그림을 그릴 수 있는 인터랙티브 웹앱을 index.html로 만들어주세요.
+                  <p class="text-xs text-slate-600 leading-relaxed font-medium">웹캠 손가락 인식 허공 핑거 페인팅 화폭<br><span class="text-slate-500 font-normal">구글 MediaPipe 손인식 기술로 웹캠 앞에서 검지손가락을 움직여 허공에 그림을 그리고 이미지로 다운로드합니다.</span></p>
+                  <div class="rounded-xl border border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-700 select-all" id="prompt-adv-4">웹캠을 통해 사용자의 손동작을 인식해서 허공에 그림을 그릴 수 있는 인터랙티브 웹앱을 index.html로 만들어주세요.
 
 - 구글 MediaPipe Hands 라이브러리(CDN) 사용
 - 8번 랜드마크(검지손가락 끝) 위치를 추적하여 캔버스에 매끄러운 궤적 선 그리기
 - 화면 상단에 [색상 선택 팔레트], [선 굵기 조절], [화면 지우기], [그림 저장(PNG)하기] 버튼 구현
 - 브라우저를 띄우고 카메라 권한만 허용하면 누구나 쉽게 쓸 수 있도록 친절한 한글 안내 문구를 화면에 표시해주세요.</div>
-                </div>
                 </div>
               </div>
 
@@ -1023,44 +952,144 @@
           </div>
 
         </div>
+        <!-- 다음 단계 이동 -->
+        <div class="flex justify-end">
+          <button onclick="switchNav('session3')" class="px-5 py-3 rounded-2xl bg-slate-900 hover:bg-blue-600 text-white text-xs sm:text-sm font-bold shadow-sm hover:shadow-md transition flex items-center gap-2 cursor-pointer">
+            <span>다음 단계 · 제작 및 배포하기</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
       </div>
 
-      <!-- [3차시 콘텐츠 패널: 배포 및 오류 해결] -->
+      <!-- [3단계 콘텐츠 패널: 제작 · 배포 통합 가이드] -->
       <div id="content-session-3" class="hidden space-y-6">
+
+        <!-- 1단계: AI 도구로 코드 만들기 & 저장하기 -->
         <div class="section-card rounded-3xl p-6 sm:p-8 space-y-6">
           <div class="border-b border-slate-100 pb-4">
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5 tracking-tight">무료 배포 및 오류 해결 가이드</h2>
-            <p class="text-[13px] text-slate-500 mt-1">완성한 HTML 파일을 인터넷 주소(URL)로 공개하고, 실행 중 문제가 생겼을 때 빠르게 해결하는 방법입니다.</p>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">1단계 · AI 도구로 웹·앱 제작 및 저장하기</h2>
+            <p class="text-[13px] text-slate-500 mt-1">앞 단계에서 복사한 문장을 AI 채팅창에 붙여넣어 코드를 생성하고, 완성된 화면을 내 컴퓨터에 저장합니다.</p>
           </div>
 
-          <!-- 배포 3단계 체크리스트 (신규 추가) -->
+          <!-- 제작 4단계 상세 순서 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
+              <span class="inline-block px-2 py-0.5 bg-slate-900 text-white text-[10px] font-extrabold rounded">순서 01</span>
+              <h3 class="font-bold text-slate-900 text-sm">AI 사이트 접속</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">아래 <strong>ChatGPT</strong> 또는 <strong>제미나이(Gemini)</strong>에 로그인해 새 대화를 엽니다.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
+              <span class="inline-block px-2 py-0.5 bg-blue-600 text-white text-[10px] font-extrabold rounded">순서 02</span>
+              <h3 class="font-bold text-slate-900 text-sm">복사한 내용 붙여넣기</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">채팅 입력창에 <code class="font-mono font-bold text-slate-800">Ctrl+V</code>로 붙여넣고 전송하면 HTML 코드가 자동 생성됩니다.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
+              <span class="inline-block px-2 py-0.5 bg-slate-700 text-white text-[10px] font-extrabold rounded">순서 03</span>
+              <h3 class="font-bold text-slate-900 text-sm">미리보기 · 대화 수정</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">미리보기 화면을 보며 “글자를 키워줘”, “색감을 바꿔줘”처럼 대화로 다듬습니다.</p>
+            </div>
+            <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 space-y-1.5">
+              <span class="inline-block px-2 py-0.5 bg-blue-600 text-white text-[10px] font-extrabold rounded">순서 04</span>
+              <h3 class="font-bold text-blue-950 text-sm">index.html 파일 저장</h3>
+              <p class="text-xs text-blue-900/80 leading-relaxed">완성 코드를 메모장(또는 다운로드)으로 받아 반드시 <code class="font-mono font-bold text-blue-700">index.html</code> 이름으로 저장합니다.</p>
+            </div>
+          </div>
+
+          <!-- 수업 핵심 제작 도구 4종 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">01</span><span>ChatGPT</span></h4>
+                  <span class="px-2 py-0.5 bg-blue-50 text-blue-700 border border-blue-200 rounded-md text-[11px] font-bold">수업 필수 · 생성형 AI</span>
+                </div>
+                <p class="text-[13px] text-slate-600 leading-relaxed">아이디어 구체화, 요청 문장 다듬기, 단일 HTML 웹·앱 코드 생성에 활용합니다.</p>
+              </div>
+              <a href="https://openai.com/ko-KR/" target="_blank" class="w-full py-2.5 bg-slate-900 hover:bg-blue-600 text-white font-bold text-xs rounded-xl transition-all duration-200 hover:shadow-md transform hover:-translate-y-0.5 flex items-center justify-center gap-1.5">
+                <span>openai.com/ko-KR 바로가기</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+
+            <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">02</span><span>제미나이 (Gemini)</span></h4>
+                  <span class="px-2 py-0.5 bg-blue-50 text-blue-700 border border-blue-200 rounded-md text-[11px] font-bold">수업 필수 · 구글 AI</span>
+                </div>
+                <p class="text-[13px] text-slate-600 leading-relaxed">자연스러운 한국어 이해와 캔버스(Canvas) 기능으로 웹·앱을 실시간 미리보기하며 편집할 수 있습니다.</p>
+              </div>
+              <a href="https://gemini.google.com/" target="_blank" class="w-full py-2.5 bg-slate-900 hover:bg-blue-600 text-white font-bold text-xs rounded-xl transition-all duration-200 hover:shadow-md transform hover:-translate-y-0.5 flex items-center justify-center gap-1.5">
+                <span>gemini.google.com 바로가기</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+
+            <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">03</span><span>캔바 (Canva Edu)</span></h4>
+                  <span class="px-2 py-0.5 bg-purple-50 text-purple-700 border border-purple-200 rounded-md text-[11px] font-bold">디자인 제작</span>
+                </div>
+                <p class="text-[13px] text-slate-600 leading-relaxed">프로필 사진, 배너, 카드뉴스 등 웹사이트에 넣을 그래픽 이미지를 손쉽게 제작합니다.</p>
+              </div>
+              <a href="https://www.canva.com/brand/join?token=QJ7ojTBx2tNZHJJCJBiZHw&brandingVariant=edu&invitationDestinationType=group" target="_blank" class="w-full py-2.5 bg-slate-900 hover:bg-blue-600 text-white font-bold text-xs rounded-xl transition-all duration-200 hover:shadow-md transform hover:-translate-y-0.5 flex items-center justify-center gap-1.5">
+                <span>Canva 학급 초대 링크 바로가기</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+
+            <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">04</span><span>v0</span></h4>
+                  <span class="px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-200 rounded-md text-[11px] font-bold">UI 생성 AI</span>
+                </div>
+                <p class="text-[13px] text-slate-600 leading-relaxed">자연어 설명만으로 완성도 높은 모던 웹 인터페이스(UI)를 실시간으로 생성해 줍니다.</p>
+              </div>
+              <a href="https://v0.app/" target="_blank" class="w-full py-2.5 bg-slate-900 hover:bg-blue-600 text-white font-bold text-xs rounded-xl transition-all duration-200 hover:shadow-md transform hover:-translate-y-0.5 flex items-center justify-center gap-1.5">
+                <span>v0.app 바로가기</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2단계: 무료 배포 및 오류 해결 -->
+        <div class="section-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="border-b border-slate-100 pb-4">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">2단계 · 무료 배포 및 오류 해결</h2>
+            <p class="text-[13px] text-slate-500 mt-1">저장한 HTML 파일을 인터넷 주소(URL)로 공개하고, 실행 중 문제가 생기면 AI에게 바로 수정을 요청합니다.</p>
+          </div>
+
+          <!-- 배포 전 3단계 체크리스트 -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
-              <span class="inline-block px-2 py-0.5 bg-slate-900 text-white font-mono text-[10px] font-extrabold rounded">1단계</span>
+              <span class="inline-block px-2 py-0.5 bg-slate-900 text-white text-[10px] font-extrabold rounded">1단계</span>
               <h3 class="font-bold text-slate-900 text-sm">파일 이름 확인</h3>
               <p class="text-xs text-slate-600 leading-relaxed">메인 파일 이름은 반드시 <code class="font-mono font-bold text-blue-700">index.html</code>로 저장해 주세요.</p>
             </div>
             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
-              <span class="inline-block px-2 py-0.5 bg-blue-600 text-white font-mono text-[10px] font-extrabold rounded">2단계</span>
+              <span class="inline-block px-2 py-0.5 bg-blue-600 text-white text-[10px] font-extrabold rounded">2단계</span>
               <h3 class="font-bold text-slate-900 text-sm">폴더째 드래그 업로드</h3>
               <p class="text-xs text-slate-600 leading-relaxed">사진·이미지가 함께 있다면 <code class="font-mono font-bold text-slate-800">index.html</code>과 사진이 든 <strong>폴더 전체</strong>를 Netlify에 끌어다 놓습니다.</p>
             </div>
             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
-              <span class="inline-block px-2 py-0.5 bg-emerald-600 text-white font-mono text-[10px] font-extrabold rounded">3단계</span>
-              <h3 class="font-bold text-slate-900 text-sm">공개 확인 및 갤러리 등록</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">생성된 URL을 복사해 <strong>작품 갤러리</strong>에 등록하거나, 배포 없이 HTML 파일을 바로 첨부해 공유할 수 있습니다.</p>
+              <span class="inline-block px-2 py-0.5 bg-emerald-600 text-white text-[10px] font-extrabold rounded">3단계</span>
+              <h3 class="font-bold text-slate-900 text-sm">갤러리 공유 등록</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">생성된 URL을 복사해 <strong>갤러리</strong>에 등록하거나, 배포 없이 HTML 파일을 직접 첨부해 공유할 수 있습니다.</p>
             </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- 배포 링크 카드 -->
+            <!-- Netlify Drop 배포 카드 -->
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-4">
               <div class="space-y-2.5">
-                <div class="flex items-center justify-between">
-                  <span class="px-2.5 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold rounded-md">무료 웹 호스팅</span>
-                  <span class="font-mono text-[11px] text-slate-400">5초 완성</span>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="font-bold text-slate-900 text-base">Netlify Drop (원클릭 무료 배포)</h3>
+                  <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold rounded-md">수업 필수 · 5초 완성</span>
                 </div>
-                <h3 class="font-bold text-slate-900 text-base">Netlify Drop (원클릭 무료 배포)</h3>
                 <p class="text-[13px] text-slate-600 leading-relaxed">
                   완성된 폴더를 화면에 끌어다 놓기만 하면 별도 서버 설정 없이 즉시 전 세계에서 접속 가능한 HTTPS 인터넷 주소가 생성됩니다.
                 </p>
@@ -1074,13 +1103,12 @@
               </a>
             </div>
 
-            <!-- 오류 해결 지침 (복사 버튼 포함) -->
+            <!-- 오류 해결 요청 문장 -->
             <div class="prompt-card p-5 rounded-2xl space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-bold rounded-md">AI 오류 해결</span>
-                <span class="text-[11px] text-slate-400">복사해 바로 질문</span>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-bold text-slate-900 text-base">화면 오류 발생 시 바로 쓰는 요청 문장</h3>
+                <span class="px-2 py-0.5 bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-bold rounded-md">오류 해결</span>
               </div>
-              <h3 class="font-bold text-slate-900 text-base">화면 이상 발생 시 바로 쓰는 요청 문장</h3>
               <div class="space-y-2.5">
                 <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
                   <div class="flex items-center justify-between gap-2">
@@ -1111,7 +1139,7 @@
           <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 text-[13px] text-slate-700 space-y-2">
             <h4 class="font-bold text-slate-900 flex items-center gap-2">
               <i class="fa-solid fa-mobile-screen-button text-blue-600"></i>
-              <span>스마트폰 바탕화면에 앱 아이콘으로 설치하기</span>
+              <span>3단계 · 스마트폰 바탕화면에 앱 아이콘으로 설치하기</span>
             </h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600 pt-1">
               <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
@@ -1125,92 +1153,19 @@
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- [활용 사이트 모음 콘텐츠 패널] -->
-      <div id="content-session-4" class="hidden space-y-6">
-        <div class="section-card rounded-3xl p-6 sm:p-8 space-y-6">
-          <div class="border-b border-slate-100 pb-4">
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5 tracking-tight">추천 활용 사이트 및 개발 도구</h2>
-            <p class="text-[13px] text-slate-500 mt-1">수업 실습에 바로 쓰는 필수 AI·배포 도구부터, 개인 프로젝트 확장 시 유용한 전문 플랫폼까지 한곳에 모았습니다.</p>
+        <!-- 심화: 개인 프로젝트 확장 도구 모음 -->
+        <div class="section-card rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">더 깊이 확장해 보고 싶을 때 · 추천 개발 플랫폼</h2>
+            <p class="text-[13px] text-slate-500 mt-1">수업 이후 본격적으로 데이터를 저장하거나 영구 무료 주소를 관리하고 싶을 때 유용한 도구들입니다.</p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-1.5">
-                <div class="flex items-center justify-between gap-2">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">01</span><span>ChatGPT</span></h4>
-                  <span class="px-2 py-0.5 bg-blue-50 text-blue-700 border border-blue-200 rounded-md text-[11px] font-bold">수업 필수 · 생성형 AI</span>
-                </div>
-                <p class="text-[13px] text-slate-600 leading-relaxed">아이디어 구체화, 프롬프트 다듬기, 단일 HTML 웹·앱 코드 생성에 활용합니다.</p>
-              </div>
-              <a href="https://openai.com/ko-KR/" target="_blank" class="w-full py-2.5 bg-slate-900 hover:bg-blue-600 text-white font-bold text-xs rounded-xl transition-all duration-200 hover:shadow-md transform hover:-translate-y-0.5 flex items-center justify-center gap-1.5">
-                <span>openai.com/ko-KR 바로가기</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-            </div>
-
-            <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between gap-2">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">02</span><span>제미나이 (Gemini)</span></h4>
-                  <span class="px-2 py-0.5 bg-blue-50 text-blue-700 border border-blue-200 rounded-md text-[11px] font-bold">수업 필수 · 구글 AI</span>
-                </div>
-                <p class="text-[13px] text-slate-600 leading-relaxed">자연스러운 한국어 이해와 캔버스(Canvas) 기능으로 웹·앱을 실시간 미리보기하며 편집할 수 있습니다.</p>
-              </div>
-              <a href="https://gemini.google.com/" target="_blank" class="w-full py-2.5 bg-slate-900 hover:bg-blue-600 text-white font-bold text-xs rounded-xl transition-all duration-200 hover:shadow-md transform hover:-translate-y-0.5 flex items-center justify-center gap-1.5">
-                <span>gemini.google.com 바로가기</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-            </div>
-
-            <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between gap-2">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">03</span><span>캔바 (Canva Edu)</span></h4>
-                  <span class="px-2 py-0.5 bg-purple-50 text-purple-700 border border-purple-200 rounded-md text-[11px] font-bold">디자인 제작</span>
-                </div>
-                <p class="text-[13px] text-slate-600 leading-relaxed">프로필 이미지, 배너, 카드뉴스 등 웹사이트에 활용할 그래픽 자료를 손쉽게 제작합니다.</p>
-              </div>
-              <a href="https://www.canva.com/brand/join?token=QJ7ojTBx2tNZHJJCJBiZHw&brandingVariant=edu&invitationDestinationType=group" target="_blank" class="w-full py-2.5 bg-slate-900 hover:bg-blue-600 text-white font-bold text-xs rounded-xl transition-all duration-200 hover:shadow-md transform hover:-translate-y-0.5 flex items-center justify-center gap-1.5">
-                <span>Canva 학급 초대 링크 바로가기</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-            </div>
-
-            <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between gap-2">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">04</span><span>v0</span></h4>
-                  <span class="px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-200 rounded-md text-[11px] font-bold">UI 생성 AI</span>
-                </div>
-                <p class="text-[13px] text-slate-600 leading-relaxed">자연어 설명만으로 완성도 높은 모던 웹 인터페이스(UI)를 실시간으로 생성해 줍니다.</p>
-              </div>
-              <a href="https://v0.app/" target="_blank" class="w-full py-2.5 bg-slate-900 hover:bg-blue-600 text-white font-bold text-xs rounded-xl transition-all duration-200 hover:shadow-md transform hover:-translate-y-0.5 flex items-center justify-center gap-1.5">
-                <span>v0.app 바로가기</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-            </div>
-
-            <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between gap-2">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">05</span><span>넷리파이 (Netlify Drop)</span></h4>
-                  <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-md text-[11px] font-bold">수업 필수 · 무료 배포</span>
-                </div>
-                <p class="text-[13px] text-slate-600 leading-relaxed">완성된 HTML 폴더를 드래그 앤 드롭하면 5초 만에 무료 인터넷 주소로 배포됩니다.</p>
-              </div>
-              <a href="https://app.netlify.com/drop" target="_blank" class="w-full py-2.5 bg-slate-900 hover:bg-blue-600 text-white font-bold text-xs rounded-xl transition-all duration-200 hover:shadow-md transform hover:-translate-y-0.5 flex items-center justify-center gap-1.5">
-                <span>app.netlify.com/drop 바로가기</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-            </div>
-
-            <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between gap-2">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">06</span><span>깃허브 (GitHub)</span></h4>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">01</span><span>깃허브 (GitHub)</span></h4>
                   <span class="px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-200 rounded-md text-[11px] font-bold">코드 저장소</span>
                 </div>
                 <p class="text-[13px] text-slate-600 leading-relaxed">소스코드를 안전하게 보관·관리하고 GitHub Pages로 영구 무료 호스팅할 수 있는 플랫폼입니다.</p>
@@ -1223,8 +1178,8 @@
 
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-1.5">
-                <div class="flex items-center justify-between gap-2">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">07</span><span>버셀 (Vercel)</span></h4>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">02</span><span>버셀 (Vercel)</span></h4>
                   <span class="px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-200 rounded-md text-[11px] font-bold">클라우드 배포</span>
                 </div>
                 <p class="text-[13px] text-slate-600 leading-relaxed">GitHub과 연동해 프론트엔드 웹 서비스를 빠르고 안정적으로 자동 배포하는 클라우드 플랫폼입니다.</p>
@@ -1237,8 +1192,8 @@
 
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-1.5">
-                <div class="flex items-center justify-between gap-2">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">08</span><span>수퍼베이스 (Supabase)</span></h4>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">03</span><span>수퍼베이스 (Supabase)</span></h4>
                   <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-md text-[11px] font-bold">데이터베이스</span>
                 </div>
                 <p class="text-[13px] text-slate-600 leading-relaxed">회원가입, 게시판 등 데이터 저장이 필요한 서비스에 활용하는 오픈소스 데이터베이스 플랫폼입니다.</p>
@@ -1251,8 +1206,8 @@
 
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-1.5">
-                <div class="flex items-center justify-between gap-2">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">09</span><span>파이어베이스 (Firebase)</span></h4>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">04</span><span>파이어베이스 (Firebase)</span></h4>
                   <span class="px-2 py-0.5 bg-amber-50 text-amber-800 border border-amber-200 rounded-md text-[11px] font-bold">구글 백엔드</span>
                 </div>
                 <p class="text-[13px] text-slate-600 leading-relaxed">실시간 데이터베이스, 사용자 인증, 호스팅을 간편하게 연결할 수 있는 구글의 웹·앱 개발 플랫폼입니다.</p>
@@ -1265,8 +1220,8 @@
 
             <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-1.5">
-                <div class="flex items-center justify-between gap-2">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">10</span><span>Node.js 다운로드</span></h4>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">05</span><span>Node.js 다운로드</span></h4>
                   <span class="px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-200 rounded-md text-[11px] font-bold">개발 환경</span>
                 </div>
                 <p class="text-[13px] text-slate-600 leading-relaxed">내 PC 환경에서 자바스크립트 기반 프로젝트와 개발 도구를 직접 실행할 때 설치하는 런타임입니다.</p>
@@ -1277,10 +1232,10 @@
               </a>
             </div>
 
-            <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5 md:col-span-2">
+            <div class="prompt-card p-5 rounded-2xl flex flex-col justify-between space-y-3.5">
               <div class="space-y-1.5">
-                <div class="flex items-center justify-between gap-2">
-                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">11</span><span>Git 설치 및 공식 가이드북</span></h4>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="font-mono text-xs font-extrabold text-blue-600">06</span><span>Git 설치 및 공식 가이드북</span></h4>
                   <span class="px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-200 rounded-md text-[11px] font-bold">공식 문서</span>
                 </div>
                 <p class="text-[13px] text-slate-600 leading-relaxed">Windows·Mac 운영체제별 Git 설치 방법과 버전 관리 기초를 한국어로 익힐 수 있는 공식 안내서입니다.</p>
@@ -1290,9 +1245,17 @@
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
             </div>
-
           </div>
         </div>
+
+        <!-- 다음 단계 이동 -->
+        <div class="flex justify-end">
+          <button onclick="switchNav('gallery')" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-600/20 transition flex items-center gap-2 cursor-pointer">
+            <span>다음 단계 · 갤러리에서 작품 공유하기</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
       </div>
 
     </section>
@@ -1642,7 +1605,6 @@
       session1: { btnId: 'nav-session1', panelId: 'content-session-1', isGallery: false },
       session2: { btnId: 'nav-session2', panelId: 'content-session-2', isGallery: false },
       session3: { btnId: 'nav-session3', panelId: 'content-session-3', isGallery: false },
-      tools:    { btnId: 'nav-tools',    panelId: 'content-session-4', isGallery: false },
       gallery:  { btnId: 'nav-gallery',  panelId: null,                isGallery: true }
     };
 
