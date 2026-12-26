@@ -1113,7 +1113,7 @@
                 LIVE SHOWCASE
               </span>
               <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
-                현장 출품작 <span id="live-student-count" class="text-blue-600">0</span>작품 등록
+                수강생 작품 갤러리
               </h3>
             </div>
             <p class="text-[13px] text-slate-500 mt-1">수강생이 직접 제작한 URL 또는 HTML 첨부 작품입니다. 카드를 눌러 PC·모바일 화면으로 바로 미리보기할 수 있습니다.</p>
@@ -1955,7 +1955,6 @@
 
     function renderGallery() {
       const grid = document.getElementById('gallery-grid');
-      const liveStudentCount = document.getElementById('live-student-count');
       const countAll = document.getElementById('count-all');
       const countStudents = document.getElementById('count-students');
       const countDemos = document.getElementById('count-demos');
@@ -1963,7 +1962,6 @@
       const studentWorks = galleryData.filter(isStudentWork);
       const demoWorks = galleryData.filter(item => !isStudentWork(item));
 
-      if (liveStudentCount) liveStudentCount.innerText = studentWorks.length;
       if (countAll) countAll.innerText = galleryData.length;
       if (countStudents) countStudents.innerText = studentWorks.length;
       if (countDemos) countDemos.innerText = demoWorks.length;
