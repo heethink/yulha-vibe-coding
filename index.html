@@ -143,25 +143,25 @@
       </div>
     </div>
 
-    <!-- 통합 1단 흐름형 메뉴 바: 수업 안내 › 기초 개념 › 프롬프트 › 제작 · 배포 › 갤러리 -->
+    <!-- 통합 1단 메뉴 바: 수업 안내 | 바이브 코딩 | 프롬프트 | 웹 만들기 | 갤러리 -->
     <nav class="border-t border-slate-100/90 bg-slate-50/70">
-      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar whitespace-nowrap text-xs sm:text-[13px]">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-1.5 sm:gap-2.5 overflow-x-auto no-scrollbar whitespace-nowrap text-xs sm:text-[13px]">
         <button id="nav-session1" onclick="switchNav('session1')" class="nav-pill-active px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 shrink-0 cursor-pointer">
           <span>수업 안내</span>
         </button>
-        <i class="fa-solid fa-chevron-right text-[9px] text-slate-300 shrink-0" aria-hidden="true"></i>
+        <span class="w-px h-3.5 bg-slate-200 shrink-0" aria-hidden="true"></span>
         <button id="nav-concepts" onclick="switchNav('concepts')" class="nav-pill-idle px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 shrink-0 cursor-pointer">
-          <span>기초 개념</span>
+          <span>바이브 코딩</span>
         </button>
-        <i class="fa-solid fa-chevron-right text-[9px] text-slate-300 shrink-0" aria-hidden="true"></i>
+        <span class="w-px h-3.5 bg-slate-200 shrink-0" aria-hidden="true"></span>
         <button id="nav-session2" onclick="switchNav('session2')" class="nav-pill-idle px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 shrink-0 cursor-pointer">
           <span>프롬프트</span>
         </button>
-        <i class="fa-solid fa-chevron-right text-[9px] text-slate-300 shrink-0" aria-hidden="true"></i>
+        <span class="w-px h-3.5 bg-slate-200 shrink-0" aria-hidden="true"></span>
         <button id="nav-session3" onclick="switchNav('session3')" class="nav-pill-idle px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 shrink-0 cursor-pointer">
-          <span>제작 · 배포</span>
+          <span>웹 만들기</span>
         </button>
-        <i class="fa-solid fa-chevron-right text-[9px] text-slate-300 shrink-0" aria-hidden="true"></i>
+        <span class="w-px h-3.5 bg-slate-200 shrink-0" aria-hidden="true"></span>
         <button id="nav-gallery" onclick="switchNav('gallery')" class="nav-pill-idle px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 shrink-0 cursor-pointer border border-blue-200/70 bg-white">
           <i class="fa-solid fa-layer-group text-[11px] text-blue-600"></i>
           <span>갤러리</span>
@@ -290,14 +290,14 @@
         <!-- 다음 단계 이동 -->
         <div class="flex justify-end">
           <button onclick="switchNav('concepts')" class="px-5 py-3 rounded-2xl bg-slate-900 hover:bg-blue-600 text-white text-xs sm:text-sm font-bold shadow-sm hover:shadow-md transition flex items-center gap-2 cursor-pointer">
-            <span>다음 단계 · 기초 개념 알아보기</span>
+            <span>다음 단계 · 바이브 코딩 알아보기</span>
             <i class="fa-solid fa-arrow-right text-xs"></i>
           </button>
         </div>
 
       </div>
 
-      <!-- [기초 개념 패널: 웹·앱 차이, 바이브 코딩 원리, 5단계 과정, HTML 3대 요소] -->
+      <!-- [바이브 코딩 패널: 웹·앱 차이, 바이브 코딩 원리, 5단계 과정, HTML 3대 요소] -->
       <div id="content-concepts" class="hidden space-y-6">
 
         <!-- 01. 웹과 앱의 차이 -->
@@ -966,14 +966,14 @@
         <!-- 다음 단계 이동 -->
         <div class="flex justify-end">
           <button onclick="switchNav('session3')" class="px-5 py-3 rounded-2xl bg-slate-900 hover:bg-blue-600 text-white text-xs sm:text-sm font-bold shadow-sm hover:shadow-md transition flex items-center gap-2 cursor-pointer">
-            <span>다음 단계 · 제작 및 배포하기</span>
+            <span>다음 단계 · 웹 만들기</span>
             <i class="fa-solid fa-arrow-right text-xs"></i>
           </button>
         </div>
 
       </div>
 
-      <!-- [3단계 콘텐츠 패널: 제작 · 배포 통합 가이드] -->
+      <!-- [웹 만들기 패널: AI 제작 · 무료 배포 · 확장 도구] -->
       <div id="content-session-3" class="hidden space-y-6">
 
         <!-- 1단계: AI 도구로 코드 만들기 & 저장하기 -->
