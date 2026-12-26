@@ -1119,19 +1119,8 @@
             <p class="text-[13px] text-slate-500 mt-1">수강생이 직접 제작한 URL 또는 HTML 첨부 작품입니다. 카드를 눌러 PC·모바일 화면으로 바로 미리보기할 수 있습니다.</p>
           </div>
 
-          <!-- 필터 버튼군 & 작품 등록 & 관리자 버튼 -->
+          <!-- 작품 등록 버튼 -->
           <div class="flex flex-wrap items-center gap-2 shrink-0 self-start lg:self-auto">
-            <div class="flex items-center gap-1 bg-slate-100 p-1.5 rounded-2xl text-xs font-bold">
-              <button onclick="setGalleryFilter('all')" id="filter-btn-all" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white transition-all shadow-xs cursor-pointer">
-                전체 (<span id="count-all">0</span>)
-              </button>
-              <button onclick="setGalleryFilter('students')" id="filter-btn-students" class="px-3.5 py-2 rounded-xl text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
-                현장 출품작 (<span id="count-students">0</span>)
-              </button>
-              <button onclick="setGalleryFilter('demos')" id="filter-btn-demos" class="px-3.5 py-2 rounded-xl text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
-                강의 예제 (<span id="count-demos">0</span>)
-              </button>
-            </div>
             <button onclick="openSubmitModal()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-extrabold shadow-sm hover:shadow-md transition flex items-center gap-1.5 cursor-pointer">
               <i class="fa-solid fa-plus text-[11px]"></i>
               <span>작품 등록하기</span>
