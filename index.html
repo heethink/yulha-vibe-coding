@@ -390,6 +390,11 @@
     .nav-tab[aria-current="page"] { background: #eaf1ff; color: #214eaa; }
     .nav-tab[aria-current="page"]::after { left: 20%; right: 20%; bottom: 2px; height: 2px; background: #285ac4; }
     main { padding-top: 30px !important; padding-bottom: 48px !important; }
+    main, .site-header-inner {
+      width: 100%; max-width: 1800px !important; margin-inline: auto;
+      padding-inline: clamp(16px, 2.5vw, 44px) !important;
+    }
+    main > section, #content-session-1, #content-concepts, #content-session-2, #content-session-3 { min-width: 0; }
     .hero-surface { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 0; box-shadow: 0 8px 28px -20px rgba(23,36,58,.3); }
     .hero-surface::before { display: none; }
     .overview-hero-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.94fr); align-items: center; gap: 32px; padding: clamp(24px,4vw,48px); }
