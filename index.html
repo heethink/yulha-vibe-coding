@@ -238,6 +238,7 @@
     .bullet-list-amber > li::before { background: #f59e0b; }
     .bullet-list-plain > li::before { display: none; }
     .bullet-list-plain > li { gap: 0; }
+    .keep-korean-words { word-break: keep-all; }
     .num-badge {
       display: inline-flex;
       align-items: center;
@@ -1710,7 +1711,7 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
             <div class="rounded-2xl border border-blue-200/75 bg-blue-50/35 p-5 sm:p-6 space-y-3">
               <h3 class="sub-heading sub-heading-no-marker">완성 확인 · 통과 기준</h3>
-              <ul class="bullet-list bullet-list-plain">
+              <ul class="bullet-list bullet-list-plain keep-korean-words">
                 <li><span>코드 생성 안내만 믿지 말고, 실제 브라우저에서 버튼과 입력을 직접 눌러 확인합니다.</span></li>
                 <li><span>PC 화면뿐 아니라 스마트폰에서도 글자 크기와 여백이 편안한지 함께 점검합니다.</span></li>
                 <li><span>배포 후 QR 코드를 직접 스캔해 다른 기기에서도 정상적으로 열리는지 확인합니다.</span></li>
@@ -1719,7 +1720,7 @@
 
             <div class="rounded-2xl border border-amber-200/75 bg-amber-50/35 p-5 sm:p-6 space-y-3">
               <h3 class="sub-heading sub-heading-amber sub-heading-no-marker">공개 전 주의사항 · 개인정보와 저작권</h3>
-              <ul class="bullet-list bullet-list-amber bullet-list-plain">
+              <ul class="bullet-list bullet-list-amber bullet-list-plain keep-korean-words">
                 <li><span>배포 주소는 누구나 접속할 수 있으므로 실제 집 주소·주민번호·계좌번호 등 민감한 정보는 제외합니다.</span></li>
                 <li><span>타인의 사진·그림·음성을 사용할 때는 반드시 본인이 직접 제작했거나 사용 권리가 허용된 자료만 활용합니다.</span></li>
                 <li><span>공개된 도구·템플릿이라도 용도와 조건을 확인한 뒤 사용하는 습관이 중요합니다.</span></li>
@@ -1738,69 +1739,9 @@
           <div class="tool-dock p-4 sm:p-5 space-y-3.5">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[14px] font-extrabold text-blue-950 tracking-tight">확장 개발 플랫폼 바로가기</span>
-              <span class="text-xs text-blue-700/80 font-medium">플랫폼 이름을 누르면 새 창에서 열립니다</span>
+              <span class="text-xs text-blue-700/80 font-medium">개발 환경 → 코드 관리 → 배포 → 데이터 연동 순서</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="tool-link-card">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2 flex-wrap min-w-0">
-                    <img src="assets/logos/github.png" alt="" class="w-10 h-10 rounded-full object-contain shrink-0" loading="lazy" decoding="async">
-                    <h4 class="font-extrabold text-slate-900 text-base tracking-tight">깃허브 (GitHub)</h4>
-                    <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 border border-slate-200/80 rounded-full text-xs font-bold">코드 저장소</span>
-                  </div>
-                  <span class="tool-go-pill px-3 py-1.5 bg-blue-50 text-blue-700 border border-blue-100 font-bold text-xs rounded-lg transition-all duration-200 inline-flex items-center gap-1 shrink-0">
-                    <span>바로가기</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                  </span>
-                </div>
-                <p class="text-[14px] text-slate-600 leading-[1.7]">소스코드를 안전하게 보관·관리하고 GitHub Pages로 영구 호스팅할 수 있는 플랫폼입니다.</p>
-              </a>
-
-              <a href="https://vercel.com/" target="_blank" rel="noopener noreferrer" class="tool-link-card">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2 flex-wrap min-w-0">
-                    <img src="assets/logos/vercel.png" alt="" class="w-10 h-10 rounded-full object-contain shrink-0" loading="lazy" decoding="async">
-                    <h4 class="font-extrabold text-slate-900 text-base tracking-tight">버셀 (Vercel)</h4>
-                    <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 border border-slate-200/80 rounded-full text-xs font-bold">클라우드 배포</span>
-                  </div>
-                  <span class="tool-go-pill px-3 py-1.5 bg-blue-50 text-blue-700 border border-blue-100 font-bold text-xs rounded-lg transition-all duration-200 inline-flex items-center gap-1 shrink-0">
-                    <span>바로가기</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                  </span>
-                </div>
-                <p class="text-[14px] text-slate-600 leading-[1.7]">GitHub과 연동해 프론트엔드 웹 서비스를 빠르고 안정적으로 자동 배포하는 클라우드 플랫폼입니다.</p>
-              </a>
-
-              <a href="https://supabase.com/" target="_blank" rel="noopener noreferrer" class="tool-link-card">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2 flex-wrap min-w-0">
-                    <img src="assets/logos/supabase.png" alt="" class="w-10 h-10 rounded-full object-contain shrink-0" loading="lazy" decoding="async">
-                    <h4 class="font-extrabold text-slate-900 text-base tracking-tight">수퍼베이스 (Supabase)</h4>
-                    <span class="px-2.5 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200/80 rounded-full text-xs font-bold">데이터베이스</span>
-                  </div>
-                  <span class="tool-go-pill px-3 py-1.5 bg-blue-50 text-blue-700 border border-blue-100 font-bold text-xs rounded-lg transition-all duration-200 inline-flex items-center gap-1 shrink-0">
-                    <span>바로가기</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                  </span>
-                </div>
-                <p class="text-[14px] text-slate-600 leading-[1.7]">회원가입, 게시판 등 데이터 저장이 필요한 서비스에 활용하는 오픈소스 데이터베이스 플랫폼입니다.</p>
-              </a>
-
-              <a href="https://firebase.google.com/" target="_blank" rel="noopener noreferrer" class="tool-link-card">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2 flex-wrap min-w-0">
-                    <img src="assets/logos/firebase.png" alt="" class="w-10 h-10 rounded-full object-contain shrink-0" loading="lazy" decoding="async">
-                    <h4 class="font-extrabold text-slate-900 text-base tracking-tight">파이어베이스 (Firebase)</h4>
-                    <span class="px-2.5 py-0.5 bg-amber-50 text-amber-800 border border-amber-200/80 rounded-full text-xs font-bold">구글 백엔드</span>
-                  </div>
-                  <span class="tool-go-pill px-3 py-1.5 bg-blue-50 text-blue-700 border border-blue-100 font-bold text-xs rounded-lg transition-all duration-200 inline-flex items-center gap-1 shrink-0">
-                    <span>바로가기</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                  </span>
-                </div>
-                <p class="text-[14px] text-slate-600 leading-[1.7]">실시간 데이터베이스, 사용자 인증, 호스팅을 간편하게 연결할 수 있는 구글의 웹·앱 개발 플랫폼입니다.</p>
-              </a>
-
               <a href="https://nodejs.org/ko/download" target="_blank" rel="noopener noreferrer" class="tool-link-card">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2 flex-wrap min-w-0">
@@ -1815,7 +1756,6 @@
                 </div>
                 <p class="text-[14px] text-slate-600 leading-[1.7]">내 PC 환경에서 자바스크립트 기반 프로젝트와 개발 도구를 직접 실행할 때 설치하는 런타임입니다.</p>
               </a>
-
               <a href="https://git-scm.com/book/ko/v2/%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0-Git-%EC%84%A4%EC%B9%98" target="_blank" rel="noopener noreferrer" class="tool-link-card">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2 flex-wrap min-w-0">
@@ -1829,6 +1769,62 @@
                   </span>
                 </div>
                 <p class="text-[14px] text-slate-600 leading-[1.7]">Windows·Mac 운영체제별 Git 설치 방법과 버전 관리 기초를 한국어로 익힐 수 있는 공식 안내서입니다.</p>
+              </a>
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="tool-link-card">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <img src="assets/logos/github.png" alt="" class="w-10 h-10 rounded-full object-contain shrink-0" loading="lazy" decoding="async">
+                    <h4 class="font-extrabold text-slate-900 text-base tracking-tight">깃허브 (GitHub)</h4>
+                    <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 border border-slate-200/80 rounded-full text-xs font-bold">코드 저장소</span>
+                  </div>
+                  <span class="tool-go-pill px-3 py-1.5 bg-blue-50 text-blue-700 border border-blue-100 font-bold text-xs rounded-lg transition-all duration-200 inline-flex items-center gap-1 shrink-0">
+                    <span>바로가기</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                  </span>
+                </div>
+                <p class="text-[14px] text-slate-600 leading-[1.7]">소스코드를 안전하게 보관·관리하고 GitHub Pages로 영구 호스팅할 수 있는 플랫폼입니다.</p>
+              </a>
+              <a href="https://vercel.com/" target="_blank" rel="noopener noreferrer" class="tool-link-card">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <img src="assets/logos/vercel.png" alt="" class="w-10 h-10 rounded-full object-contain shrink-0" loading="lazy" decoding="async">
+                    <h4 class="font-extrabold text-slate-900 text-base tracking-tight">버셀 (Vercel)</h4>
+                    <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 border border-slate-200/80 rounded-full text-xs font-bold">클라우드 배포</span>
+                  </div>
+                  <span class="tool-go-pill px-3 py-1.5 bg-blue-50 text-blue-700 border border-blue-100 font-bold text-xs rounded-lg transition-all duration-200 inline-flex items-center gap-1 shrink-0">
+                    <span>바로가기</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                  </span>
+                </div>
+                <p class="text-[14px] text-slate-600 leading-[1.7]">GitHub과 연동해 프론트엔드 웹 서비스를 빠르고 안정적으로 자동 배포하는 클라우드 플랫폼입니다.</p>
+              </a>
+              <a href="https://supabase.com/" target="_blank" rel="noopener noreferrer" class="tool-link-card">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <img src="assets/logos/supabase.png" alt="" class="w-10 h-10 rounded-full object-contain shrink-0" loading="lazy" decoding="async">
+                    <h4 class="font-extrabold text-slate-900 text-base tracking-tight">수퍼베이스 (Supabase)</h4>
+                    <span class="px-2.5 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200/80 rounded-full text-xs font-bold">데이터베이스</span>
+                  </div>
+                  <span class="tool-go-pill px-3 py-1.5 bg-blue-50 text-blue-700 border border-blue-100 font-bold text-xs rounded-lg transition-all duration-200 inline-flex items-center gap-1 shrink-0">
+                    <span>바로가기</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                  </span>
+                </div>
+                <p class="text-[14px] text-slate-600 leading-[1.7]">회원가입, 게시판 등 데이터 저장이 필요한 서비스에 활용하는 오픈소스 데이터베이스 플랫폼입니다.</p>
+              </a>
+              <a href="https://firebase.google.com/" target="_blank" rel="noopener noreferrer" class="tool-link-card">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <img src="assets/logos/firebase.png" alt="" class="w-10 h-10 rounded-full object-contain shrink-0" loading="lazy" decoding="async">
+                    <h4 class="font-extrabold text-slate-900 text-base tracking-tight">파이어베이스 (Firebase)</h4>
+                    <span class="px-2.5 py-0.5 bg-amber-50 text-amber-800 border border-amber-200/80 rounded-full text-xs font-bold">구글 백엔드</span>
+                  </div>
+                  <span class="tool-go-pill px-3 py-1.5 bg-blue-50 text-blue-700 border border-blue-100 font-bold text-xs rounded-lg transition-all duration-200 inline-flex items-center gap-1 shrink-0">
+                    <span>바로가기</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                  </span>
+                </div>
+                <p class="text-[14px] text-slate-600 leading-[1.7]">실시간 데이터베이스, 사용자 인증, 호스팅을 간편하게 연결할 수 있는 구글의 웹·앱 개발 플랫폼입니다.</p>
               </a>
             </div>
           </div>
