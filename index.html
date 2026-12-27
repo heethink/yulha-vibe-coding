@@ -413,6 +413,12 @@
     .overview-info-card { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
     .overview-info-card h3 { margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid #e5ebf4; font-size: 19px; line-height: 1.4; font-weight: 800; color: var(--ink); }
     .overview-info-card .bullet-list { font-size: 15px; line-height: 1.7; gap: 8px; }
+    .overview-info-card .bullet-list > li { gap: 9px; align-items: flex-start; }
+    .overview-info-card .bullet-list > li::before {
+      content: "✓"; display: inline-block; width: 16px; height: auto; margin: 0;
+      border-radius: 0; background: none; color: #315ca7; font-size: 15px;
+      font-weight: 800; line-height: 1.7; text-align: center; flex: 0 0 16px;
+    }
     .overview-info-card strong { color: var(--ink); font-weight: 750; margin-right: 4px; }
     .section-card { border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 5px 20px -17px rgba(23,36,58,.3); }
     .section-heading { color: var(--ink); letter-spacing: -.035em; }
