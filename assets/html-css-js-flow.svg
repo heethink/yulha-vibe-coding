@@ -1,68 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1311 362" fill="none" role="img" aria-labelledby="title desc">
-  <title id="title">HTML, CSS, JavaScript가 웹 화면을 만드는 과정</title>
-  <desc id="desc">화면 구조를 만든 뒤 디자인을 적용하고 버튼 동작을 연결해 웹페이지를 완성합니다.</desc>
-  <rect width="1311" height="362" rx="18" fill="#F8FAFF"/>
-  <path d="M328 181h38m-11-11 11 11-11 11M648 181h38m-11-11 11 11-11 11M968 181h38m-11-11 11 11-11 11" stroke="#9AAAC0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- HTML: put the parts of the page in place -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1311 340" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">HTML, CSS, JavaScript를 한 파일에 담아 웹페이지 만들기</title>
+  <desc id="desc">HTML로 화면 구조를 만들고 CSS로 꾸미며 JavaScript로 동작을 더합니다. 세 기술을 함께 담아 index.html 파일로 저장합니다.</desc>
+  <rect width="1311" height="340" rx="18" fill="#F8FAFF"/>
+
+  <!-- HTML: page structure -->
   <g>
-    <rect x="40" y="42" width="264" height="278" rx="14" fill="#FFF" stroke="#DCE4EF" stroke-width="1.5"/>
-    <rect x="40.75" y="42.75" width="262.5" height="42" rx="13.25" fill="#F1F5FA"/>
-    <path d="M41 84h262" stroke="#DCE4EF" stroke-width="1.5"/>
-    <circle cx="60" cy="63" r="4" fill="#AAB7C8"/><circle cx="74" cy="63" r="4" fill="#AAB7C8"/><circle cx="88" cy="63" r="4" fill="#AAB7C8"/>
-    <rect x="62" y="105" width="220" height="45" rx="7" fill="#FFF" stroke="#CBD5E1" stroke-width="2"/>
-    <path d="M77 127h106" stroke="#34445B" stroke-width="7" stroke-linecap="round"/>
-    <rect x="62" y="162" width="137" height="67" rx="7" fill="#FFF" stroke="#D5DDE8" stroke-width="2"/>
-    <rect x="209" y="162" width="73" height="67" rx="7" fill="#FFF" stroke="#D5DDE8" stroke-width="2"/>
-    <path d="M75 181h74m-74 13h58m-58 20h72m0-33h25m-25 13h25" stroke="#9AA8BA" stroke-width="5" stroke-linecap="round"/>
-    <rect x="62" y="241" width="220" height="47" rx="7" fill="#FFF" stroke="#D5DDE8" stroke-width="2"/>
-    <path d="M76 259h110m-110 14h76" stroke="#9AA8BA" stroke-width="5" stroke-linecap="round"/>
+    <rect x="36" y="40" width="250" height="218" rx="18" fill="#FFF" stroke="#DCE4EF" stroke-width="2"/>
+    <rect x="36" y="40" width="250" height="10" rx="5" fill="#475569"/>
+    <rect x="62" y="77" width="198" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+    <path d="M79 98h84" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+    <rect x="62" y="135" width="92" height="82" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="168" y="135" width="92" height="82" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+    <path d="M76 155h56m-56 14h43m-43 27h56m-56 14h38m68-59h57m-57 14h43" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
   </g>
-  <!-- CSS: same parts with visual styling -->
+
+  <circle cx="326" cy="149" r="20" fill="#EEF4FF" stroke="#CBD9F5"/>
+  <path d="M326 139v20m-10-10h20" stroke="#315FC5" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- CSS: visual styling -->
   <g>
-    <rect x="363" y="42" width="264" height="278" rx="14" fill="#FFF" stroke="#DCE4EF" stroke-width="1.5"/>
-    <rect x="363.75" y="42.75" width="262.5" height="42" rx="13.25" fill="#EEF4FF"/>
-    <path d="M364 84h262" stroke="#DCE4EF" stroke-width="1.5"/>
-    <circle cx="383" cy="63" r="4" fill="#8AA9E3"/><circle cx="397" cy="63" r="4" fill="#8AA9E3"/><circle cx="411" cy="63" r="4" fill="#8AA9E3"/>
-    <rect x="385" y="105" width="220" height="45" rx="8" fill="#EAF1FF" stroke="#B8C9E8" stroke-width="1.5"/>
-    <path d="M400 127h106" stroke="#254A83" stroke-width="8" stroke-linecap="round"/>
-    <rect x="385" y="162" width="137" height="67" rx="9" fill="#EEF3FF" stroke="#C4D3EE" stroke-width="1.5"/>
-    <rect x="532" y="162" width="73" height="67" rx="9" fill="#EAF5F1" stroke="#BEDDD2" stroke-width="1.5"/>
-    <path d="M398 181h74m-74 13h58m-58 20h72m0-33h25m-25 13h25" stroke="#7189B4" stroke-width="5" stroke-linecap="round"/>
-    <rect x="385" y="241" width="220" height="47" rx="9" fill="#F1EEFF" stroke="#D3CCED" stroke-width="1.5"/>
-    <path d="M399 259h110m-110 14h76" stroke="#7889AE" stroke-width="5" stroke-linecap="round"/>
+    <rect x="365" y="40" width="250" height="218" rx="18" fill="#FFF" stroke="#C9D9F6" stroke-width="2"/>
+    <rect x="365" y="40" width="250" height="10" rx="5" fill="#2D67DB"/>
+    <rect x="391" y="77" width="198" height="42" rx="10" fill="#EAF1FF" stroke="#B8C9E8" stroke-width="2"/>
+    <path d="M408 98h84" stroke="#254A83" stroke-width="8" stroke-linecap="round"/>
+    <rect x="391" y="135" width="92" height="82" rx="12" fill="#EEF3FF" stroke="#C4D3EE" stroke-width="2"/>
+    <rect x="497" y="135" width="92" height="82" rx="12" fill="#EAF5F1" stroke="#BEDDD2" stroke-width="2"/>
+    <path d="M405 155h56m-56 14h43m-43 27h56m-56 14h38m68-59h57m-57 14h43" stroke="#7189B4" stroke-width="5" stroke-linecap="round"/>
   </g>
-  <!-- JavaScript: a button responds and updates the page -->
+
+  <circle cx="655" cy="149" r="20" fill="#FFF7E8" stroke="#F4D8A2"/>
+  <path d="M655 139v20m-10-10h20" stroke="#D78619" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- JavaScript: interaction -->
   <g>
-    <rect x="683" y="42" width="264" height="278" rx="14" fill="#FFF" stroke="#DCE4EF" stroke-width="1.5"/>
-    <rect x="683.75" y="42.75" width="262.5" height="42" rx="13.25" fill="#F1F3FA"/>
-    <path d="M684 84h262" stroke="#DCE4EF" stroke-width="1.5"/>
-    <circle cx="703" cy="63" r="4" fill="#A3AEC5"/><circle cx="717" cy="63" r="4" fill="#A3AEC5"/><circle cx="731" cy="63" r="4" fill="#A3AEC5"/>
-    <rect x="705" y="105" width="220" height="45" rx="8" fill="#EEF4FF" stroke="#C7D5EB" stroke-width="1.5"/>
-    <path d="M720 127h106" stroke="#4B6287" stroke-width="8" stroke-linecap="round"/>
-    <rect x="705" y="162" width="137" height="67" rx="9" fill="#EEF3FF" stroke="#C4D3EE" stroke-width="1.5"/>
-    <rect x="852" y="162" width="73" height="67" rx="9" fill="#EAF5F1" stroke="#BEDDD2" stroke-width="1.5"/>
-    <path d="M718 181h74m-74 13h58m-58 20h72m0-33h25m-25 13h25" stroke="#7189B4" stroke-width="5" stroke-linecap="round"/>
-    <rect x="705" y="241" width="135" height="47" rx="9" fill="#F1EEFF" stroke="#D3CCED" stroke-width="1.5"/>
-    <path d="M719 259h74m-74 14h48" stroke="#7889AE" stroke-width="5" stroke-linecap="round"/>
-    <rect x="850" y="245" width="75" height="38" rx="9" fill="#315FC5"/>
-    <path d="M870 264h35" stroke="#FFF" stroke-width="5" stroke-linecap="round"/>
-    <path d="m887 250 10 14-8-1-5 8-3-2 5-8-7-3 8-8Z" fill="#253650" stroke="#FFF" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect x="694" y="40" width="250" height="218" rx="18" fill="#FFF" stroke="#F2DEB9" stroke-width="2"/>
+    <rect x="694" y="40" width="250" height="10" rx="5" fill="#E38B13"/>
+    <rect x="720" y="77" width="198" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+    <path d="M737 98h84" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+    <rect x="720" y="135" width="92" height="82" rx="8" fill="#EEF3FF" stroke="#C4D3EE" stroke-width="2"/>
+    <rect x="826" y="135" width="92" height="82" rx="12" fill="#315FC5"/>
+    <path d="M744 155h56m-56 14h43" stroke="#7189B4" stroke-width="5" stroke-linecap="round"/>
+    <path d="M847 176h50" stroke="#FFF" stroke-width="6" stroke-linecap="round"/>
+    <path d="m871 149 13 19-10-2-6 10-4-3 6-9-9-4 10-11Z" fill="#253650" stroke="#FFF" stroke-width="2" stroke-linejoin="round"/>
   </g>
-  <!-- Result: the styled, interactive page -->
+
+  <path d="M970 149h50m-15-15 15 15-15 15" stroke="#7893BE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- One saved file containing the three parts -->
   <g>
-    <rect x="1003" y="42" width="268" height="278" rx="14" fill="#FFF" stroke="#DCE4EF" stroke-width="1.5"/>
-    <rect x="1003.75" y="42.75" width="266.5" height="42" rx="13.25" fill="#F1F5FA"/>
-    <path d="M1004 84h266" stroke="#DCE4EF" stroke-width="1.5"/>
-    <circle cx="1024" cy="63" r="4" fill="#AAB7C8"/><circle cx="1038" cy="63" r="4" fill="#AAB7C8"/><circle cx="1052" cy="63" r="4" fill="#AAB7C8"/>
-    <rect x="1025" y="105" width="224" height="67" rx="9" fill="#EAF1FF"/>
-    <path d="M1042 126h112m-112 15h77" stroke="#315FC5" stroke-width="7" stroke-linecap="round"/>
-    <rect x="1025" y="184" width="104" height="56" rx="8" fill="#EEF3FF" stroke="#D1DDF0"/>
-    <rect x="1141" y="184" width="108" height="56" rx="8" fill="#EAF5F1" stroke="#BEDDD2"/>
-    <path d="M1040 204h60m-60 13h45m70-13h63m-63 13h48" stroke="#8296B7" stroke-width="5" stroke-linecap="round"/>
-    <rect x="1025" y="251" width="224" height="38" rx="9" fill="#315FC5"/>
-    <path d="M1112 270h50" stroke="#FFF" stroke-width="5" stroke-linecap="round"/>
-    <path d="M1213 224h38l20 20v57a7 7 0 0 1-7 7h-51a7 7 0 0 1-7-7v-70a7 7 0 0 1 7-7Z" fill="#FFF" stroke="#315FC5" stroke-width="2.5"/>
-    <path d="M1251 225v18h18" stroke="#315FC5" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="m1227 258 7-7m-7 7 7 7m21-14-7 7 7 7m-13-15-4 15" stroke="#315FC5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1040" y="40" width="235" height="218" rx="18" fill="#FFF" stroke="#C9D9F6" stroke-width="2"/>
+    <rect x="1040" y="40" width="235" height="38" rx="16" fill="#EAF1FF"/>
+    <path d="M1041 78h233" stroke="#D5E0F1" stroke-width="2"/>
+    <circle cx="1062" cy="59" r="4" fill="#8AA9E3"/><circle cx="1076" cy="59" r="4" fill="#8AA9E3"/><circle cx="1090" cy="59" r="4" fill="#8AA9E3"/>
+    <rect x="1063" y="98" width="189" height="42" rx="9" fill="#EAF1FF"/>
+    <path d="M1080 119h100" stroke="#315FC5" stroke-width="7" stroke-linecap="round"/>
+    <rect x="1063" y="153" width="85" height="54" rx="8" fill="#EEF3FF" stroke="#C4D3EE"/>
+    <rect x="1160" y="153" width="92" height="54" rx="8" fill="#EAF5F1" stroke="#BEDDD2"/>
+    <path d="M1077 171h55m-55 13h42m54-13h61m-61 13h46" stroke="#8296B7" stroke-width="4.5" stroke-linecap="round"/>
+    <rect x="1063" y="218" width="189" height="21" rx="8" fill="#315FC5"/>
+    <path d="M1127 229h60" stroke="#FFF" stroke-width="4" stroke-linecap="round"/>
+    <path d="M1219 196h32l18 18v52a7 7 0 0 1-7 7h-43a7 7 0 0 1-7-7v-63a7 7 0 0 1 7-7Z" fill="#FFF" stroke="#315FC5" stroke-width="2.5"/>
+    <path d="M1251 197v17h17m-47 21 7-7-7-7m28 0-7 7 7 7m-16-15-4 15" stroke="#315FC5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
+
+  <rect x="390" y="286" width="531" height="36" rx="18" fill="#EEF4FF" stroke="#D7E3FA"/>
+  <text x="655" y="310" text-anchor="middle" fill="#334155" font-family="system-ui, sans-serif" font-size="17" font-weight="700">HTML + CSS + JavaScript를 담아 저장</text>
 </svg>
