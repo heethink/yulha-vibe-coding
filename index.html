@@ -926,23 +926,62 @@
               <span class="flow-connector-pill">=</span>
             </div>
 
-            <!-- 완성된 예시 문장 (라이트 에디토리얼 카드 · 컬러 밑줄 구분 · 상단 우측 복사 버튼) -->
-            <div class="bg-white rounded-2xl border border-blue-200/85 shadow-xs overflow-hidden">
+            <!-- 네 가지 요청을 한눈에 읽는 완성 프롬프트 인포그래픽 -->
+            <div class="rounded-2xl border border-blue-200/85 bg-white shadow-xs overflow-hidden">
               <div class="px-5 py-3 bg-gradient-to-r from-blue-50/85 via-slate-50/80 to-indigo-50/60 border-b border-slate-200/75 flex flex-wrap items-center justify-between gap-2.5">
-                <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs font-semibold text-slate-600">
+                <div>
                   <span class="px-2.5 py-0.5 rounded-md bg-blue-600 text-white text-[11.5px] font-extrabold">완성 예시</span>
-                  <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-1 rounded-full bg-sky-400"></span>목적</span>
-                  <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-1 rounded-full bg-emerald-400"></span>핵심 기능</span>
-                  <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-1 rounded-full bg-violet-400"></span>디자인 분위기</span>
-                  <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-1 rounded-full bg-amber-400"></span>파일 형식</span>
+                  <span class="ml-2 text-xs sm:text-[13px] font-semibold text-slate-600">네 가지 요청을 순서대로 담았어요</span>
                 </div>
                 <button type="button" onclick="copyRawText('prompt-formula-ex', this)" class="inline-copy-btn">
                   <i class="fa-regular fa-clone text-[10px]"></i>
-                  <span>복사</span>
+                  <span>전체 문장 복사</span>
                 </button>
               </div>
-              <div class="px-5 sm:px-6 py-5 bg-white">
-                <div id="prompt-formula-ex" class="prompt-body text-[15.5px] sm:text-[16.5px] font-medium leading-[2.1] text-slate-800 select-all w-full"><span class="underline decoration-sky-400 decoration-[2.5px] underline-offset-[7px]">성인 초보 수강생이 바이브 코딩을 배우는 강의 자료실 웹사이트를 만들어줘.</span> <span class="underline decoration-emerald-400 decoration-[2.5px] underline-offset-[7px]">강의 개요, 바이브 코딩 설명, 프롬프트 예제, 제작 과정, 작품 갤러리를 구성하고 프롬프트 검색·복사 기능을 넣어줘.</span> <span class="underline decoration-violet-400 decoration-[2.5px] underline-offset-[7px]">큰 글씨와 파란색 중심의 깔끔한 카드 디자인으로, 스마트폰에서도 보기 편하게 만들어줘.</span> <span class="underline decoration-amber-400 decoration-[2.5px] underline-offset-[7px]">모든 내용을 바로 실행할 수 있는 단일 HTML 파일(index.html)로 작성해줘.</span></div>
+              <div class="p-4 sm:p-5 bg-slate-50/65">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label="완성 프롬프트를 구성하는 네 가지 요소">
+                  <div class="rounded-xl border border-sky-200 bg-white p-4 flex gap-3 items-start">
+                    <span class="shrink-0 w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center font-extrabold text-sm">01</span>
+                    <div class="min-w-0">
+                      <div class="text-[13px] font-extrabold text-sky-700">무엇을 만들까요? · 목적</div>
+                      <p class="mt-1.5 text-[14px] text-slate-700 leading-[1.65]">성인 초보 수강생이 바이브 코딩을 배우는 강의 자료실 웹사이트</p>
+                    </div>
+                  </div>
+                  <div class="rounded-xl border border-emerald-200 bg-white p-4 flex gap-3 items-start">
+                    <span class="shrink-0 w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-extrabold text-sm">02</span>
+                    <div class="min-w-0">
+                      <div class="text-[13px] font-extrabold text-emerald-700">무엇이 필요할까요? · 기능</div>
+                      <p class="mt-1.5 text-[14px] text-slate-700 leading-[1.65]">강의 개요, 설명, 프롬프트 예제, 제작 과정, 갤러리, 검색·복사 기능</p>
+                    </div>
+                  </div>
+                  <div class="rounded-xl border border-violet-200 bg-white p-4 flex gap-3 items-start">
+                    <span class="shrink-0 w-9 h-9 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center font-extrabold text-sm">03</span>
+                    <div class="min-w-0">
+                      <div class="text-[13px] font-extrabold text-violet-700">어떤 모습일까요? · 디자인</div>
+                      <p class="mt-1.5 text-[14px] text-slate-700 leading-[1.65]">큰 글씨, 파란색 중심의 깔끔한 카드, 스마트폰에서도 편한 화면</p>
+                    </div>
+                  </div>
+                  <div class="rounded-xl border border-amber-200 bg-white p-4 flex gap-3 items-start">
+                    <span class="shrink-0 w-9 h-9 rounded-xl bg-amber-50 text-amber-800 flex items-center justify-center font-extrabold text-sm">04</span>
+                    <div class="min-w-0">
+                      <div class="text-[13px] font-extrabold text-amber-800">어떤 파일로 받을까요? · 형식</div>
+                      <p class="mt-1.5 text-[14px] text-slate-700 leading-[1.65]">바로 열어 실행하는 단일 <code class="font-mono text-amber-800 font-bold">index.html</code> 파일</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 my-4" aria-hidden="true">
+                  <span class="h-px flex-1 bg-blue-200"></span>
+                  <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold">네 가지 요청을 한 문장으로 연결</span>
+                  <span class="h-px flex-1 bg-blue-200"></span>
+                </div>
+                <div class="rounded-xl border border-blue-200 bg-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3">
+                  <div class="shrink-0 flex items-center gap-2 text-blue-700 font-extrabold text-sm">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M3 8h18M7 6h.01M10 6h.01M7 12h4M7 15h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <span>AI에게 전달할 요청</span>
+                  </div>
+                  <p class="text-[14px] sm:text-[14.5px] text-slate-700 leading-[1.75]">“성인 초보 수강생을 위한 바이브 코딩 강의 자료실 웹사이트를 만들어줘. 강의 콘텐츠와 검색·복사 기능을 넣고, 큰 글씨와 파란색 중심의 카드로 모바일에서도 편하게 보여줘. 모든 내용을 단일 <code class="font-mono text-blue-700 font-bold">index.html</code> 파일로 작성해줘.”</p>
+                </div>
+                <div id="prompt-formula-ex" class="sr-only">성인 초보 수강생이 바이브 코딩을 배우는 강의 자료실 웹사이트를 만들어줘. 강의 개요, 바이브 코딩 설명, 프롬프트 예제, 제작 과정, 작품 갤러리를 구성하고 프롬프트 검색·복사 기능을 넣어줘. 큰 글씨와 파란색 중심의 깔끔한 카드 디자인으로, 스마트폰에서도 보기 편하게 만들어줘. 모든 내용을 바로 실행할 수 있는 단일 HTML 파일(index.html)로 작성해줘.</div>
               </div>
             </div>
           </div>
