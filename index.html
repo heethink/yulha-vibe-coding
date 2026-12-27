@@ -294,6 +294,17 @@
       column-gap: 16px; padding-top: 10px; padding-bottom: 8px;
     }
     .header-actions { grid-column: 2; grid-row: 1; }
+    .header-action {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      height: 38px; padding: 0 12px; border: 1px solid #dbe5f3; border-radius: 10px;
+      background: #fff; color: #475b76; font-size: 13px; font-weight: 700; cursor: pointer;
+      transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+    }
+    .header-action:hover { background: #edf3ff; border-color: #b8cdf4; color: #244bb3; }
+    .header-action:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+    .header-action-qr { width: 38px; padding: 0; color: #315fc5; }
+    .header-action.is-unlocked { background: #e9f8f1; border-color: #a8ddc3; color: #16734c; }
+    @media (max-width: 639px) { .header-action { padding: 0 9px; } .header-action-qr { padding: 0; } }
     .course-nav { grid-column: 1 / -1; grid-row: 2; min-width: 0; margin-top: 8px; border-top: 1px solid #e8edf5; }
     .course-nav-scroll { padding: 6px 0 0; }
     @media (min-width: 1024px) {
@@ -385,10 +396,10 @@
 
       <!-- 우측: QR 아이콘 버튼 + 작은 관리자 버튼 -->
       <div class="header-actions flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button onclick="openHomeQrModal()" class="w-9 h-9 bg-slate-900 hover:bg-blue-600 text-white rounded-xl flex items-center justify-center transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer group" title="홈페이지 주소 및 QR 코드 보기" aria-label="홈페이지 주소 및 QR 코드 보기">
-          <i class="fa-solid fa-qrcode text-sm text-sky-400 group-hover:text-white transition-colors"></i>
+        <button type="button" onclick="openHomeQrModal()" class="header-action header-action-qr" title="홈페이지 주소 및 QR 코드 보기" aria-label="홈페이지 주소 및 QR 코드 보기">
+          <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
         </button>
-        <button id="admin-toggle-btn" onclick="handleAdminToggle()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-900 text-slate-600 hover:text-white text-xs font-semibold transition-all duration-200 cursor-pointer" title="관리자 비밀번호 입력 시 수정·삭제 가능">
+        <button type="button" id="admin-toggle-btn" onclick="handleAdminToggle()" class="header-action" aria-label="관리자" title="관리자 비밀번호 입력 시 수정·삭제 가능">
           <i id="admin-toggle-icon" class="fa-solid fa-lock text-[10px]"></i>
           <span id="admin-toggle-text" class="hidden sm:inline">관리자</span>
         </button>
@@ -396,7 +407,6 @@
     <!-- 통합 1단 메뉴 바: 강의 개요 | 바이브 코딩 | 프롬프트 | 웹 만들기 | 갤러리 -->
     <nav class="course-nav" aria-label="수업 메뉴">
       <div class="course-nav-scroll no-scrollbar whitespace-nowrap">
-        <button type="button" id="nav-session1" onclick="switchNav('session1')" class="nav-tab" aria-current="page">강의 개요</button>
         <button type="button" id="nav-concepts" onclick="switchNav('concepts')" class="nav-tab">바이브 코딩</button>
         <button type="button" id="nav-session2" onclick="switchNav('session2')" class="nav-tab">프롬프트</button>
         <button type="button" id="nav-session3" onclick="switchNav('session3')" class="nav-tab">웹 만들기</button>
@@ -2221,7 +2231,7 @@
     const secMaterials = document.getElementById('section-materials');
     const secGallery = document.getElementById('section-gallery');
     const NAV_CONFIG = {
-      session1: { btnId: 'nav-session1', panelId: 'content-session-1', isGallery: false },
+      session1: { btnId: null, panelId: 'content-session-1', isGallery: false },
       concepts: { btnId: 'nav-concepts', panelId: 'content-concepts',  isGallery: false },
       session2: { btnId: 'nav-session2', panelId: 'content-session-2', isGallery: false },
       session3: { btnId: 'nav-session3', panelId: 'content-session-3', isGallery: false },
@@ -2235,11 +2245,12 @@
 
       // 모든 메뉴 버튼 스타일 리셋
       Object.entries(NAV_CONFIG).forEach(([k, cfg]) => {
-        const btn = document.getElementById(cfg.btnId);
-        if (!btn) return;
+        const btn = cfg.btnId ? document.getElementById(cfg.btnId) : null;
         const active = k === key;
-        if (active) btn.setAttribute('aria-current', 'page');
-        else btn.removeAttribute('aria-current');
+        if (btn) {
+          if (active) btn.setAttribute('aria-current', 'page');
+          else btn.removeAttribute('aria-current');
+        }
         if (cfg.panelId) {
           const panel = document.getElementById(cfg.panelId);
           if (panel) panel.classList.toggle('hidden', !active);
@@ -2622,11 +2633,13 @@
       const text = document.getElementById('admin-toggle-text');
       if (!btn || !icon || !text) return;
       if (isAdminUnlocked) {
-        btn.className = 'inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition cursor-pointer shadow-xs';
+        btn.classList.add('is-unlocked');
+        btn.setAttribute('aria-label', '관리자 로그아웃');
         icon.className = 'fa-solid fa-lock-open text-[10px] text-emerald-100';
         text.textContent = '관리자 ON';
       } else {
-        btn.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-900 text-slate-600 hover:text-white text-xs font-semibold transition-all duration-200 cursor-pointer';
+        btn.classList.remove('is-unlocked');
+        btn.setAttribute('aria-label', '관리자');
         icon.className = 'fa-solid fa-lock text-[10px]';
         text.textContent = '관리자';
       }
