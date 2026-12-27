@@ -289,26 +289,24 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .nav-pill-active {
-      background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%);
-      color: #ffffff !important;
-      font-weight: 700;
-      box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.55);
-      transition: all 0.18s ease;
+    .course-nav { background: #fbfcff; border-top: 1px solid #e8edf5; }
+    .course-nav-scroll { display: flex; align-items: stretch; gap: 6px; overflow-x: auto; }
+    .nav-tab {
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      flex: 0 0 auto; min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px;
+      background: transparent; color: #526177; font-size: 14px; font-weight: 650;
+      transition: background-color .16s ease, color .16s ease; cursor: pointer;
     }
-    .nav-pill-active:hover {
-      background: linear-gradient(135deg, #1e40af 0%, #3730a3 100%);
-      box-shadow: 0 6px 18px -4px rgba(37, 99, 235, 0.65);
+    .nav-tab:hover { background: #edf3ff; color: #244bb3; }
+    .nav-tab[aria-current="page"] { background: #e8f0ff; color: #214cba; font-weight: 800; }
+    .nav-tab[aria-current="page"]::after {
+      content: ""; position: absolute; bottom: 3px; left: 25%; right: 25%; height: 3px;
+      border-radius: 3px; background: linear-gradient(90deg, #2563eb, #5755d9);
     }
-    .nav-pill-idle {
-      color: #475569;
-      font-weight: 600;
-      background: transparent;
-      transition: all 0.18s ease;
-    }
-    .nav-pill-idle:hover {
-      background: #e8f0fe;
-      color: #1d4ed8;
+    .nav-tab:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+    @media (max-width: 639px) {
+      .course-nav-scroll { gap: 3px; }
+      .nav-tab { min-height: 40px; padding: 0 12px; font-size: 13px; }
     }
     .inline-copy-btn {
       display: inline-flex;
@@ -386,27 +384,13 @@
     </div>
 
     <!-- 통합 1단 메뉴 바: 강의 개요 | 바이브 코딩 | 프롬프트 | 웹 만들기 | 갤러리 -->
-    <nav class="border-t border-slate-100/90 bg-white/80">
-      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between sm:justify-start gap-1 sm:gap-2 overflow-x-auto no-scrollbar whitespace-nowrap text-[13.5px] sm:text-[14.5px]">
-        <button id="nav-session1" onclick="switchNav('session1')" class="nav-pill-active px-3 sm:px-4 py-2 rounded-xl transition-all flex items-center justify-center shrink-0 cursor-pointer">
-          <span>강의 개요</span>
-        </button>
-        <span class="w-px h-3.5 bg-slate-200/90 shrink-0" aria-hidden="true"></span>
-        <button id="nav-concepts" onclick="switchNav('concepts')" class="nav-pill-idle px-3 sm:px-4 py-2 rounded-xl transition-all flex items-center justify-center shrink-0 cursor-pointer">
-          <span>바이브 코딩</span>
-        </button>
-        <span class="w-px h-3.5 bg-slate-200/90 shrink-0" aria-hidden="true"></span>
-        <button id="nav-session2" onclick="switchNav('session2')" class="nav-pill-idle px-3 sm:px-4 py-2 rounded-xl transition-all flex items-center justify-center shrink-0 cursor-pointer">
-          <span>프롬프트</span>
-        </button>
-        <span class="w-px h-3.5 bg-slate-200/90 shrink-0" aria-hidden="true"></span>
-        <button id="nav-session3" onclick="switchNav('session3')" class="nav-pill-idle px-3 sm:px-4 py-2 rounded-xl transition-all flex items-center justify-center shrink-0 cursor-pointer">
-          <span>웹 만들기</span>
-        </button>
-        <span class="w-px h-3.5 bg-slate-200/90 shrink-0" aria-hidden="true"></span>
-        <button id="nav-gallery" onclick="switchNav('gallery')" class="nav-pill-idle px-3 sm:px-4 py-2 rounded-xl transition-all flex items-center justify-center shrink-0 cursor-pointer border border-blue-200/80 bg-blue-50/40 text-blue-700 hover:bg-blue-600 hover:text-white hover:border-blue-600">
-          <span>갤러리</span>
-        </button>
+    <nav class="course-nav" aria-label="수업 메뉴">
+      <div class="course-nav-scroll max-w-6xl mx-auto px-3 sm:px-6 py-2 no-scrollbar whitespace-nowrap">
+        <button type="button" id="nav-session1" onclick="switchNav('session1')" class="nav-tab" aria-current="page">강의 개요</button>
+        <button type="button" id="nav-concepts" onclick="switchNav('concepts')" class="nav-tab">바이브 코딩</button>
+        <button type="button" id="nav-session2" onclick="switchNav('session2')" class="nav-tab">프롬프트</button>
+        <button type="button" id="nav-session3" onclick="switchNav('session3')" class="nav-tab">웹 만들기</button>
+        <button type="button" id="nav-gallery" onclick="switchNav('gallery')" class="nav-tab">갤러리</button>
       </div>
     </nav>
   </header>
@@ -2243,15 +2227,8 @@
         const btn = document.getElementById(cfg.btnId);
         if (!btn) return;
         const active = k === key;
-        if (k === 'gallery') {
-          btn.className = active
-            ? 'nav-pill-active px-3 sm:px-4 py-2 rounded-xl transition-all flex items-center justify-center shrink-0 cursor-pointer'
-            : 'nav-pill-idle px-3 sm:px-4 py-2 rounded-xl transition-all flex items-center justify-center shrink-0 cursor-pointer border border-blue-200/80 bg-blue-50/40 text-blue-700 hover:bg-blue-600 hover:text-white hover:border-blue-600';
-        } else {
-          btn.className = active
-            ? 'nav-pill-active px-3 sm:px-4 py-2 rounded-xl transition-all flex items-center justify-center shrink-0 cursor-pointer'
-            : 'nav-pill-idle px-3 sm:px-4 py-2 rounded-xl transition-all flex items-center justify-center shrink-0 cursor-pointer';
-        }
+        if (active) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
         if (cfg.panelId) {
           const panel = document.getElementById(cfg.panelId);
           if (panel) panel.classList.toggle('hidden', !active);
