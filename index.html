@@ -216,6 +216,8 @@
     }
     .bullet-list-indigo > li::before { background: #6366f1; }
     .bullet-list-amber > li::before { background: #f59e0b; }
+    .bullet-list-plain > li::before { display: none; }
+    .bullet-list-plain > li { gap: 0; }
     .num-badge {
       display: inline-flex;
       align-items: center;
@@ -426,7 +428,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div class="bg-white/95 p-5 sm:p-6 rounded-2xl border border-slate-200/85 shadow-2xs space-y-3.5">
                 <h3 class="sub-heading">학습 목표</h3>
-                <ul class="bullet-list">
+                <ul class="bullet-list bullet-list-plain">
                   <li><span>AI와 대화하며 직접 작동하는 웹·앱을 만들어 봅니다</span></li>
                   <li><span>생활과 업무의 아이디어를 구체적인 요청 문장으로 정리합니다</span></li>
                   <li><span>완성한 결과물을 공개하고 QR 코드로 공유합니다</span></li>
@@ -435,7 +437,7 @@
 
               <div class="bg-white/95 p-5 sm:p-6 rounded-2xl border border-slate-200/85 shadow-2xs space-y-3.5">
                 <h3 class="sub-heading sub-heading-indigo">수업 전 준비 사항</h3>
-                <ul class="bullet-list bullet-list-indigo">
+                <ul class="bullet-list bullet-list-indigo bullet-list-plain">
                   <li><span><strong class="text-slate-900">인터넷·계정:</strong> 도서관 Wi-Fi에 연결하고 Google 계정에 로그인해 주세요</span></li>
                   <li><span><strong class="text-slate-900">준비물:</strong> 노트북과 결과물을 확인할 스마트폰을 준비해 주세요</span></li>
                   <li><span><strong class="text-slate-900">작품 확인:</strong> QR 코드로 접속해 스마트폰에서 결과물을 확인합니다</span></li>
@@ -880,7 +882,7 @@
                 <div class="h-1.5 w-full bg-sky-500"></div>
                 <div class="p-4 sm:p-5 flex-1 space-y-2">
                   <span class="flow-step-badge inline-flex items-center px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 text-[13.5px] font-extrabold transition-colors">01 · 목적</span>
-                  <p class="text-[14.5px] text-slate-600 leading-[1.7]">만들고 싶은 웹·앱의 주제와 용도 정의</p>
+                  <p class="text-[14.5px] text-slate-600 leading-[1.7]">성인 초보 수강생이 쉽게 배우고 실습하는 강의 자료실</p>
                 </div>
               </div>
 
@@ -892,7 +894,7 @@
                 <div class="h-1.5 w-full bg-emerald-500"></div>
                 <div class="p-4 sm:p-5 flex-1 space-y-2">
                   <span class="flow-step-badge inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[13.5px] font-extrabold transition-colors">02 · 핵심 기능</span>
-                  <p class="text-[14.5px] text-slate-600 leading-[1.7]">화면에 꼭 들어갈 주요 기능 2–3가지 명시</p>
+                  <p class="text-[14.5px] text-slate-600 leading-[1.7]">강의 메뉴, 프롬프트 복사·검색, 작품 갤러리 지정</p>
                 </div>
               </div>
 
@@ -904,7 +906,7 @@
                 <div class="h-1.5 w-full bg-violet-500"></div>
                 <div class="p-4 sm:p-5 flex-1 space-y-2">
                   <span class="flow-step-badge inline-flex items-center px-2.5 py-1 rounded-lg bg-violet-50 text-violet-700 text-[13.5px] font-extrabold transition-colors">03 · 디자인 분위기</span>
-                  <p class="text-[14.5px] text-slate-600 leading-[1.7]">색상 톤, 카드 레이아웃, 모바일 반응형 지정</p>
+                  <p class="text-[14.5px] text-slate-600 leading-[1.7]">큰 글씨, 파란색 중심의 카드 디자인, 모바일 대응</p>
                 </div>
               </div>
 
@@ -916,7 +918,7 @@
                 <div class="h-1.5 w-full bg-amber-500"></div>
                 <div class="p-4 sm:p-5 flex-1 space-y-2">
                   <span class="flow-step-badge inline-flex items-center px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-[13.5px] font-extrabold transition-colors">04 · 파일 형식</span>
-                  <p class="text-[14.5px] text-slate-600 leading-[1.7]">실행이 쉬운 단일 <code class="font-mono text-amber-800 font-bold">index.html</code> 파일 요청</p>
+                  <p class="text-[14.5px] text-slate-600 leading-[1.7]">바로 열어 볼 수 있는 단일 <code class="font-mono text-amber-800 font-bold">index.html</code> 파일로 요청</p>
                 </div>
               </div>
             </div>
@@ -942,7 +944,7 @@
                 </button>
               </div>
               <div class="px-5 sm:px-6 py-5 bg-white">
-                <div id="prompt-formula-ex" class="prompt-body text-[15.5px] sm:text-[16.5px] font-medium leading-[2.1] text-slate-800 select-all w-full"><span class="underline decoration-sky-400 decoration-[2.5px] underline-offset-[7px]">스마트폰 화면에 최적화된 모바일 반응형 포트폴리오 웹사이트를 만들어줘.</span> <span class="underline decoration-emerald-400 decoration-[2.5px] underline-offset-[7px]">상단 프로필, 대표 경력 3가지 카드, 연락처 버튼을 꼭 포함하고,</span> <span class="underline decoration-violet-400 decoration-[2.5px] underline-offset-[7px]">깔끔하고 세련된 네이비 톤의</span> <span class="underline decoration-amber-400 decoration-[2.5px] underline-offset-[7px]">단일 HTML 파일(index.html)로 작성해줘.</span></div>
+                <div id="prompt-formula-ex" class="prompt-body text-[15.5px] sm:text-[16.5px] font-medium leading-[2.1] text-slate-800 select-all w-full"><span class="underline decoration-sky-400 decoration-[2.5px] underline-offset-[7px]">성인 초보 수강생이 바이브 코딩을 배우는 강의 자료실 웹사이트를 만들어줘.</span> <span class="underline decoration-emerald-400 decoration-[2.5px] underline-offset-[7px]">강의 개요, 바이브 코딩 설명, 프롬프트 예제, 제작 과정, 작품 갤러리를 구성하고 프롬프트 검색·복사 기능을 넣어줘.</span> <span class="underline decoration-violet-400 decoration-[2.5px] underline-offset-[7px]">큰 글씨와 파란색 중심의 깔끔한 카드 디자인으로, 스마트폰에서도 보기 편하게 만들어줘.</span> <span class="underline decoration-amber-400 decoration-[2.5px] underline-offset-[7px]">모든 내용을 바로 실행할 수 있는 단일 HTML 파일(index.html)로 작성해줘.</span></div>
               </div>
             </div>
           </div>
@@ -959,42 +961,42 @@
                   <span class="inline-flex items-center gap-1.5 text-[14px] font-extrabold text-slate-900"><span class="w-2 h-2 rounded-full bg-blue-600"></span>가독성 개선</span>
                   <button type="button" onclick="copyRawText('prompt-fix-1', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
-                <p id="prompt-fix-1" class="prompt-surface px-4 py-3 text-[14px] text-slate-700 leading-[1.7] select-all flex-1">글자 크기를 키우고 여백을 넉넉하게 조정해, 디지털 기기를 처음 사용하는 사람도 편하게 읽을 수 있도록 다듬어줘.</p>
+                <p id="prompt-fix-1" class="prompt-surface px-4 py-3 text-[14px] text-slate-700 leading-[1.7] select-all flex-1">강의 제목과 본문 글자를 키우고 줄 간격을 넉넉하게 조정해, 처음 방문한 수강생도 내용을 편하게 읽도록 다듬어줘.</p>
               </div>
               <div class="bg-white border border-slate-200/90 hover:border-blue-400 hover:shadow-md rounded-2xl p-4 sm:p-5 space-y-3 transition-all flex flex-col">
                 <div class="flex items-center justify-between gap-2">
                   <span class="inline-flex items-center gap-1.5 text-[14px] font-extrabold text-slate-900"><span class="w-2 h-2 rounded-full bg-blue-600"></span>모바일 최적화</span>
                   <button type="button" onclick="copyRawText('prompt-fix-2', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
-                <p id="prompt-fix-2" class="prompt-surface px-4 py-3 text-[14px] text-slate-700 leading-[1.7] select-all flex-1">스마트폰 세로 화면에서 버튼이 잘리거나 겹치지 않도록 반응형 레이아웃으로 수정해줘.</p>
+                <p id="prompt-fix-2" class="prompt-surface px-4 py-3 text-[14px] text-slate-700 leading-[1.7] select-all flex-1">스마트폰 세로 화면에서 강의 메뉴와 카드가 잘리지 않도록 한 열로 정리하고, 버튼도 누르기 쉽게 배치해줘.</p>
               </div>
               <div class="bg-white border border-slate-200/90 hover:border-blue-400 hover:shadow-md rounded-2xl p-4 sm:p-5 space-y-3 transition-all flex flex-col">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="inline-flex items-center gap-1.5 text-[14px] font-extrabold text-slate-900"><span class="w-2 h-2 rounded-full bg-blue-600"></span>자동 저장 추가</span>
+                  <span class="inline-flex items-center gap-1.5 text-[14px] font-extrabold text-slate-900"><span class="w-2 h-2 rounded-full bg-blue-600"></span>강의 메뉴 이동</span>
                   <button type="button" onclick="copyRawText('prompt-fix-3', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
-                <p id="prompt-fix-3" class="prompt-surface px-4 py-3 text-[14px] text-slate-700 leading-[1.7] select-all flex-1">입력한 내용이 새로고침해도 사라지지 않도록 브라우저 저장소(localStorage) 기능을 추가해줘.</p>
+                <p id="prompt-fix-3" class="prompt-surface px-4 py-3 text-[14px] text-slate-700 leading-[1.7] select-all flex-1">선택한 강의 메뉴가 분명히 보이도록 표시하고, 이전·다음 버튼으로 강의 섹션을 이동할 수 있게 해줘.</p>
               </div>
               <div class="bg-white border border-slate-200/90 hover:border-blue-400 hover:shadow-md rounded-2xl p-4 sm:p-5 space-y-3 transition-all flex flex-col">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="inline-flex items-center gap-1.5 text-[14px] font-extrabold text-slate-900"><span class="w-2 h-2 rounded-full bg-blue-600"></span>디자인 고급화</span>
+                  <span class="inline-flex items-center gap-1.5 text-[14px] font-extrabold text-slate-900"><span class="w-2 h-2 rounded-full bg-blue-600"></span>디자인 통일</span>
                   <button type="button" onclick="copyRawText('prompt-fix-4', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
-                <p id="prompt-fix-4" class="prompt-surface px-4 py-3 text-[14px] text-slate-700 leading-[1.7] select-all flex-1">버튼에 마우스를 올렸을 때 부드럽게 색상이 변하고 그림자가 생기도록 세련되게 꾸며줘.</p>
+                <p id="prompt-fix-4" class="prompt-surface px-4 py-3 text-[14px] text-slate-700 leading-[1.7] select-all flex-1">강의 메뉴와 프롬프트 카드의 색상, 모서리, 여백을 같은 디자인으로 통일해줘.</p>
               </div>
               <div class="bg-white border border-slate-200/90 hover:border-blue-400 hover:shadow-md rounded-2xl p-4 sm:p-5 space-y-3 transition-all flex flex-col">
                 <div class="flex items-center justify-between gap-2">
                   <span class="inline-flex items-center gap-1.5 text-[14px] font-extrabold text-slate-900"><span class="w-2 h-2 rounded-full bg-blue-600"></span>한국어 통일</span>
                   <button type="button" onclick="copyRawText('prompt-fix-5', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
-                <p id="prompt-fix-5" class="prompt-surface px-4 py-3 text-[14px] text-slate-700 leading-[1.7] select-all flex-1">화면에 표시되는 모든 영문 버튼과 안내 문구를 자연스러운 한국어로 변경해줘.</p>
+                <p id="prompt-fix-5" class="prompt-surface px-4 py-3 text-[14px] text-slate-700 leading-[1.7] select-all flex-1">화면에 보이는 버튼과 안내 문구는 자연스러운 한국어로 쓰고, HTML·CSS·JavaScript와 서비스 이름은 그대로 표기해줘.</p>
               </div>
               <div class="bg-white border border-slate-200/90 hover:border-blue-400 hover:shadow-md rounded-2xl p-4 sm:p-5 space-y-3 transition-all flex flex-col">
                 <div class="flex items-center justify-between gap-2">
                   <span class="inline-flex items-center gap-1.5 text-[14px] font-extrabold text-slate-900"><span class="w-2 h-2 rounded-full bg-blue-600"></span>전체 코드 정리</span>
                   <button type="button" onclick="copyRawText('prompt-fix-6', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                 </div>
-                <p id="prompt-fix-6" class="prompt-surface px-4 py-3 text-[14px] text-slate-700 leading-[1.7] select-all flex-1">생략된 부분 없이 그대로 복사해 실행할 수 있는 완전한 단일 index.html 코드 전체를 다시 출력해줘.</p>
+                <p id="prompt-fix-6" class="prompt-surface px-4 py-3 text-[14px] text-slate-700 leading-[1.7] select-all flex-1">생략 없이 실행 가능한 전체 index.html 코드를 보여주고, 이미지가 필요하면 파일 이름과 폴더 위치도 함께 안내해줘.</p>
               </div>
             </div>
           </div>
