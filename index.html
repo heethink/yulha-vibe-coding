@@ -165,6 +165,65 @@
       background: linear-gradient(180deg, #2563eb 0%, #4f46e5 100%);
       flex-shrink: 0;
     }
+    .sub-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      color: #0f172a;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+    }
+    .sub-heading::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #2563eb;
+      flex-shrink: 0;
+    }
+    .sub-heading-indigo::before { background: #4f46e5; }
+    .sub-heading-amber::before { background: #d97706; }
+    .sub-heading-slate::before { background: #334155; }
+    .bullet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: #475569;
+    }
+    .bullet-list > li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .bullet-list > li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #3b82f6;
+      margin-top: 0.68em;
+      flex-shrink: 0;
+    }
+    .bullet-list-indigo > li::before { background: #6366f1; }
+    .bullet-list-amber > li::before { background: #f59e0b; }
+    .num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
     .step-card {
       background: #ffffff;
       border: 1px solid rgba(15, 23, 42, 0.08);
@@ -198,37 +257,6 @@
     .prompt-card:hover .prompt-surface {
       border-color: #c7dcfe;
       background: linear-gradient(145deg, #f5f9ff 0%, #ecf3ff 100%);
-    }
-    .prompt-surface-dark {
-      background: linear-gradient(135deg, #0f172a 0%, #162244 60%, #1e2d5a 100%);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 16px;
-      box-shadow: 0 12px 28px -14px rgba(15, 23, 42, 0.45);
-    }
-    .inline-copy-btn-dark {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #e2e8f0;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      transition: all 0.16s ease;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .inline-copy-btn-dark:hover {
-      background: #ffffff;
-      color: #0f172a;
-      border-color: #ffffff;
-    }
-    .inline-copy-btn-dark.copied {
-      background: #059669 !important;
-      color: #ffffff !important;
-      border-color: #059669 !important;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -389,28 +417,22 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-[14.5px] sm:text-[15px]">
-              <div class="bg-white/95 p-5 sm:p-6 rounded-2xl border border-slate-200/85 shadow-2xs space-y-3">
-                <h3 class="font-extrabold text-slate-900 text-base tracking-tight flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-                  <span>학습 목표</span>
-                </h3>
-                <ul class="text-slate-600 space-y-2.5 leading-[1.75]">
-                  <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-2.5 shrink-0"></span><span>코딩을 몰라도 AI와 대화하며 실제 동작하는 웹·앱 직접 구현</span></li>
-                  <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-2.5 shrink-0"></span><span>생활과 업무의 아이디어를 구체적인 프롬프트로 설계하는 역량 습득</span></li>
-                  <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-2.5 shrink-0"></span><span>완성된 결과물을 배포하고 QR 코드로 공유하는 전 과정 경험</span></li>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-white/95 p-5 sm:p-6 rounded-2xl border border-slate-200/85 shadow-2xs space-y-3.5">
+                <h3 class="sub-heading">학습 목표</h3>
+                <ul class="bullet-list">
+                  <li><span>코딩을 몰라도 AI와 대화하며 실제 동작하는 웹·앱 직접 구현</span></li>
+                  <li><span>생활과 업무의 아이디어를 구체적인 프롬프트로 설계하는 역량 습득</span></li>
+                  <li><span>완성된 결과물을 배포하고 QR 코드로 공유하는 전 과정 경험</span></li>
                 </ul>
               </div>
 
-              <div class="bg-white/95 p-5 sm:p-6 rounded-2xl border border-slate-200/85 shadow-2xs space-y-3">
-                <h3 class="font-extrabold text-slate-900 text-base tracking-tight flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
-                  <span>수업 전 준비 사항</span>
-                </h3>
-                <ul class="text-slate-600 space-y-2.5 leading-[1.75]">
-                  <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2.5 shrink-0"></span><span><strong class="text-slate-900">네트워크·계정:</strong> 도서관 Wi-Fi 연결 및 구글(Google) 계정 로그인 유지</span></li>
-                  <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2.5 shrink-0"></span><span><strong class="text-slate-900">준비 기기:</strong> 노트북(PC)과 결과물 확인용 스마트폰 각 1대</span></li>
-                  <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2.5 shrink-0"></span><span><strong class="text-slate-900">작품 공유:</strong> 완성된 웹·앱은 QR 코드로 스캔해 스마트폰에서 바로 체험</span></li>
+              <div class="bg-white/95 p-5 sm:p-6 rounded-2xl border border-slate-200/85 shadow-2xs space-y-3.5">
+                <h3 class="sub-heading sub-heading-indigo">수업 전 준비 사항</h3>
+                <ul class="bullet-list bullet-list-indigo">
+                  <li><span><strong class="text-slate-900">네트워크·계정:</strong> 도서관 Wi-Fi 연결 및 구글(Google) 계정 로그인 유지</span></li>
+                  <li><span><strong class="text-slate-900">준비 기기:</strong> 노트북(PC)과 결과물 확인용 스마트폰 각 1대</span></li>
+                  <li><span><strong class="text-slate-900">작품 공유:</strong> 완성된 웹·앱은 QR 코드로 스캔해 스마트폰에서 바로 체험</span></li>
                 </ul>
               </div>
             </div>
@@ -421,7 +443,6 @@
         <div class="section-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-6">
           <div class="border-b border-slate-100 pb-4">
             <h2 class="section-heading text-xl sm:text-[24px]">수업 흐름</h2>
-            <p class="text-[14.5px] sm:text-[15px] text-slate-500 mt-1.5 leading-[1.7]">별도 프로그램 설치 없이 웹 브라우저만으로 기획부터 배포까지 한 흐름으로 나만의 서비스를 완성합니다.</p>
           </div>
 
           <div class="flex flex-col md:flex-row items-stretch gap-2.5 md:gap-2">
@@ -544,8 +565,8 @@
           </div>
 
           <!-- 역할 구분표 (사람 vs AI vs 브라우저 vs 배포) -->
-          <div class="space-y-3 pt-1">
-            <h3 class="font-extrabold text-slate-900 text-base sm:text-[17px] tracking-tight">한눈에 보는 역할 구분</h3>
+          <div class="space-y-3.5 pt-1">
+            <h3 class="sub-heading">한눈에 보는 역할 구분</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-[14px]">
               <div class="step-card p-4 sm:p-5 bg-slate-50/70 space-y-2">
                 <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-800 text-white text-xs font-extrabold">사람 (나)</span>
@@ -655,7 +676,7 @@
             <div class="flow-step-card flex-1 flex flex-col cursor-default">
               <div class="h-1.5 w-full bg-slate-800"></div>
               <div class="p-4 sm:p-5 flex-1 flex flex-col gap-2.5">
-                <span class="flow-step-badge inline-block px-2.5 py-0.5 bg-slate-800 text-white text-xs font-extrabold rounded-md w-fit transition-colors">1단계</span>
+                <span class="flow-step-badge w-8 h-8 rounded-xl bg-slate-800 text-white text-xs font-extrabold inline-flex items-center justify-center tabular-nums transition-colors">01</span>
                 <h3 class="font-extrabold text-slate-900 text-[15.5px]">주제 기획</h3>
                 <p class="text-[14px] text-slate-600 leading-[1.68]">만들고 싶은 주제와 핵심 기능 2–3가지 정리</p>
               </div>
@@ -671,7 +692,7 @@
             <div class="flow-step-card flex-1 flex flex-col cursor-default border-blue-200/80">
               <div class="h-1.5 w-full bg-blue-600"></div>
               <div class="p-4 sm:p-5 flex-1 flex flex-col gap-2.5">
-                <span class="flow-step-badge inline-block px-2.5 py-0.5 bg-blue-600 text-white text-xs font-extrabold rounded-md w-fit transition-colors">2단계</span>
+                <span class="flow-step-badge w-8 h-8 rounded-xl bg-blue-600 text-white text-xs font-extrabold inline-flex items-center justify-center tabular-nums transition-colors">02</span>
                 <h3 class="font-extrabold text-slate-900 text-[15.5px]">프롬프트 작성</h3>
                 <p class="text-[14px] text-slate-600 leading-[1.68]">AI에게 한국어로 구조와 분위기를 구체적으로 요청</p>
               </div>
@@ -687,7 +708,7 @@
             <div class="flow-step-card flex-1 flex flex-col cursor-default">
               <div class="h-1.5 w-full bg-indigo-500"></div>
               <div class="p-4 sm:p-5 flex-1 flex flex-col gap-2.5">
-                <span class="flow-step-badge inline-block px-2.5 py-0.5 bg-indigo-600 text-white text-xs font-extrabold rounded-md w-fit transition-colors">3단계</span>
+                <span class="flow-step-badge w-8 h-8 rounded-xl bg-indigo-600 text-white text-xs font-extrabold inline-flex items-center justify-center tabular-nums transition-colors">03</span>
                 <h3 class="font-extrabold text-slate-900 text-[15.5px]">생성 · 미리보기</h3>
                 <p class="text-[14px] text-slate-600 leading-[1.68]">AI가 만든 코드와 실제 화면을 즉시 확인</p>
               </div>
@@ -703,7 +724,7 @@
             <div class="flow-step-card flex-1 flex flex-col cursor-default">
               <div class="h-1.5 w-full bg-violet-500"></div>
               <div class="p-4 sm:p-5 flex-1 flex flex-col gap-2.5">
-                <span class="flow-step-badge inline-block px-2.5 py-0.5 bg-violet-600 text-white text-xs font-extrabold rounded-md w-fit transition-colors">4단계</span>
+                <span class="flow-step-badge w-8 h-8 rounded-xl bg-violet-600 text-white text-xs font-extrabold inline-flex items-center justify-center tabular-nums transition-colors">04</span>
                 <h3 class="font-extrabold text-slate-900 text-[15.5px]">대화로 수정</h3>
                 <p class="text-[14px] text-slate-600 leading-[1.68]">글자 크기·색감·기능을 한 줄씩 요청해 다듬기</p>
               </div>
@@ -719,16 +740,18 @@
             <div class="flow-step-card flex-1 flex flex-col cursor-default border-emerald-200/80">
               <div class="h-1.5 w-full bg-emerald-600"></div>
               <div class="p-4 sm:p-5 flex-1 flex flex-col gap-2.5">
-                <span class="flow-step-badge inline-block px-2.5 py-0.5 bg-emerald-600 text-white text-xs font-extrabold rounded-md w-fit transition-colors">5단계</span>
+                <span class="flow-step-badge w-8 h-8 rounded-xl bg-emerald-600 text-white text-xs font-extrabold inline-flex items-center justify-center tabular-nums transition-colors">05</span>
                 <h3 class="font-extrabold text-slate-900 text-[15.5px]">배포 · 공유</h3>
                 <p class="text-[14px] text-slate-600 leading-[1.68]">인터넷 주소를 발급해 QR·링크로 공유</p>
               </div>
             </div>
           </div>
 
-          <div class="bg-slate-50/90 p-4 sm:p-5 rounded-2xl border border-slate-200/80 text-[14.5px] text-slate-600 space-y-2 leading-[1.75]">
-            <p class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2.5 shrink-0"></span><span><strong class="text-slate-900">3단계와 4단계</strong>는 원하는 화면이 완성될 때까지 몇 번이든 대화로 반복해 다듬을 수 있습니다.</span></p>
-            <p class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2.5 shrink-0"></span><span>별도의 개발 프로그램을 설치할 필요 없이, 웹 브라우저 하나로 모든 단계를 진행합니다.</span></p>
+          <div class="bg-slate-50/90 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
+            <ul class="bullet-list">
+              <li><span><strong class="text-slate-900">03 · 04 단계</strong>는 원하는 화면이 완성될 때까지 몇 번이든 대화로 반복해 다듬을 수 있습니다.</span></li>
+              <li><span>별도의 개발 프로그램을 설치할 필요 없이, 웹 브라우저 하나로 모든 단계를 진행합니다.</span></li>
+            </ul>
           </div>
         </div>
 
@@ -769,9 +792,9 @@
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="step-card bg-slate-50/60 p-5 sm:p-6 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white">01</span>
-                <span class="px-2.5 py-0.5 bg-slate-200/80 text-slate-800 text-[11px] font-bold rounded-full">구조 · 뼈대</span>
+              <div class="flex items-center justify-between gap-2">
+                <span class="w-8 h-8 rounded-xl bg-slate-900 text-white text-xs font-extrabold inline-flex items-center justify-center tabular-nums">01</span>
+                <span class="px-2.5 py-0.5 bg-slate-200/80 text-slate-800 text-xs font-bold rounded-full">구조 · 뼈대</span>
               </div>
               <h3 class="font-extrabold text-slate-900 text-base sm:text-[17px]">HTML · 집의 뼈대와 가구</h3>
               <p class="text-[14.5px] text-slate-600 leading-[1.75]">
@@ -780,9 +803,9 @@
             </div>
 
             <div class="step-card bg-blue-50/35 border-blue-200/70 p-5 sm:p-6 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-blue-600 text-white">02</span>
-                <span class="px-2.5 py-0.5 bg-blue-100 text-blue-800 text-[11px] font-bold rounded-full">디자인 · 스타일</span>
+              <div class="flex items-center justify-between gap-2">
+                <span class="w-8 h-8 rounded-xl bg-blue-600 text-white text-xs font-extrabold inline-flex items-center justify-center tabular-nums">02</span>
+                <span class="px-2.5 py-0.5 bg-blue-100 text-blue-800 text-xs font-bold rounded-full">디자인 · 스타일</span>
               </div>
               <h3 class="font-extrabold text-slate-900 text-base sm:text-[17px]">CSS · 인테리어와 색감</h3>
               <p class="text-[14.5px] text-slate-600 leading-[1.75]">
@@ -791,9 +814,9 @@
             </div>
 
             <div class="step-card bg-amber-50/35 border-amber-200/70 p-5 sm:p-6 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-amber-500 text-white">03</span>
-                <span class="px-2.5 py-0.5 bg-amber-100 text-amber-800 text-[11px] font-bold rounded-full">동작 · 기능</span>
+              <div class="flex items-center justify-between gap-2">
+                <span class="w-8 h-8 rounded-xl bg-amber-500 text-white text-xs font-extrabold inline-flex items-center justify-center tabular-nums">03</span>
+                <span class="px-2.5 py-0.5 bg-amber-100 text-amber-800 text-xs font-bold rounded-full">동작 · 기능</span>
               </div>
               <h3 class="font-extrabold text-slate-900 text-base sm:text-[17px]">JavaScript · 전기와 배선</h3>
               <p class="text-[14.5px] text-slate-600 leading-[1.75]">
@@ -828,7 +851,7 @@
           <!-- 프롬프트 4대 요소 조합 공식 인포그래픽 카드 -->
           <div class="bg-blue-50/50 border border-blue-200/80 rounded-2xl p-5 sm:p-6 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-              <h3 class="font-extrabold text-slate-900 text-[17px] sm:text-lg tracking-tight">프롬프트 4단계 작성 공식</h3>
+              <h3 class="sub-heading">프롬프트 4단계 작성 공식</h3>
               <span class="text-[13.5px] text-blue-700 font-medium">아래 4가지 색상이 실제 문장에서 어떻게 조합되는지 확인해 보세요</span>
             </div>
             <div class="flex flex-col lg:flex-row items-stretch gap-2.5 lg:gap-2">
@@ -906,7 +929,7 @@
           <!-- 실전 수정·보완 프롬프트 6선 -->
           <div class="space-y-3.5 pt-1">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <h3 class="font-extrabold text-slate-900 text-base sm:text-[17px] tracking-tight">완성도를 높이는 추가 수정 프롬프트 6선</h3>
+              <h3 class="sub-heading">완성도를 높이는 추가 수정 프롬프트 6선</h3>
               <span class="text-[13px] text-slate-500">결과물을 확인한 뒤 아래 문장을 한 줄씩 이어서 입력해 보세요</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
@@ -977,7 +1000,7 @@
             <div class="prompt-card p-5 rounded-2xl flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white shrink-0">01</span>
+                  <span class="num-badge bg-slate-900 text-white">01</span>
                   <h4 class="font-extrabold text-slate-900 text-base tracking-tight">포트폴리오 웹사이트</h4>
                   <span class="px-2.5 py-0.5 bg-blue-100 text-blue-700 rounded-full text-xs font-bold">개인 브랜딩</span>
                 </div>
@@ -992,7 +1015,7 @@
             <div class="prompt-card p-5 rounded-2xl flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white shrink-0">02</span>
+                  <span class="num-badge bg-slate-900 text-white">02</span>
                   <h4 class="font-extrabold text-slate-900 text-base tracking-tight">카페·헬스장·피부과 매장 홍보 웹사이트</h4>
                   <span class="px-2.5 py-0.5 bg-blue-100 text-blue-700 rounded-full text-xs font-bold">매장 홍보</span>
                 </div>
@@ -1007,7 +1030,7 @@
             <div class="prompt-card p-5 rounded-2xl flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white shrink-0">03</span>
+                  <span class="num-badge bg-slate-900 text-white">03</span>
                   <h4 class="font-extrabold text-slate-900 text-base tracking-tight">냉장고 재료 기반 레시피 추천 앱</h4>
                   <span class="px-2.5 py-0.5 bg-amber-100 text-amber-800 rounded-full text-xs font-bold">요리 레시피</span>
                 </div>
@@ -1022,7 +1045,7 @@
             <div class="prompt-card p-5 rounded-2xl flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white shrink-0">04</span>
+                  <span class="num-badge bg-slate-900 text-white">04</span>
                   <h4 class="font-extrabold text-slate-900 text-base tracking-tight">동창회·모임 모바일 초대장</h4>
                   <span class="px-2.5 py-0.5 bg-blue-100 text-blue-700 rounded-full text-xs font-bold">모임 초대</span>
                 </div>
@@ -1037,7 +1060,7 @@
             <div class="prompt-card p-5 rounded-2xl flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white shrink-0">05</span>
+                  <span class="num-badge bg-slate-900 text-white">05</span>
                   <h4 class="font-extrabold text-slate-900 text-base tracking-tight">외국어(영어·스페인어 등) 공부 앱</h4>
                   <span class="px-2.5 py-0.5 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold">학습 도우미</span>
                 </div>
@@ -1052,7 +1075,7 @@
             <div class="prompt-card p-5 rounded-2xl flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white shrink-0">06</span>
+                  <span class="num-badge bg-slate-900 text-white">06</span>
                   <h4 class="font-extrabold text-slate-900 text-base tracking-tight">나만의 독서 기록장 완독 게이지 앱</h4>
                   <span class="px-2.5 py-0.5 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold">독서 관리</span>
                 </div>
@@ -1067,7 +1090,7 @@
             <div class="prompt-card p-5 rounded-2xl flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white shrink-0">07</span>
+                  <span class="num-badge bg-slate-900 text-white">07</span>
                   <h4 class="font-extrabold text-slate-900 text-base tracking-tight">오늘의 기분별 책 추천기</h4>
                   <span class="px-2.5 py-0.5 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold">도서 추천</span>
                 </div>
@@ -1082,7 +1105,7 @@
             <div class="prompt-card p-5 rounded-2xl flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white shrink-0">08</span>
+                  <span class="num-badge bg-slate-900 text-white">08</span>
                   <h4 class="font-extrabold text-slate-900 text-base tracking-tight">아침 3줄 감사 일기</h4>
                   <span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold">일상 관리</span>
                 </div>
@@ -1097,7 +1120,7 @@
             <div class="prompt-card p-5 rounded-2xl flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white shrink-0">09</span>
+                  <span class="num-badge bg-slate-900 text-white">09</span>
                   <h4 class="font-extrabold text-slate-900 text-base tracking-tight">냉장고 파먹기 레시피</h4>
                   <span class="px-2.5 py-0.5 bg-amber-100 text-amber-800 rounded-full text-xs font-bold">요리 레시피</span>
                 </div>
@@ -1112,7 +1135,7 @@
             <div class="prompt-card p-5 rounded-2xl flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white shrink-0">10</span>
+                  <span class="num-badge bg-slate-900 text-white">10</span>
                   <h4 class="font-extrabold text-slate-900 text-base tracking-tight">구독 서비스 월 지출 계산기</h4>
                   <span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold">생활 계산기</span>
                 </div>
@@ -1127,7 +1150,7 @@
             <div class="prompt-card p-5 rounded-2xl flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white shrink-0">11</span>
+                  <span class="num-badge bg-slate-900 text-white">11</span>
                   <h4 class="font-extrabold text-slate-900 text-base tracking-tight">장보기 체크리스트</h4>
                   <span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold">생활 도구</span>
                 </div>
@@ -1142,7 +1165,7 @@
             <div class="prompt-card p-5 rounded-2xl flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white shrink-0">12</span>
+                  <span class="num-badge bg-slate-900 text-white">12</span>
                   <h4 class="font-extrabold text-slate-900 text-base tracking-tight">단위·환율·빠른 계산기</h4>
                   <span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold">생활 계산기</span>
                 </div>
@@ -1157,7 +1180,7 @@
             <div class="prompt-card p-5 rounded-2xl flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white shrink-0">13</span>
+                  <span class="num-badge bg-slate-900 text-white">13</span>
                   <h4 class="font-extrabold text-slate-900 text-base tracking-tight">큰 글씨 복용약 알림 체크</h4>
                   <span class="px-2.5 py-0.5 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold">건강 관리</span>
                 </div>
@@ -1172,7 +1195,7 @@
             <div class="prompt-card p-5 rounded-2xl flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white shrink-0">14</span>
+                  <span class="num-badge bg-slate-900 text-white">14</span>
                   <h4 class="font-extrabold text-slate-900 text-base tracking-tight">뽀모도로 집중 타이머 + 할 일 목록</h4>
                   <span class="px-2.5 py-0.5 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold">생산성 도구</span>
                 </div>
@@ -1187,7 +1210,7 @@
             <div class="prompt-card p-5 rounded-2xl flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white shrink-0">15</span>
+                  <span class="num-badge bg-slate-900 text-white">15</span>
                   <h4 class="font-extrabold text-slate-900 text-base tracking-tight">아이·손주 맞춤 퀴즈 앱</h4>
                   <span class="px-2.5 py-0.5 bg-amber-100 text-amber-800 rounded-full text-xs font-bold">가족 퀴즈</span>
                 </div>
@@ -1202,7 +1225,7 @@
             <div class="prompt-card p-5 rounded-2xl flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white shrink-0">16</span>
+                  <span class="num-badge bg-slate-900 text-white">16</span>
                   <h4 class="font-extrabold text-slate-900 text-base tracking-tight">물 마시기 & 스트레칭 트래커</h4>
                   <span class="px-2.5 py-0.5 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold">건강 관리</span>
                 </div>
@@ -1217,7 +1240,7 @@
             <div class="prompt-card p-5 rounded-2xl flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white shrink-0">17</span>
+                  <span class="num-badge bg-slate-900 text-white">17</span>
                   <h4 class="font-extrabold text-slate-900 text-base tracking-tight">나만의 디지털 명함</h4>
                   <span class="px-2.5 py-0.5 bg-blue-100 text-blue-700 rounded-full text-xs font-bold">개인 브랜딩</span>
                 </div>
@@ -1232,7 +1255,7 @@
             <div class="prompt-card p-5 rounded-2xl flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white shrink-0">18</span>
+                  <span class="num-badge bg-slate-900 text-white">18</span>
                   <h4 class="font-extrabold text-slate-900 text-base tracking-tight">간단 견적서·영수증 PDF 생성기</h4>
                   <span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold">업무 도구</span>
                 </div>
@@ -1247,7 +1270,7 @@
             <div class="prompt-card p-5 rounded-2xl flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white shrink-0">19</span>
+                  <span class="num-badge bg-slate-900 text-white">19</span>
                   <h4 class="font-extrabold text-slate-900 text-base tracking-tight">테트리스 게임</h4>
                   <span class="px-2.5 py-0.5 bg-amber-100 text-amber-800 rounded-full text-xs font-bold">미니 게임</span>
                 </div>
@@ -1262,7 +1285,7 @@
             <div class="prompt-card p-5 rounded-2xl flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-900 text-white shrink-0">20</span>
+                  <span class="num-badge bg-slate-900 text-white">20</span>
                   <h4 class="font-extrabold text-slate-900 text-base tracking-tight">레트로 게임</h4>
                   <span class="px-2.5 py-0.5 bg-amber-100 text-amber-800 rounded-full text-xs font-bold">미니 게임</span>
                 </div>
@@ -1281,7 +1304,7 @@
           <!-- 추가 실습 섹션 -->
           <div class="space-y-5">
             <div class="border-b border-slate-100 pb-4">
-              <h3 class="section-heading text-[19px] sm:text-[22px]">심화 실습</h3>
+              <h2 class="section-heading text-xl sm:text-[24px]">심화 실습</h2>
               <p class="text-[14.5px] sm:text-[15px] text-slate-500 mt-1.5 leading-[1.7]">기본 실습을 빠르게 마치셨거나 3D 그래픽, 웹캠 AI 인식, 게임 규칙 커스텀 등 확장 기능을 체험해 보고 싶은 분들을 위한 심화 예제입니다.</p>
             </div>
 
@@ -1292,13 +1315,13 @@
                 <div class="space-y-2">
                   <div class="flex items-start justify-between gap-2.5">
                     <div class="flex items-center gap-2 flex-wrap min-w-0">
-                      <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-gradient-to-r from-blue-600 to-indigo-600 text-white shrink-0">심화 01</span>
+                      <span class="num-badge bg-gradient-to-r from-blue-600 to-indigo-600 text-white">심화 01</span>
                       <h4 class="font-extrabold text-slate-900 text-base tracking-tight">동네 베이커리 랜딩페이지</h4>
                       <span class="px-2.5 py-0.5 bg-blue-100 text-blue-700 rounded-full text-xs font-bold">단일 HTML</span>
                     </div>
                     <button type="button" onclick="copyRawText('prompt-adv-1', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                   </div>
-                  <p class="text-[13.5px] text-slate-600 leading-[1.68] font-medium">내 컴퓨터에서 열리는 동네 베이커리 랜딩페이지 (단일 HTML 완성)<br><span class="text-slate-500 font-normal">따뜻한 베이지 톤의 베이커리 '달콤한 오후' 홍보 웹페이지를 단 하나의 파일(index.html)로 만듭니다.</span></p>
+                  <p class="text-[13.5px] text-slate-500 leading-[1.68]">따뜻한 베이지 톤의 베이커리 ‘달콤한 오후’ 홍보 웹페이지를 단일 파일(index.html)로 제작합니다.</p>
                 </div>
                 <div class="prompt-surface p-4 flex-1">
                   <div class="prompt-body text-[14.5px] leading-[1.78] text-slate-700 whitespace-pre-line select-all w-full" id="prompt-adv-1">당신은 감성적인 웹 디자이너입니다.
@@ -1316,13 +1339,13 @@
                 <div class="space-y-2">
                   <div class="flex items-start justify-between gap-2.5">
                     <div class="flex items-center gap-2 flex-wrap min-w-0">
-                      <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-gradient-to-r from-blue-600 to-indigo-600 text-white shrink-0">심화 02</span>
+                      <span class="num-badge bg-gradient-to-r from-blue-600 to-indigo-600 text-white">심화 02</span>
                       <h4 class="font-extrabold text-slate-900 text-base tracking-tight">규칙을 바꾸는 벽돌깨기 게임</h4>
                       <span class="px-2.5 py-0.5 bg-amber-100 text-amber-800 rounded-full text-xs font-bold">룰 커스텀</span>
                     </div>
                     <button type="button" onclick="copyRawText('prompt-adv-2', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                   </div>
-                  <p class="text-[13.5px] text-slate-600 leading-[1.68] font-medium">주석으로 규칙을 바꾸는 나만의 벽돌깨기 미니 게임<br><span class="text-slate-500 font-normal">초보자가 코드를 열어서 속도, 막대기 크기, 목숨 개수를 쉽게 바꿀 수 있습니다.</span></p>
+                  <p class="text-[13.5px] text-slate-500 leading-[1.68]">한글 주석을 보고 공 속도·막대기 크기·목숨 개수를 직접 바꿔 즐길 수 있는 미니 게임입니다.</p>
                 </div>
                 <div class="prompt-surface p-4 flex-1">
                   <div class="prompt-body text-[14.5px] leading-[1.78] text-slate-700 whitespace-pre-line select-all w-full" id="prompt-adv-2">브라우저에서 마우스나 키보드 좌우 방향키로 즐길 수 있는 미니 게임(벽돌깨기 게임)을 index.html 단일 파일로 만들어주세요.
@@ -1342,13 +1365,13 @@
                 <div class="space-y-2">
                   <div class="flex items-start justify-between gap-2.5">
                     <div class="flex items-center gap-2 flex-wrap min-w-0">
-                      <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-gradient-to-r from-blue-600 to-indigo-600 text-white shrink-0">심화 03</span>
+                      <span class="num-badge bg-gradient-to-r from-blue-600 to-indigo-600 text-white">심화 03</span>
                       <h4 class="font-extrabold text-slate-900 text-base tracking-tight">3D 태양계 시뮬레이션</h4>
                       <span class="px-2.5 py-0.5 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold">3D 그래픽</span>
                     </div>
                     <button type="button" onclick="copyRawText('prompt-adv-3', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                   </div>
-                  <p class="text-[13.5px] text-slate-600 leading-[1.68] font-medium">마우스로 360도 돌려보는 3D 태양계 시뮬레이션<br><span class="text-slate-500 font-normal">CDN 라이브러리(Three.js)를 사용하여 마우스 드래그로 회전하고 휠로 줌인/줌아웃하는 우주 그래픽을 만듭니다.</span></p>
+                  <p class="text-[13.5px] text-slate-500 leading-[1.68]">Three.js를 활용해 마우스 드래그로 360도 회전하고 확대·축소할 수 있는 3D 우주 화면입니다.</p>
                 </div>
                 <div class="prompt-surface p-4 flex-1">
                   <div class="prompt-body text-[14.5px] leading-[1.78] text-slate-700 whitespace-pre-line select-all w-full" id="prompt-adv-3">Three.js CDN 라이브러리를 사용해서, 브라우저 화면 가득 마우스 좌클릭 드래그로 360도 자유롭게 돌려보고(OrbitControls) 휠로 줌인/아웃할 수 있는 '3D 태양계 시뮬레이션'을 index.html 단일 파일로 만들어주세요.
@@ -1365,13 +1388,13 @@
                 <div class="space-y-2">
                   <div class="flex items-start justify-between gap-2.5">
                     <div class="flex items-center gap-2 flex-wrap min-w-0">
-                      <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-gradient-to-r from-blue-600 to-indigo-600 text-white shrink-0">심화 04</span>
+                      <span class="num-badge bg-gradient-to-r from-blue-600 to-indigo-600 text-white">심화 04</span>
                       <h4 class="font-extrabold text-slate-900 text-base tracking-tight">손가락으로 허공에 그림 그리기</h4>
                       <span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold">AI 비전</span>
                     </div>
                     <button type="button" onclick="copyRawText('prompt-adv-4', this)" class="inline-copy-btn"><i class="fa-regular fa-clone text-[10px]"></i><span>복사</span></button>
                   </div>
-                  <p class="text-[13.5px] text-slate-600 leading-[1.68] font-medium">웹캠 손가락 인식 허공 핑거 페인팅 화폭<br><span class="text-slate-500 font-normal">구글 MediaPipe 손인식 기술로 웹캠 앞에서 검지손가락을 움직여 허공에 그림을 그리고 이미지로 다운로드합니다.</span></p>
+                  <p class="text-[13.5px] text-slate-500 leading-[1.68]">구글 MediaPipe 손 인식으로 웹캠 앞에서 검지를 움직여 허공에 그림을 그리고 저장합니다.</p>
                 </div>
                 <div class="prompt-surface p-4 flex-1">
                   <div class="prompt-body text-[14.5px] leading-[1.78] text-slate-700 whitespace-pre-line select-all w-full" id="prompt-adv-4">웹캠을 통해 사용자의 손동작을 인식해서 허공에 그림을 그릴 수 있는 인터랙티브 웹앱을 index.html로 만들어주세요.
@@ -1604,19 +1627,19 @@
             </figcaption>
           </figure>
 
-          <!-- 배포 핵심 체크포인트 3가지 (중첩 단계 숫자 제거) -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-            <div class="step-card bg-slate-50/55 p-5 space-y-1.5">
-              <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-slate-700 shrink-0"></span>파일 이름 확인</h3>
-              <p class="text-[14px] text-slate-600 leading-[1.7]">메인 파일 이름은 반드시 소문자 <code class="font-mono font-bold text-blue-700">index.html</code>로 저장해 주세요.</p>
+          <!-- 배포 핵심 체크포인트 3가지 -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="step-card bg-slate-50/55 p-5 space-y-2">
+              <h3 class="sub-heading sub-heading-slate">파일 이름 확인</h3>
+              <p class="text-[14.5px] text-slate-600 leading-[1.7]">메인 파일 이름은 반드시 소문자 <code class="font-mono font-bold text-blue-700">index.html</code>로 저장해 주세요.</p>
             </div>
-            <div class="step-card bg-slate-50/55 p-5 space-y-1.5">
-              <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>폴더째 드래그 업로드</h3>
-              <p class="text-[14px] text-slate-600 leading-[1.7]">사진·이미지가 함께 있다면 <code class="font-mono font-bold text-slate-800">index.html</code>과 사진이 든 <strong>폴더 전체</strong>를 끌어다 놓습니다.</p>
+            <div class="step-card bg-slate-50/55 p-5 space-y-2">
+              <h3 class="sub-heading">폴더째 드래그 업로드</h3>
+              <p class="text-[14.5px] text-slate-600 leading-[1.7]">사진·이미지가 함께 있다면 <code class="font-mono font-bold text-slate-800">index.html</code>과 사진이 든 <strong>폴더 전체</strong>를 끌어다 놓습니다.</p>
             </div>
-            <div class="step-card bg-slate-50/55 p-5 space-y-1.5">
-              <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-indigo-600 shrink-0"></span>갤러리 업로드 공유</h3>
-              <p class="text-[14px] text-slate-600 leading-[1.7]">생성된 URL을 복사해 <strong>갤러리</strong>에 올리거나, 배포 없이 HTML 파일을 직접 첨부해 공유할 수 있습니다.</p>
+            <div class="step-card bg-slate-50/55 p-5 space-y-2">
+              <h3 class="sub-heading sub-heading-indigo">갤러리 업로드 공유</h3>
+              <p class="text-[14.5px] text-slate-600 leading-[1.7]">생성된 URL을 복사해 <strong>갤러리</strong>에 올리거나, 배포 없이 HTML 파일을 직접 첨부해 공유할 수 있습니다.</p>
             </div>
           </div>
 
@@ -1738,21 +1761,21 @@
 
           <!-- 공개 전 확인 체크리스트 (통과 기준 & 자료 권리) -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-            <div class="rounded-2xl border border-blue-200/75 bg-blue-50/35 p-5 space-y-2.5">
-              <h3 class="font-extrabold text-slate-900 text-base tracking-tight">완성 확인 · 통과 기준</h3>
-              <ul class="text-[14px] text-slate-600 space-y-2 leading-[1.7]">
-                <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2.5 shrink-0"></span><span>코드 생성 안내만 믿지 말고, 실제 브라우저에서 버튼과 입력을 직접 눌러 확인합니다.</span></li>
-                <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2.5 shrink-0"></span><span>PC 화면뿐 아니라 스마트폰에서도 글자 크기와 여백이 편안한지 함께 점검합니다.</span></li>
-                <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2.5 shrink-0"></span><span>배포 후 QR 코드를 직접 스캔해 다른 기기에서도 정상적으로 열리는지 확인합니다.</span></li>
+            <div class="rounded-2xl border border-blue-200/75 bg-blue-50/35 p-5 sm:p-6 space-y-3">
+              <h3 class="sub-heading">완성 확인 · 통과 기준</h3>
+              <ul class="bullet-list">
+                <li><span>코드 생성 안내만 믿지 말고, 실제 브라우저에서 버튼과 입력을 직접 눌러 확인합니다.</span></li>
+                <li><span>PC 화면뿐 아니라 스마트폰에서도 글자 크기와 여백이 편안한지 함께 점검합니다.</span></li>
+                <li><span>배포 후 QR 코드를 직접 스캔해 다른 기기에서도 정상적으로 열리는지 확인합니다.</span></li>
               </ul>
             </div>
 
-            <div class="rounded-2xl border border-amber-200/75 bg-amber-50/35 p-5 space-y-2.5">
-              <h3 class="font-extrabold text-slate-900 text-base tracking-tight">공개 전 주의사항 · 개인정보와 저작권</h3>
-              <ul class="text-[14px] text-slate-600 space-y-2 leading-[1.7]">
-                <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2.5 shrink-0"></span><span>배포 주소는 누구나 접속할 수 있으므로 실제 집 주소·주민번호·계좌번호 등 민감한 정보는 제외합니다.</span></li>
-                <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2.5 shrink-0"></span><span>타인의 사진·그림·음성을 사용할 때는 반드시 본인이 직접 제작했거나 사용 권리가 허용된 자료만 활용합니다.</span></li>
-                <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2.5 shrink-0"></span><span>공개된 도구·템플릿이라도 용도와 조건을 확인한 뒤 사용하는 습관이 중요합니다.</span></li>
+            <div class="rounded-2xl border border-amber-200/75 bg-amber-50/35 p-5 sm:p-6 space-y-3">
+              <h3 class="sub-heading sub-heading-amber">공개 전 주의사항 · 개인정보와 저작권</h3>
+              <ul class="bullet-list bullet-list-amber">
+                <li><span>배포 주소는 누구나 접속할 수 있으므로 실제 집 주소·주민번호·계좌번호 등 민감한 정보는 제외합니다.</span></li>
+                <li><span>타인의 사진·그림·음성을 사용할 때는 반드시 본인이 직접 제작했거나 사용 권리가 허용된 자료만 활용합니다.</span></li>
+                <li><span>공개된 도구·템플릿이라도 용도와 조건을 확인한 뒤 사용하는 습관이 중요합니다.</span></li>
               </ul>
             </div>
           </div>
@@ -1762,7 +1785,7 @@
         <div class="section-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-5 sm:space-y-6">
           <div class="border-b border-slate-100 pb-4">
             <h2 class="section-heading text-xl sm:text-[24px]">한 걸음 더 · 실전 개발 플랫폼</h2>
-            <p class="text-[14.5px] sm:text-[15px] text-slate-500 mt-1.5 leading-relaxed">수업 이후 본격적으로 데이터를 저장하거나 영구 주소를 관리하고 싶을 때 유용한 도구들입니다.</p>
+            <p class="text-[14.5px] sm:text-[15px] text-slate-500 mt-1.5 leading-[1.7]">수업 이후 본격적으로 데이터를 저장하거나 영구 주소를 관리하고 싶을 때 유용한 도구들입니다.</p>
           </div>
 
           <div class="tool-dock p-4 sm:p-5 space-y-3.5">
@@ -1858,8 +1881,8 @@
           </div>
 
           <!-- 웹·앱 이후 AI 창작 확장 로드맵 -->
-          <div class="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-blue-50/40 p-5 space-y-3">
-            <h3 class="font-extrabold text-slate-900 text-base tracking-tight">웹·앱 완성 이후, AI로 더 넓혀볼 수 있는 영역</h3>
+          <div class="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-blue-50/40 p-5 sm:p-6 space-y-3.5">
+            <h3 class="sub-heading">웹·앱 완성 이후, AI로 더 넓혀볼 수 있는 영역</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[14px] text-slate-600">
               <div class="bg-white rounded-xl p-4 border border-slate-200/80 space-y-1">
                 <span class="inline-block text-xs font-extrabold text-blue-700">AI 멀티미디어 생성</span>
@@ -1894,11 +1917,11 @@
       <!-- 수강생 작품 카드 리스트 -->
       <div class="space-y-5 sm:space-y-6">
         <!-- 갤러리 헤더 & 카테고리 필터 바 & 작품 등록 버튼 -->
-        <div class="section-card p-5 sm:p-7 rounded-2xl sm:rounded-3xl space-y-4">
+        <div class="section-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 class="section-heading text-xl sm:text-[24px]">작품 갤러리</h3>
-              <p class="text-[14.5px] sm:text-[15px] text-slate-500 mt-1.5 leading-relaxed">카테고리별로 작품을 둘러보고, 카드를 눌러 PC·모바일 화면으로 바로 미리보기할 수 있습니다.</p>
+              <h2 class="section-heading text-xl sm:text-[24px]">작품 갤러리</h2>
+              <p class="text-[14.5px] sm:text-[15px] text-slate-500 mt-1.5 leading-[1.7]">카테고리별로 작품을 둘러보고, 카드를 눌러 PC·모바일 화면으로 바로 미리보기할 수 있습니다.</p>
             </div>
 
             <!-- 작품 업로드 버튼 -->
