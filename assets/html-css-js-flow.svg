@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1311 362" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">HTML, CSS, JavaScript가 웹 화면을 만드는 과정</title>
+  <desc id="desc">화면 구조를 만든 뒤 디자인을 적용하고 버튼 동작을 연결해 웹페이지를 완성합니다.</desc>
+  <rect width="1311" height="362" rx="18" fill="#F8FAFF"/>
+  <path d="M328 181h38m-11-11 11 11-11 11M648 181h38m-11-11 11 11-11 11M968 181h38m-11-11 11 11-11 11" stroke="#9AAAC0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- HTML: put the parts of the page in place -->
+  <g>
+    <rect x="40" y="42" width="264" height="278" rx="14" fill="#FFF" stroke="#DCE4EF" stroke-width="1.5"/>
+    <rect x="40.75" y="42.75" width="262.5" height="42" rx="13.25" fill="#F1F5FA"/>
+    <path d="M41 84h262" stroke="#DCE4EF" stroke-width="1.5"/>
+    <circle cx="60" cy="63" r="4" fill="#AAB7C8"/><circle cx="74" cy="63" r="4" fill="#AAB7C8"/><circle cx="88" cy="63" r="4" fill="#AAB7C8"/>
+    <rect x="62" y="105" width="220" height="45" rx="7" fill="#FFF" stroke="#CBD5E1" stroke-width="2"/>
+    <path d="M77 127h106" stroke="#34445B" stroke-width="7" stroke-linecap="round"/>
+    <rect x="62" y="162" width="137" height="67" rx="7" fill="#FFF" stroke="#D5DDE8" stroke-width="2"/>
+    <rect x="209" y="162" width="73" height="67" rx="7" fill="#FFF" stroke="#D5DDE8" stroke-width="2"/>
+    <path d="M75 181h74m-74 13h58m-58 20h72m0-33h25m-25 13h25" stroke="#9AA8BA" stroke-width="5" stroke-linecap="round"/>
+    <rect x="62" y="241" width="220" height="47" rx="7" fill="#FFF" stroke="#D5DDE8" stroke-width="2"/>
+    <path d="M76 259h110m-110 14h76" stroke="#9AA8BA" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- CSS: same parts with visual styling -->
+  <g>
+    <rect x="363" y="42" width="264" height="278" rx="14" fill="#FFF" stroke="#DCE4EF" stroke-width="1.5"/>
+    <rect x="363.75" y="42.75" width="262.5" height="42" rx="13.25" fill="#EEF4FF"/>
+    <path d="M364 84h262" stroke="#DCE4EF" stroke-width="1.5"/>
+    <circle cx="383" cy="63" r="4" fill="#8AA9E3"/><circle cx="397" cy="63" r="4" fill="#8AA9E3"/><circle cx="411" cy="63" r="4" fill="#8AA9E3"/>
+    <rect x="385" y="105" width="220" height="45" rx="8" fill="#EAF1FF" stroke="#B8C9E8" stroke-width="1.5"/>
+    <path d="M400 127h106" stroke="#254A83" stroke-width="8" stroke-linecap="round"/>
+    <rect x="385" y="162" width="137" height="67" rx="9" fill="#EEF3FF" stroke="#C4D3EE" stroke-width="1.5"/>
+    <rect x="532" y="162" width="73" height="67" rx="9" fill="#EAF5F1" stroke="#BEDDD2" stroke-width="1.5"/>
+    <path d="M398 181h74m-74 13h58m-58 20h72m0-33h25m-25 13h25" stroke="#7189B4" stroke-width="5" stroke-linecap="round"/>
+    <rect x="385" y="241" width="220" height="47" rx="9" fill="#F1EEFF" stroke="#D3CCED" stroke-width="1.5"/>
+    <path d="M399 259h110m-110 14h76" stroke="#7889AE" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- JavaScript: a button responds and updates the page -->
+  <g>
+    <rect x="683" y="42" width="264" height="278" rx="14" fill="#FFF" stroke="#DCE4EF" stroke-width="1.5"/>
+    <rect x="683.75" y="42.75" width="262.5" height="42" rx="13.25" fill="#F1F3FA"/>
+    <path d="M684 84h262" stroke="#DCE4EF" stroke-width="1.5"/>
+    <circle cx="703" cy="63" r="4" fill="#A3AEC5"/><circle cx="717" cy="63" r="4" fill="#A3AEC5"/><circle cx="731" cy="63" r="4" fill="#A3AEC5"/>
+    <rect x="705" y="105" width="220" height="45" rx="8" fill="#EEF4FF" stroke="#C7D5EB" stroke-width="1.5"/>
+    <path d="M720 127h106" stroke="#4B6287" stroke-width="8" stroke-linecap="round"/>
+    <rect x="705" y="162" width="137" height="67" rx="9" fill="#EEF3FF" stroke="#C4D3EE" stroke-width="1.5"/>
+    <rect x="852" y="162" width="73" height="67" rx="9" fill="#EAF5F1" stroke="#BEDDD2" stroke-width="1.5"/>
+    <path d="M718 181h74m-74 13h58m-58 20h72m0-33h25m-25 13h25" stroke="#7189B4" stroke-width="5" stroke-linecap="round"/>
+    <rect x="705" y="241" width="135" height="47" rx="9" fill="#F1EEFF" stroke="#D3CCED" stroke-width="1.5"/>
+    <path d="M719 259h74m-74 14h48" stroke="#7889AE" stroke-width="5" stroke-linecap="round"/>
+    <rect x="850" y="245" width="75" height="38" rx="9" fill="#315FC5"/>
+    <path d="M870 264h35" stroke="#FFF" stroke-width="5" stroke-linecap="round"/>
+    <path d="m887 250 10 14-8-1-5 8-3-2 5-8-7-3 8-8Z" fill="#253650" stroke="#FFF" stroke-width="1.5" stroke-linejoin="round"/>
+  </g>
+  <!-- Result: the styled, interactive page -->
+  <g>
+    <rect x="1003" y="42" width="268" height="278" rx="14" fill="#FFF" stroke="#DCE4EF" stroke-width="1.5"/>
+    <rect x="1003.75" y="42.75" width="266.5" height="42" rx="13.25" fill="#F1F5FA"/>
+    <path d="M1004 84h266" stroke="#DCE4EF" stroke-width="1.5"/>
+    <circle cx="1024" cy="63" r="4" fill="#AAB7C8"/><circle cx="1038" cy="63" r="4" fill="#AAB7C8"/><circle cx="1052" cy="63" r="4" fill="#AAB7C8"/>
+    <rect x="1025" y="105" width="224" height="67" rx="9" fill="#EAF1FF"/>
+    <path d="M1042 126h112m-112 15h77" stroke="#315FC5" stroke-width="7" stroke-linecap="round"/>
+    <rect x="1025" y="184" width="104" height="56" rx="8" fill="#EEF3FF" stroke="#D1DDF0"/>
+    <rect x="1141" y="184" width="108" height="56" rx="8" fill="#EAF5F1" stroke="#BEDDD2"/>
+    <path d="M1040 204h60m-60 13h45m70-13h63m-63 13h48" stroke="#8296B7" stroke-width="5" stroke-linecap="round"/>
+    <rect x="1025" y="251" width="224" height="38" rx="9" fill="#315FC5"/>
+    <path d="M1112 270h50" stroke="#FFF" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>
