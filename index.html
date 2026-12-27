@@ -389,7 +389,8 @@
     .nav-tab { border-radius: 8px; min-height: 42px; color: #485970; }
     .nav-tab[aria-current="page"] { background: #eaf1ff; color: #214eaa; }
     .nav-tab[aria-current="page"]::after { left: 20%; right: 20%; bottom: 2px; height: 2px; background: #285ac4; }
-    main { padding-top: 30px !important; padding-bottom: 48px !important; }
+    main { padding-top: 14px !important; padding-bottom: 48px !important; }
+    main > section, #section-materials > div { margin-top: 0 !important; }
     main, .site-header-inner {
       width: 100%; max-width: 1800px !important; margin-inline: auto;
       padding-inline: clamp(16px, 2.5vw, 44px) !important;
@@ -463,7 +464,7 @@
       .overview-hero-copy h2 { font-size: clamp(30px,8vw,40px); }
       .overview-hero-copy p { font-size: 15px; }
       .overview-info-card { padding: 17px; gap: 11px; }
-      main { padding-top: 18px !important; }
+      main { padding-top: 10px !important; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
