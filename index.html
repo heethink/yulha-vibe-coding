@@ -882,6 +882,13 @@
           <div class="border-b border-slate-100 pb-4">
             <h2 class="section-heading text-xl sm:text-[24px]">프롬프트(Prompt)란?</h2>
           </div>
+          <div class="rounded-2xl border border-blue-200/80 bg-blue-50/55 p-4 sm:p-5 flex gap-3.5 items-start">
+            <span class="w-10 h-10 shrink-0 rounded-xl bg-white border border-blue-100 text-blue-600 flex items-center justify-center text-lg" aria-hidden="true"><i class="fa-regular fa-comments"></i></span>
+            <div class="space-y-1">
+              <p class="font-extrabold text-blue-950 text-[15px] sm:text-base">AI에게 보내는 부탁 문장이에요</p>
+              <p class="text-[14px] sm:text-[14.5px] leading-[1.7] text-slate-600">원하는 결과를 구체적으로 설명하면 AI가 그에 맞는 웹사이트나 앱을 만들어 줍니다.</p>
+            </div>
+          </div>
 
           <!-- 요소 설명과 완성 프롬프트 -->
           <div class="rounded-2xl border border-blue-200/85 bg-white shadow-xs overflow-hidden">
@@ -1398,8 +1405,8 @@
         <!-- 1단계: AI 도구로 코드 만들기 & 저장하기 -->
         <div class="section-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-6">
           <div class="border-b border-slate-100 pb-4">
-            <h2 class="section-heading text-xl sm:text-[24px]">1단계: AI 도구로 웹·앱 제작 및 저장하기</h2>
-            <p class="text-[14.5px] sm:text-[15px] text-slate-500 mt-1.5 leading-[1.7]">앞 단계에서 복사한 프롬프트를 AI 채팅창에 붙여넣어 코드를 생성하고, 완성된 화면을 내 컴퓨터에 저장합니다.</p>
+            <h2 class="section-heading text-xl sm:text-[24px]">웹 만들기 1단계</h2>
+            <p class="text-[14.5px] sm:text-[15px] text-slate-500 mt-1.5 leading-[1.7]">AI에게 프롬프트를 보내 웹사이트를 만들고, 화면을 확인하며 수정한 뒤 파일로 저장합니다.</p>
           </div>
 
           <!-- 제작 4단계 인포그래픽 플로우 (중앙 화살표 연결 · 직선 상단 컬러바) -->
@@ -1408,8 +1415,8 @@
               <div class="h-1.5 w-full bg-slate-800"></div>
               <div class="p-5 flex-1 flex flex-col gap-2.5">
                 <span class="flow-step-badge w-8 h-8 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 text-xs font-extrabold inline-flex items-center justify-center transition-colors">01</span>
-                <h3 class="font-extrabold text-slate-900 text-base">AI 사이트 접속</h3>
-                <p class="text-[14.5px] text-slate-600 leading-[1.7]">아래 <strong>ChatGPT</strong> 또는 <strong>제미나이(Gemini)</strong>에 로그인해 새 대화를 엽니다.</p>
+                <h3 class="font-extrabold text-slate-900 text-base">AI 도구 접속</h3>
+                <p class="text-[14.5px] text-slate-600 leading-[1.7]"><a href="https://openai.com/ko-KR/" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-700 underline underline-offset-2">ChatGPT</a> 또는 <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-700 underline underline-offset-2">제미나이 (Gemini)</a>에 로그인해 새 대화창을 엽니다.</p>
               </div>
             </div>
 
@@ -1424,8 +1431,8 @@
               <div class="h-1.5 w-full bg-sky-500"></div>
               <div class="p-5 flex-1 flex flex-col gap-2.5">
                 <span class="flow-step-badge w-8 h-8 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 text-xs font-extrabold inline-flex items-center justify-center transition-colors">02</span>
-                <h3 class="font-extrabold text-slate-900 text-base">복사한 내용 붙여넣기</h3>
-                <p class="text-[14.5px] text-slate-600 leading-[1.7]">채팅 입력창에 <code class="font-mono font-bold text-slate-800">Ctrl+V</code>로 붙여넣고 전송하면 HTML 코드가 자동 생성됩니다.</p>
+                <h3 class="font-extrabold text-slate-900 text-base">프롬프트 입력하기</h3>
+                <p class="text-[14.5px] text-slate-600 leading-[1.7]">앞 단계의 <button type="button" onclick="switchNav('session2')" class="font-bold text-blue-700 underline underline-offset-2">프롬프트 탭</button>에서 복사한 문장을 붙여넣거나 원하는 내용을 직접 입력해 전송합니다. <code class="font-mono font-bold text-slate-800">Ctrl+V</code> / <code class="font-mono font-bold text-slate-800">Cmd+V</code> 또는 직접 입력할 수 있습니다.</p>
               </div>
             </div>
 
@@ -1440,8 +1447,8 @@
               <div class="h-1.5 w-full bg-indigo-500"></div>
               <div class="p-5 flex-1 flex flex-col gap-2.5">
                 <span class="flow-step-badge w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-extrabold inline-flex items-center justify-center transition-colors">03</span>
-                <h3 class="font-extrabold text-slate-900 text-base">미리보기 · 대화 수정</h3>
-                <p class="text-[14.5px] text-slate-600 leading-[1.7]">미리보기 화면을 보며 “글자를 키워줘”, “색감을 바꿔줘”처럼 대화로 다듬습니다.</p>
+                <h3 class="font-extrabold text-slate-900 text-base">화면 확인 및 수정 요청</h3>
+                <p class="text-[14.5px] text-slate-600 leading-[1.7]">미리보기를 보며 “글자를 키워줘”, “모바일에서도 편하게 바꿔줘”처럼 수정 프롬프트를 이어서 입력합니다.</p>
               </div>
             </div>
 
@@ -1455,12 +1462,9 @@
             <div class="flow-step-card flex-1 flex flex-col cursor-default border-blue-200/90 bg-blue-50/25">
               <div class="h-1.5 w-full bg-blue-600"></div>
               <div class="p-5 flex-1 flex flex-col gap-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="flow-step-badge w-8 h-8 rounded-xl bg-blue-600 text-white text-xs font-extrabold inline-flex items-center justify-center transition-colors">04</span>
-                  <span class="px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-bold">저장 완료</span>
-                </div>
-                <h3 class="font-extrabold text-slate-900 text-base">index.html 파일 저장</h3>
-                <p class="text-[14.5px] text-slate-600 leading-[1.7]">완성 코드를 메모장(또는 다운로드)으로 받아 반드시 <code class="font-mono font-bold text-blue-700">index.html</code> 이름으로 저장합니다.</p>
+                <span class="flow-step-badge w-8 h-8 rounded-xl bg-blue-600 text-white text-xs font-extrabold inline-flex items-center justify-center transition-colors">04</span>
+                <h3 class="font-extrabold text-slate-900 text-base"><code class="font-mono">index.html</code>로 저장</h3>
+                <p class="text-[14.5px] text-slate-600 leading-[1.7]">완성된 코드나 결과물을 <code class="font-mono font-bold text-blue-700">index.html</code> 파일 이름으로 저장해 다음 단계(배포)로 넘깁니다.</p>
               </div>
             </div>
           </div>
