@@ -35,7 +35,7 @@
       color: #1e293b;
       letter-spacing: -0.01em;
       line-height: 1.72;
-      word-break: normal;
+      word-break: keep-all;
       overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
     }
@@ -377,6 +377,10 @@
       }
     }
     /* Shared visual system */
+    p, li, figcaption, .prompt-body, .prompt-surface {
+      word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty;
+    }
+    h1, h2, h3, h4 { word-break: keep-all; overflow-wrap: break-word; }
     :root { --ink: #17243a; --muted: #52637a; --accent: #285ac4; --line: #dce4ef; --paper: #f4f6fa; }
     body { background: var(--paper); color: var(--ink); letter-spacing: -.018em; }
     header { background: rgba(255,255,255,.96) !important; border-color: var(--line) !important; }
