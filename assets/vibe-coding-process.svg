@@ -1,62 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" fill="none" role="img" aria-labelledby="title desc">
-  <title id="title">바이브 코딩 제작 과정</title>
-  <desc id="desc">요청 문장이 AI의 코드 생성을 거쳐 브라우저와 스마트폰 화면으로 이어지는 과정</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">말로 설명하고 AI와 수정해 웹페이지 완성하기</title>
+  <desc id="desc">원하는 웹페이지를 한국어로 설명하고, AI가 만든 초안을 대화로 고친 뒤 PC와 스마트폰에서 확인합니다.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#F7FAFF"/><stop offset="1" stop-color="#E9F1FF"/></linearGradient>
-    <linearGradient id="core" x2="1" y2="1"><stop stop-color="#487EFF"/><stop offset=".52" stop-color="#5055DC"/><stop offset="1" stop-color="#30349A"/></linearGradient>
-    <linearGradient id="screen" x2="1" y2="1"><stop stop-color="#E3EDFF"/><stop offset="1" stop-color="#B9D4FF"/></linearGradient>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#A9C2EB" opacity=".45"/></pattern>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feOffset dy="9"/><feComponentTransfer><feFuncA type="linear" slope=".15"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="background" x2="1" y2="1"><stop stop-color="#F9FBFF"/><stop offset="1" stop-color="#EEF4FF"/></linearGradient>
+    <linearGradient id="heroBlue" x2="1" y2="1"><stop stop-color="#4C7FE9"/><stop offset="1" stop-color="#315FC5"/></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#A9C2EB" opacity=".42"/></pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="145%" height="155%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#314B76" flood-opacity=".12"/></filter>
   </defs>
-  <rect width="1200" height="520" rx="28" fill="url(#bg)"/>
-  <rect width="1200" height="520" rx="28" fill="url(#dots)"/>
-  <circle cx="600" cy="252" r="170" fill="#DDE8FF" opacity=".6"/>
-  <circle cx="600" cy="252" r="147" stroke="#B9CEF7" stroke-width="2" stroke-dasharray="5 9"/>
-  <g stroke="#7195D1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M343 256h70m-12-11 12 11-12 11"/><path d="M771 256h65m-12-11 12 11-12 11"/>
-  </g>
-  <!-- A request expressed in everyday language -->
+  <rect width="1200" height="460" rx="26" fill="url(#background)"/>
+  <rect width="1200" height="460" rx="26" fill="url(#dots)"/>
+
+  <!-- Step 1: explain the idea in plain language -->
   <g filter="url(#shadow)">
-    <rect x="73" y="148" width="252" height="208" rx="23" fill="white" stroke="#A9C3EB" stroke-width="2"/>
-    <rect x="73" y="148" width="252" height="42" rx="23" fill="#DDEBFF"/>
-    <path d="M73 170v20h252v-20" fill="#DDEBFF"/>
-    <circle cx="94" cy="169" r="4" fill="#4778E8"/><circle cx="108" cy="169" r="4" fill="#8EABF5"/><circle cx="122" cy="169" r="4" fill="#B3C9F9"/>
-    <path d="M112 213h169a13 13 0 0 1 13 13v55a13 13 0 0 1-13 13H155l-21 16v-16h-22a13 13 0 0 1-13-13v-55a13 13 0 0 1 13-13Z" fill="#EEF5FF" stroke="#668FE0" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="M119 234h107m-107 15h149m-149 15h86" stroke="#5479C1" stroke-width="7" stroke-linecap="round"/>
-    <rect x="100" y="321" width="75" height="9" rx="4.5" fill="#7DA3EF"/>
-    <circle cx="292" cy="325" r="10" fill="#DAE8FF"/><path d="m288 325 4 4 5-8" stroke="#386ACB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="48" y="118" width="306" height="286" rx="22" fill="#FFF" stroke="#D7E3F5" stroke-width="2"/>
+    <path d="M70 118h262a22 22 0 0 1 22 22v35H48v-35a22 22 0 0 1 22-22Z" fill="#E7F0FF"/>
+    <circle cx="72" cy="146" r="4" fill="#4B78D5"/><circle cx="87" cy="146" r="4" fill="#8EABF5"/><circle cx="102" cy="146" r="4" fill="#B3C9F9"/>
+    <text x="126" y="151" fill="#334155" font-family="system-ui, sans-serif" font-size="15" font-weight="700">만들고 싶은 것 설명</text>
+    <rect x="76" y="195" width="250" height="115" rx="16" fill="#F3F7FF" stroke="#D8E4F8"/>
+    <circle cx="101" cy="221" r="12" fill="#DCE9FF"/><path d="M96 221h10m-5-5v10" stroke="#315FC5" stroke-width="2" stroke-linecap="round"/>
+    <text x="123" y="226" fill="#315FC5" font-family="system-ui, sans-serif" font-size="14" font-weight="700">내 요청</text>
+    <text x="96" y="260" fill="#24334B" font-family="system-ui, sans-serif" font-size="16" font-weight="650">소개 웹페이지를 만들어줘.</text>
+    <text x="96" y="284" fill="#52637A" font-family="system-ui, sans-serif" font-size="14">큰 글씨로, 휴대폰에서도 보기 편하게</text>
+    <rect x="76" y="333" width="124" height="36" rx="10" fill="url(#heroBlue)"/>
+    <text x="138" y="356" text-anchor="middle" fill="#FFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">AI에게 요청</text>
   </g>
-  <!-- AI transforms the request into code -->
-  <g stroke="#7898D6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M520 180v-25m26 20v-32m27 27v-32m27 30v-34m27 36v-32m27 37v-32m26 37v-25"/>
-    <path d="M520 325v24m26-19v32m27-27v32m27-30v34m27-36v32m27-37v32m26-37v25"/>
-    <path d="M506 211h-24m20 27h-31m29 27h-32m34 27h-24m216-81h24m-20 27h31m-29 27h32m-34 27h24"/>
+
+  <path d="M370 260h58m-14-14 14 14-14 14" stroke="#7994BE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 2: review and refine with AI -->
+  <g filter="url(#shadow)">
+    <rect x="447" y="118" width="306" height="286" rx="22" fill="#FFF" stroke="#D7E3F5" stroke-width="2"/>
+    <path d="M469 118h262a22 22 0 0 1 22 22v35H447v-35a22 22 0 0 1 22-22Z" fill="#EEF2FF"/>
+    <circle cx="471" cy="146" r="4" fill="#4B78D5"/><circle cx="486" cy="146" r="4" fill="#8EABF5"/><circle cx="501" cy="146" r="4" fill="#B3C9F9"/>
+    <text x="525" y="151" fill="#334155" font-family="system-ui, sans-serif" font-size="15" font-weight="700">AI와 대화하며 다듬기</text>
+    <rect x="472" y="193" width="253" height="55" rx="13" fill="#F0F5FF" stroke="#D7E3F5"/>
+    <text x="491" y="217" fill="#52637A" font-family="system-ui, sans-serif" font-size="13">AI가 웹페이지 초안을 만들었어요.</text>
+    <text x="491" y="237" fill="#52637A" font-family="system-ui, sans-serif" font-size="13">미리 보고 수정할 내용을 말해 주세요.</text>
+    <rect x="472" y="261" width="253" height="54" rx="13" fill="#EAF1FF" stroke="#BFD1F2"/>
+    <text x="491" y="294" fill="#244EAA" font-family="system-ui, sans-serif" font-size="15" font-weight="700">글자를 조금 더 크게 바꿔줘</text>
+    <rect x="472" y="329" width="160" height="43" rx="10" fill="#315FC5"/>
+    <text x="552" y="356" text-anchor="middle" fill="#FFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">수정 요청 보내기</text>
+    <circle cx="689" cy="350" r="20" fill="#EAF7F1"/><path d="m680 350 6 6 12-14" stroke="#16835E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <path d="M769 260h58m-14-14 14 14-14 14" stroke="#7994BE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 3: inspect the finished responsive website -->
+  <g filter="url(#shadow)">
+    <rect x="846" y="118" width="306" height="240" rx="18" fill="#FFF" stroke="#7898CE" stroke-width="2.5"/>
+    <path d="M846 136a18 18 0 0 1 18-18h270a18 18 0 0 1 18 18v31H846v-31Z" fill="#DCEAFF"/>
+    <path d="M847 167h304" stroke="#A8C1E9" stroke-width="2"/>
+    <circle cx="868" cy="143" r="4" fill="#4778E8"/><circle cx="882" cy="143" r="4" fill="#8EABF5"/><circle cx="896" cy="143" r="4" fill="#B3C9F9"/>
+    <rect x="869" y="187" width="260" height="61" rx="10" fill="#EAF1FF"/>
+    <path d="M888 207h118m-118 17h79" stroke="#315FC5" stroke-width="6" stroke-linecap="round"/>
+    <rect x="869" y="262" width="118" height="67" rx="9" fill="#EEF3FF" stroke="#C4D3EE"/>
+    <rect x="999" y="262" width="130" height="67" rx="9" fill="#EAF5F1" stroke="#BEDDD2"/>
+    <path d="M885 282h72m-72 15h53m77-15h85m-85 15h63" stroke="#8296B7" stroke-width="5" stroke-linecap="round"/>
   </g>
   <g filter="url(#shadow)">
-    <rect x="503" y="175" width="194" height="160" rx="29" fill="url(#core)" stroke="#343DAD" stroke-width="3"/>
-    <rect x="516" y="188" width="168" height="134" rx="21" stroke="#A7B7FF" stroke-opacity=".7" stroke-width="2"/>
-    <path d="m566 226-22 29 22 29m68-58 22 29-22 29m-24-70-21 82" stroke="#FFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="m663 195 3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z" fill="#A9FFF0"/>
+    <rect x="1067" y="278" width="76" height="151" rx="17" fill="#263B62" stroke="#18294A" stroke-width="2"/>
+    <rect x="1074" y="286" width="62" height="134" rx="11" fill="#F8FBFF"/>
+    <rect x="1089" y="290" width="32" height="5" rx="2.5" fill="#263B62"/>
+    <rect x="1081" y="306" width="48" height="38" rx="6" fill="#B9D4FF"/>
+    <rect x="1081" y="352" width="48" height="23" rx="5" fill="#E1EBFF"/>
+    <rect x="1081" y="382" width="48" height="22" rx="5" fill="#D8F2E9"/>
+    <path d="M1094 412h22" stroke="#A1B4D1" stroke-width="3" stroke-linecap="round"/>
   </g>
-  <!-- Responsive result -->
-  <g filter="url(#shadow)">
-    <rect x="844" y="136" width="266" height="216" rx="19" fill="white" stroke="#7898CE" stroke-width="2.5"/>
-    <path d="M844 155a19 19 0 0 1 19-19h228a19 19 0 0 1 19 19v24H844v-24Z" fill="#DCEAFF"/>
-    <path d="M844 179h266" stroke="#A8C1E9" stroke-width="2"/>
-    <circle cx="865" cy="158" r="4" fill="#4778E8"/><circle cx="879" cy="158" r="4" fill="#8EABF5"/><circle cx="893" cy="158" r="4" fill="#B3C9F9"/>
-    <rect x="864" y="194" width="226" height="67" rx="10" fill="url(#screen)"/>
-    <path d="M878 213h76m-76 15h49" stroke="#527BD0" stroke-width="7" stroke-linecap="round"/>
-    <rect x="864" y="275" width="66" height="58" rx="8" fill="#E8F1FF" stroke="#C5D7F4"/>
-    <rect x="940" y="275" width="66" height="58" rx="8" fill="#E5F5F1" stroke="#B5E1D5"/>
-    <rect x="1016" y="275" width="74" height="58" rx="8" fill="#EFEDFF" stroke="#D2C9FA"/>
-  </g>
-  <g filter="url(#shadow)">
-    <rect x="1065" y="231" width="76" height="149" rx="17" fill="#263B62" stroke="#18294A" stroke-width="2"/>
-    <rect x="1072" y="239" width="62" height="132" rx="11" fill="#F8FBFF"/>
-    <rect x="1087" y="242" width="32" height="5" rx="2.5" fill="#263B62"/>
-    <rect x="1079" y="255" width="48" height="36" rx="6" fill="#B9D4FF"/>
-    <rect x="1079" y="299" width="48" height="23" rx="5" fill="#E1EBFF"/>
-    <rect x="1079" y="328" width="48" height="22" rx="5" fill="#D8F2E9"/>
-    <path d="M1092 362h22" stroke="#A1B4D1" stroke-width="3" stroke-linecap="round"/>
-  </g>
+  <circle cx="1125" cy="190" r="18" fill="#E7F6EF" stroke="#B7E2CD" stroke-width="2"/>
+  <path d="m1117 190 6 6 11-13" stroke="#16835E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
 </svg>
